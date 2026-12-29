@@ -352,6 +352,6 @@ class TestCreateMessageSearchAction(unittest.TestCase):
 
     def fail_assertions(self, ret_val):
         """Do assertions for failed cases"""
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert ret_val["result_summary"]["total_objects"] == 1
+        assert ret_val["result_summary"]["total_objects_successful"] == 0
+        assert ret_val["status"] == "failed"
