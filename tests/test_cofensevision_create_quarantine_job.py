@@ -28,7 +28,6 @@ import cofensevision_consts as consts
 from cofensevision_connector import CofenseVisionConnector
 from tests import cofensevision_config
 
-
 MESSAGE_ID = "<CAFRPxWtoTSDQirOh+ov-aidDbP9zJuhLLjn16fOq_K1E@test.com>"
 MESSAGE_ID2 = "<CAFRPxWtoTSDQirOh+ov-fqwfkmfdknqkfnfiowe_K1E@test.com>"
 

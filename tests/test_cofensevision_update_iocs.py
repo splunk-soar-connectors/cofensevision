@@ -31,7 +31,6 @@ import cofensevision_consts as consts
 from cofensevision_connector import CofenseVisionConnector
 from tests import cofensevision_config
 
-
 PARAM_LIST = [
     {
         "source": "Vision-UI",

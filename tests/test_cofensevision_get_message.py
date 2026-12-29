@@ -33,7 +33,6 @@ import cofensevision_consts as consts
 from cofensevision_connector import CofenseVisionConnector
 from tests import cofensevision_config
 
-
 EMAIL_ADDRESS = "testuser@test.com"
 MESSAGE_ID = "<CAFRPxWtuVLQ8OspO8OK6bhcA66ahvjA@mail.test.com>"
 

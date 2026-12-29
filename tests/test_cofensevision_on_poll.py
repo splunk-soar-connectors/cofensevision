@@ -30,7 +30,6 @@ import cofensevision_consts as consts
 from cofensevision_connector import CofenseVisionConnector
 from tests import cofensevision_config
 
-
 # Splunk SOAR passes the maximum count for the scheduled and interval polls
 MAX_COUNT_VALUE = 4294967295
 FROZEN_TIME = "2024-05-31T12:00:00.000000"

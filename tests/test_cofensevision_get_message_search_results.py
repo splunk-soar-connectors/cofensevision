@@ -28,7 +28,6 @@ import cofensevision_consts as consts
 from cofensevision_connector import CofenseVisionConnector
 from tests import cofensevision_config
 
-
 VALID_PARAMETERS = {"id": "4852", "page": 0, "size": 50, "sort": "processedOn:asc"}
 
 EXPECTED_PARAMETERS = {"page": 0, "size": 50, "sort": ["processedOn,asc"]}

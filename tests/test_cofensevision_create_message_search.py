@@ -30,7 +30,6 @@ import cofensevision_consts as consts
 from cofensevision_connector import CofenseVisionConnector
 from tests import cofensevision_config
 
-
 HTML_CONTENT_TYPE = "text/html"
 PNG_CONTENT_TYPE = "images/png"
 ATTACHMENT_NAME = "abc.png"

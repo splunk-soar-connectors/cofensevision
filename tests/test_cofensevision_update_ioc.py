@@ -28,7 +28,6 @@ import cofensevision_consts as consts
 from cofensevision_connector import CofenseVisionConnector
 from tests import cofensevision_config
 
-
 VALID_PARAMETERS = {
     "id": "7a785c76033e6e2f1464ba3f41ffb23a",  # pragma: allowlist secret
     "expires_at": "2080-05-15",

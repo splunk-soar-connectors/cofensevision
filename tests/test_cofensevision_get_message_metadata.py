@@ -28,7 +28,6 @@ import cofensevision_consts as consts
 from cofensevision_connector import CofenseVisionConnector
 from tests import cofensevision_config
 
-
 OBJECT_NOT_FOUND = {
     "status": "NOT_FOUND",
     "message": "Object not found",

@@ -28,7 +28,6 @@ import cofensevision_consts as consts
 from cofensevision_connector import CofenseVisionConnector
 from tests import cofensevision_config
 
-
 EXPECTED_HEADER = dict(cofensevision_config.ACTION_HEADER)
 EXPECTED_HEADER.update({"X-Cofense-IOC-Source": "Triage-1"})
 
