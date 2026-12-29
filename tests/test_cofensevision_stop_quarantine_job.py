@@ -36,7 +36,9 @@ class TestStopQuarantineJobAction(unittest.TestCase):
         """Set up method for the tests."""
         self.connector = CofenseVisionConnector()
         self.test_json = dict(cofensevision_config.TEST_JSON)
-        self.test_json.update({"action": "stop quarantine job", "identifier": "stop_quarantine_job"})
+        self.test_json.update(
+            {"action": "stop quarantine job", "identifier": "stop_quarantine_job"}
+        )
 
         return super().setUp()
 
@@ -65,7 +67,9 @@ class TestStopQuarantineJobAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
         self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_SUCCESS_STOP_JOB_ACTION)
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], consts.VISION_SUCCESS_STOP_JOB_ACTION
+        )
 
         mock_put.assert_called_with(
             f"{self.test_json['config']['base_url']}{consts.VISION_ENDPOINT_STOP_QUARANTINE_JOBS.format(job_id=job_id)}",
@@ -83,7 +87,10 @@ class TestStopQuarantineJobAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_INT_PARAM.format(key=consts.VISION_PARAM_JOB_ID))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_INT_PARAM.format(key=consts.VISION_PARAM_JOB_ID),
+        )
 
     @patch("cofensevision_utils.requests.put")
     def test_stop_quarantine_job_non_existing_fail(self, mock_put):
@@ -101,7 +108,11 @@ class TestStopQuarantineJobAction(unittest.TestCase):
             }
         ]
 
-        response_json = {"status": "NOT_FOUND", "message": "Object not found", "details": ["Unable to find the requested object"]}
+        response_json = {
+            "status": "NOT_FOUND",
+            "message": "Object not found",
+            "details": ["Unable to find the requested object"],
+        }
 
         mock_put.return_value.status_code = 404
         mock_put.return_value.headers = cofensevision_config.DEFAULT_HEADERS

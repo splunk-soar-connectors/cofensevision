@@ -31,20 +31,28 @@ class GetMessageSearchAction(BaseAction):
 
     def execute(self):
         """Execute the get message search action."""
-        ret_val, search_id = self._connector.util.validate_integer(self._action_result, self._param["id"], "id")
+        ret_val, search_id = self._connector.util.validate_integer(
+            self._action_result, self._param["id"], "id"
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         # Connect to message search endpoint to get the specified message search
         endpoint = f"{consts.VISION_ENDPOINT_MESSAGE_SEARCH}/{search_id}"
-        ret_val, response = self._connector.util.make_rest_call_helper(endpoint, self._action_result)
+        ret_val, response = self._connector.util.make_rest_call_helper(
+            endpoint, self._action_result
+        )
 
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         if not response:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_ACTION_EMPTY_RESPONSE)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_ACTION_EMPTY_RESPONSE
+            )
 
         self._action_result.add_data(response)
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.VISION_SUCCESS_GET_MESSAGE_SEARCH_ACTION)
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.VISION_SUCCESS_GET_MESSAGE_SEARCH_ACTION
+        )

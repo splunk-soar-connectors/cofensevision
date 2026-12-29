@@ -53,7 +53,9 @@ class TestGetLastIOCAction(unittest.TestCase):
         expected_header = dict(cofensevision_config.ACTION_HEADER)
         expected_header.update({"X-Cofense-IOC-Source": source})
 
-        expected_data = {"data": {"id": "d1c54c37fd53d37094ef1dc7530ca949"}}  # pragma: allowlist secret
+        expected_data = {
+            "data": {"id": "d1c54c37fd53d37094ef1dc7530ca949"}  # pragma: allowlist secret
+        }
 
         self.test_json["parameters"] = [{"source": source}]
 

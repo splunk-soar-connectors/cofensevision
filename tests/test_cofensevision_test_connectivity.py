@@ -116,7 +116,10 @@ class TestConnectivityAction(unittest.TestCase):
 
         mock_post.return_value.status_code = 401
         mock_post.return_value.headers = cofensevision_config.DEFAULT_HEADERS
-        mock_post.return_value.json.return_value = {"error": "unauthorized", "error_description": "Bad credentials"}
+        mock_post.return_value.json.return_value = {
+            "error": "unauthorized",
+            "error_description": "Bad credentials",
+        }
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)

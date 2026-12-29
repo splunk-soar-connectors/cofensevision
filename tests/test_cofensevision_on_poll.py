@@ -66,7 +66,9 @@ def get_cluster(cluster_id, email_count, processed_on="2024-05-31T10:00:00Z"):
         "title": f"Cluster {cluster_id}",
         "userNote": "malicious campaign",
         "emailCount": email_count,
-        "emails": [get_email(cluster_id * 10 + index, processed_on) for index in range(email_count)],
+        "emails": [
+            get_email(cluster_id * 10 + index, processed_on) for index in range(email_count)
+        ],
     }
 
 
@@ -90,7 +92,11 @@ class TestOnPollAction(unittest.TestCase):
         self.addCleanup(container_patcher.stop)
         self.addCleanup(artifact_patcher.stop)
 
-        self.mock_save_container.side_effect = lambda container: (True, "Added Container", 100 + container["data"]["id"])
+        self.mock_save_container.side_effect = lambda container: (
+            True,
+            "Added Container",
+            100 + container["data"]["id"],
+        )
         self.mock_save_artifacts.return_value = (True, "Added artifacts", [1])
 
         return super().setUp()
@@ -159,17 +165,30 @@ class TestOnPollAction(unittest.TestCase):
         )
         self.assertEqual(
             [container["source_data_identifier"] for container in containers],
-            ["cofense-vision-cluster-1-2024-05-31T10:00:00Z-0", "cofense-vision-cluster-2-2024-05-31T10:00:00Z-0"],
+            [
+                "cofense-vision-cluster-1-2024-05-31T10:00:00Z-0",
+                "cofense-vision-cluster-2-2024-05-31T10:00:00Z-0",
+            ],
         )
 
-        artifacts = [artifact for call in self.mock_save_artifacts.call_args_list for artifact in call.args[0]]
+        artifacts = [
+            artifact
+            for call in self.mock_save_artifacts.call_args_list
+            for artifact in call.args[0]
+        ]
         self.assertEqual(
             [artifact["source_data_identifier"] for artifact in artifacts],
-            ["cofense-vision-email-abc10-net10", "cofense-vision-email-abc11-net11", "cofense-vision-email-abc20-net20"],
+            [
+                "cofense-vision-email-abc10-net10",
+                "cofense-vision-email-abc11-net11",
+                "cofense-vision-email-abc20-net20",
+            ],
         )
         self.assertEqual([artifact["container_id"] for artifact in artifacts], [101, 101, 102])
         # The playbooks must run only once, after the last artifact of a container is created
-        self.assertEqual([artifact["run_automation"] for artifact in artifacts], [False, True, True])
+        self.assertEqual(
+            [artifact["run_automation"] for artifact in artifacts], [False, True, True]
+        )
         self.assertEqual(
             artifacts[0]["cef"],
             {
@@ -200,7 +219,9 @@ class TestOnPollAction(unittest.TestCase):
     @patch("cofensevision_utils.requests.get")
     def test_on_poll_next_cycle_pass(self, mock_get):
         """Test the scheduled poll which continues from the date of the previous cycle."""
-        self.update_state_file(**{consts.VISION_STATE_LAST_INGESTED_DATE: "2024-05-31T06:00:00.000Z"})
+        self.update_state_file(
+            **{consts.VISION_STATE_LAST_INGESTED_DATE: "2024-05-31T06:00:00.000Z"}
+        )
 
         ret_val = self.run_action(mock_get, [[get_cluster(3, 1)]])
 
@@ -226,7 +247,9 @@ class TestOnPollAction(unittest.TestCase):
             }
         )
 
-        ret_val = self.run_action(mock_get, [[get_cluster(1, 2), get_cluster(2, 1, "2024-05-31T05:00:00Z")]])
+        ret_val = self.run_action(
+            mock_get, [[get_cluster(1, 2), get_cluster(2, 1, "2024-05-31T05:00:00Z")]]
+        )
 
         self.assertEqual(ret_val["status"], "success")
         self.assertEqual(self.request_params[0]["fromDateTime"], "2024-05-30T12:00:00.000Z")
@@ -258,8 +281,13 @@ class TestOnPollAction(unittest.TestCase):
     @patch("cofensevision_utils.requests.get")
     def test_on_poll_pagination_pass(self, mock_get):
         """Test that a full page is followed by the next one and the clusters without an ID are skipped."""
-        full_page = [get_cluster(cluster_id, 1) for cluster_id in range(consts.VISION_ON_POLL_PAGE_SIZE)]
-        last_page = [{"title": "Cluster without an ID", "emails": [get_email(1)]}, get_cluster(999, 1)]
+        full_page = [
+            get_cluster(cluster_id, 1) for cluster_id in range(consts.VISION_ON_POLL_PAGE_SIZE)
+        ]
+        last_page = [
+            {"title": "Cluster without an ID", "emails": [get_email(1)]},
+            get_cluster(999, 1),
+        ]
 
         ret_val = self.run_action(mock_get, [full_page, last_page])
 
@@ -268,7 +296,10 @@ class TestOnPollAction(unittest.TestCase):
 
         containers = [call.args[0] for call in self.mock_save_container.call_args_list]
         self.assertEqual(len(containers), consts.VISION_ON_POLL_PAGE_SIZE + 1)
-        self.assertEqual(containers[-1]["source_data_identifier"], "cofense-vision-cluster-999-2024-05-31T10:00:00Z-0")
+        self.assertEqual(
+            containers[-1]["source_data_identifier"],
+            "cofense-vision-cluster-999-2024-05-31T10:00:00Z-0",
+        )
         self.assertEqual(self.get_state_file()[consts.VISION_STATE_LAST_INGESTED_DATE], FROZEN_DATE)
 
     @patch("cofensevision_utils.requests.get")
@@ -342,9 +373,18 @@ class TestOnPollAction(unittest.TestCase):
         # produces a container, so no container is ever created empty
         self.assertEqual(self.mock_save_container.call_count, 1)
         # Only the identifiable email of the third cluster becomes an artifact
-        artifacts = [artifact for call in self.mock_save_artifacts.call_args_list for artifact in call.args[0]]
-        self.assertEqual([artifact["source_data_identifier"] for artifact in artifacts], ["cofense-vision-email-abc30-net30"])
-        self.assertIn("1 email(s) from 1 cluster(s) into 1 container(s)", ret_val["result_data"][0]["message"])
+        artifacts = [
+            artifact
+            for call in self.mock_save_artifacts.call_args_list
+            for artifact in call.args[0]
+        ]
+        self.assertEqual(
+            [artifact["source_data_identifier"] for artifact in artifacts],
+            ["cofense-vision-email-abc30-net30"],
+        )
+        self.assertIn(
+            "1 email(s) from 1 cluster(s) into 1 container(s)", ret_val["result_data"][0]["message"]
+        )
 
     @freeze_time(FROZEN_TIME)
     @patch("cofensevision_utils.requests.get")
@@ -355,7 +395,9 @@ class TestOnPollAction(unittest.TestCase):
         with every email it ever held, so a later cycle must neither backfill the container of an
         earlier cycle nor re-ingest the emails that cycle already took.
         """
-        self.update_state_file(**{consts.VISION_STATE_LAST_INGESTED_DATE: "2024-05-31T06:00:00.000Z"})
+        self.update_state_file(
+            **{consts.VISION_STATE_LAST_INGESTED_DATE: "2024-05-31T06:00:00.000Z"}
+        )
 
         cluster = get_cluster(1, 1, "2024-05-30T09:00:00Z")
         cluster["emails"].append(get_email(11, "2024-05-31T10:00:00Z"))
@@ -365,11 +407,22 @@ class TestOnPollAction(unittest.TestCase):
         self.assertEqual(ret_val["status"], "success")
         container = self.mock_save_container.call_args_list[0].args[0]
         # The newest email of the chunk, not only the cluster ID, identifies the container
-        self.assertEqual(container["source_data_identifier"], "cofense-vision-cluster-1-2024-05-31T10:00:00Z-0")
+        self.assertEqual(
+            container["source_data_identifier"], "cofense-vision-cluster-1-2024-05-31T10:00:00Z-0"
+        )
 
-        artifacts = [artifact for call in self.mock_save_artifacts.call_args_list for artifact in call.args[0]]
-        self.assertEqual([artifact["source_data_identifier"] for artifact in artifacts], ["cofense-vision-email-abc11-net11"])
-        self.assertIn("1 email(s) from 1 cluster(s) into 1 container(s)", ret_val["result_data"][0]["message"])
+        artifacts = [
+            artifact
+            for call in self.mock_save_artifacts.call_args_list
+            for artifact in call.args[0]
+        ]
+        self.assertEqual(
+            [artifact["source_data_identifier"] for artifact in artifacts],
+            ["cofense-vision-email-abc11-net11"],
+        )
+        self.assertIn(
+            "1 email(s) from 1 cluster(s) into 1 container(s)", ret_val["result_data"][0]["message"]
+        )
 
     @freeze_time(FROZEN_TIME)
     @patch("cofensevision_utils.requests.get")
@@ -386,16 +439,28 @@ class TestOnPollAction(unittest.TestCase):
         containers = [call.args[0] for call in self.mock_save_container.call_args_list]
         self.assertEqual(
             [container["source_data_identifier"] for container in containers],
-            ["cofense-vision-cluster-1-2024-05-31T10:00:00Z-0", "cofense-vision-cluster-1-2024-05-31T10:00:00Z-1"],
+            [
+                "cofense-vision-cluster-1-2024-05-31T10:00:00Z-0",
+                "cofense-vision-cluster-1-2024-05-31T10:00:00Z-1",
+            ],
         )
-        self.assertEqual([len(call.args[0]) for call in self.mock_save_artifacts.call_args_list], [100, 100])
+        self.assertEqual(
+            [len(call.args[0]) for call in self.mock_save_artifacts.call_args_list], [100, 100]
+        )
 
         # Every email is ingested exactly once and lands in a chunk decided by its sort order
-        artifacts = [artifact for call in self.mock_save_artifacts.call_args_list for artifact in call.args[0]]
+        artifacts = [
+            artifact
+            for call in self.mock_save_artifacts.call_args_list
+            for artifact in call.args[0]
+        ]
         sdis = [artifact["source_data_identifier"] for artifact in artifacts]
         self.assertEqual(len(set(sdis)), 200)
         self.assertEqual(sdis, sorted(sdis, key=lambda sdi: sdi.split("-")[3]))
-        self.assertIn("200 email(s) from 1 cluster(s) into 2 container(s)", ret_val["result_data"][0]["message"])
+        self.assertIn(
+            "200 email(s) from 1 cluster(s) into 2 container(s)",
+            ret_val["result_data"][0]["message"],
+        )
 
     @freeze_time(FROZEN_TIME)
     @patch("cofensevision_utils.requests.get")
@@ -409,12 +474,18 @@ class TestOnPollAction(unittest.TestCase):
         page = [get_cluster(1, 2), get_cluster(2, 1)]
 
         first = self.run_action(mock_get, [page])
-        first_sdis = [call.args[0]["source_data_identifier"] for call in self.mock_save_container.call_args_list]
+        first_sdis = [
+            call.args[0]["source_data_identifier"]
+            for call in self.mock_save_container.call_args_list
+        ]
         self.mock_save_container.reset_mock()
 
         with freeze_time("2024-05-31T12:05:00.000000"):
             second = self.run_action(mock_get, [page])
-        second_sdis = [call.args[0]["source_data_identifier"] for call in self.mock_save_container.call_args_list]
+        second_sdis = [
+            call.args[0]["source_data_identifier"]
+            for call in self.mock_save_container.call_args_list
+        ]
 
         self.assertEqual(first["status"], "success")
         self.assertEqual(second["status"], "success")
@@ -435,21 +506,34 @@ class TestOnPollAction(unittest.TestCase):
         ret_val = self.run_action(mock_get, [page])
 
         self.assertEqual(ret_val["status"], "success")
-        self.assertIn("360 email(s) from 3 cluster(s) into 9 container(s)", ret_val["result_data"][0]["message"])
+        self.assertIn(
+            "360 email(s) from 3 cluster(s) into 9 container(s)",
+            ret_val["result_data"][0]["message"],
+        )
         state_file = self.get_state_file()
         self.assertEqual(state_file[consts.VISION_STATE_LAST_INGESTED_DATE], FROZEN_DATE)
         self.assertNotIn(consts.VISION_STATE_PENDING_POLL, state_file)
 
         # 3 clusters of 120 emails, split into containers of 50, 50 and 20
-        containers = [call.args[0]["source_data_identifier"] for call in self.mock_save_container.call_args_list]
+        containers = [
+            call.args[0]["source_data_identifier"]
+            for call in self.mock_save_container.call_args_list
+        ]
         self.assertEqual(len(set(containers)), 9)
         # Emails sharing one ingestion timestamp land in several containers, told apart by the part
         names = [call.args[0]["name"] for call in self.mock_save_container.call_args_list]
         self.assertEqual(len(set(names)), 9)
-        self.assertEqual(names[:3], [f"1 : Cluster 1 - 2024-05-31T10:00:00Z - Part {part} of 3" for part in (1, 2, 3)])
+        self.assertEqual(
+            names[:3],
+            [f"1 : Cluster 1 - 2024-05-31T10:00:00Z - Part {part} of 3" for part in (1, 2, 3)],
+        )
         chunk_sizes = [len(call.args[0]) for call in self.mock_save_artifacts.call_args_list]
         self.assertEqual(chunk_sizes, [50, 50, 20] * 3)
-        sdis = [artifact["source_data_identifier"] for call in self.mock_save_artifacts.call_args_list for artifact in call.args[0]]
+        sdis = [
+            artifact["source_data_identifier"]
+            for call in self.mock_save_artifacts.call_args_list
+            for artifact in call.args[0]
+        ]
         self.assertEqual(len(set(sdis)), 360)
 
     @freeze_time(FROZEN_TIME)
@@ -471,11 +555,17 @@ class TestOnPollAction(unittest.TestCase):
         containers = [call.args[0] for call in self.mock_save_container.call_args_list]
         self.assertEqual(
             [container["name"] for container in containers],
-            ["7 : Cluster 7 - 2024-05-31T09:00:00Z - Part 1 of 2", "7 : Cluster 7 - 2024-05-31T11:00:00Z - Part 2 of 2"],
+            [
+                "7 : Cluster 7 - 2024-05-31T09:00:00Z - Part 1 of 2",
+                "7 : Cluster 7 - 2024-05-31T11:00:00Z - Part 2 of 2",
+            ],
         )
         self.assertEqual(
             [container["source_data_identifier"] for container in containers],
-            ["cofense-vision-cluster-7-2024-05-31T10:00:00Z-0", "cofense-vision-cluster-7-2024-05-31T11:00:00Z-1"],
+            [
+                "cofense-vision-cluster-7-2024-05-31T10:00:00Z-0",
+                "cofense-vision-cluster-7-2024-05-31T11:00:00Z-1",
+            ],
         )
 
     @freeze_time(FROZEN_TIME)
@@ -491,13 +581,19 @@ class TestOnPollAction(unittest.TestCase):
         ret_val = self.run_action(mock_get, [[]])
 
         self.assertEqual(ret_val["status"], "success")
-        self.assertIn("0 email(s) from 0 cluster(s) into 0 container(s)", ret_val["result_data"][0]["message"])
+        self.assertIn(
+            "0 email(s) from 0 cluster(s) into 0 container(s)", ret_val["result_data"][0]["message"]
+        )
         mock_get.assert_not_called()
         self.assertNotIn(consts.VISION_STATE_LAST_INGESTED_DATE, self.get_state_file())
 
     def saved_artifacts(self):
         """Return every artifact the action saved, in order."""
-        return [artifact for call in self.mock_save_artifacts.call_args_list for artifact in call.args[0]]
+        return [
+            artifact
+            for call in self.mock_save_artifacts.call_args_list
+            for artifact in call.args[0]
+        ]
 
     @freeze_time(FROZEN_TIME)
     @patch("cofensevision_utils.requests.get")
@@ -510,7 +606,9 @@ class TestOnPollAction(unittest.TestCase):
         self.assertEqual(ret_val["status"], "success")
         self.assertEqual(self.mock_save_container.call_count, 1)
         self.assertEqual(len(self.saved_artifacts()), 3)
-        self.assertIn("3 email(s) from 1 cluster(s) into 1 container(s)", ret_val["result_data"][0]["message"])
+        self.assertIn(
+            "3 email(s) from 1 cluster(s) into 1 container(s)", ret_val["result_data"][0]["message"]
+        )
 
     @freeze_time(FROZEN_TIME)
     @patch("cofensevision_utils.requests.get")
@@ -531,7 +629,12 @@ class TestOnPollAction(unittest.TestCase):
         """Test that a scheduled poll ignores artifact_count and the POLL NOW time range and follows its cursor."""
         self.test_json["config"]["max_artifacts"] = 100
         self.test_json["parameters"] = [
-            {"container_count": MAX_COUNT_VALUE, "artifact_count": 3, "start_time": 1577836800000, "end_time": 1577923200000}
+            {
+                "container_count": MAX_COUNT_VALUE,
+                "artifact_count": 3,
+                "start_time": 1577836800000,
+                "end_time": 1577923200000,
+            }
         ]
 
         ret_val = self.run_action(mock_get, [[get_cluster(1, 250)]])
@@ -550,7 +653,9 @@ class TestOnPollAction(unittest.TestCase):
         configured start time ineffective.
         """
         self.test_json["config"]["start_time_poll_now"] = "100d"
-        self.test_json["parameters"] = [{"container_count": 5, "start_time": 1716681600000, "end_time": 1717156800000}]
+        self.test_json["parameters"] = [
+            {"container_count": 5, "start_time": 1716681600000, "end_time": 1717156800000}
+        ]
 
         ret_val = self.run_action(mock_get, [[]])
 

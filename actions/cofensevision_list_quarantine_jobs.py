@@ -38,12 +38,16 @@ class ListQuarantineJobsAction(BaseAction):
         :return: phantom.APP_ERROR/phantom.APP_SUCCESS and Query parameter dictionary
         """
         page = self._param.get("page", consts.VISION_DEFAULT_PAGE_NUMBER)
-        ret_val, page = self._connector.util.validate_integer(self._action_result, page, "page", True)
+        ret_val, page = self._connector.util.validate_integer(
+            self._action_result, page, "page", True
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status(), None
 
         size = self._param.get("size", consts.VISION_DEFAULT_PAGE_SIZE)
-        ret_val, size = self._connector.util.validate_integer(self._action_result, size, "size", max_value=consts.VISION_MAX_PAGE_SIZE)
+        ret_val, size = self._connector.util.validate_integer(
+            self._action_result, size, "size", max_value=consts.VISION_MAX_PAGE_SIZE
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status(), None
 
@@ -54,7 +58,9 @@ class ListQuarantineJobsAction(BaseAction):
         }
         ret_val, sort = self._connector.util.validate_sort_param(self._param.get("sort"))
         if phantom.is_fail(ret_val):
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("sort")), None
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("sort")
+            ), None
         if sort:
             params["sort"] = sort
 
@@ -70,7 +76,8 @@ class ListQuarantineJobsAction(BaseAction):
         for status in status_list:
             if status not in consts.VISION_JOB_STATUS:
                 return self._action_result.set_status(
-                    phantom.APP_ERROR, consts.VISION_ERROR_VALUE_LIST.format(key, ", ".join(consts.VISION_JOB_STATUS))
+                    phantom.APP_ERROR,
+                    consts.VISION_ERROR_VALUE_LIST.format(key, ", ".join(consts.VISION_JOB_STATUS)),
                 )
         return phantom.APP_SUCCESS
 
@@ -93,7 +100,9 @@ class ListQuarantineJobsAction(BaseAction):
         if sources:
             filter_options["sources"] = sources
 
-        include_status = self._connector.util.split_value_list(self._param.get("include_status", ""))
+        include_status = self._connector.util.split_value_list(
+            self._param.get("include_status", "")
+        )
         if include_status:
             # Validate the values
             ret_val = self._validate_status_list(include_status, "include status")
@@ -102,7 +111,9 @@ class ListQuarantineJobsAction(BaseAction):
 
             filter_options["includeStatus"] = include_status
 
-        exclude_status = self._connector.util.split_value_list(self._param.get("exclude_status", ""))
+        exclude_status = self._connector.util.split_value_list(
+            self._param.get("exclude_status", "")
+        )
         if exclude_status:
             # Validate the values
             ret_val = self._validate_status_list(exclude_status, "exclude status")
@@ -111,10 +122,13 @@ class ListQuarantineJobsAction(BaseAction):
 
             filter_options["excludeStatus"] = exclude_status
 
-        ret_val, date_str = self._connector.util.parse_date_string(self._param.get("modified_date_after", ""))
+        ret_val, date_str = self._connector.util.parse_date_string(
+            self._param.get("modified_date_after", "")
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.set_status(
-                phantom.APP_ERROR, consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("modified date after")
+                phantom.APP_ERROR,
+                consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("modified date after"),
             ), None
         if date_str:
             filter_options["modifiedDateAfter"] = date_str
@@ -123,7 +137,9 @@ class ListQuarantineJobsAction(BaseAction):
         if cluster_ids:
             validated_cluster_ids = []
             for cluster_id in cluster_ids:
-                ret_val, cluster_id = self._connector.util.validate_integer(self._action_result, cluster_id, "cluster_id", True)
+                ret_val, cluster_id = self._connector.util.validate_integer(
+                    self._action_result, cluster_id, "cluster_id", True
+                )
                 if phantom.is_fail(ret_val):
                     return self._action_result.get_status(), None
                 validated_cluster_ids.append(cluster_id)
@@ -143,16 +159,24 @@ class ListQuarantineJobsAction(BaseAction):
             return self._action_result.get_status()
 
         ret_val, response = self._connector.util.make_rest_call_helper(
-            consts.VISION_ENDPOINT_FILTER_JOBS, self._action_result, method="post", params=params, data=json.dumps(body)
+            consts.VISION_ENDPOINT_FILTER_JOBS,
+            self._action_result,
+            method="post",
+            params=params,
+            data=json.dumps(body),
         )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         if not response:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_ACTION_EMPTY_RESPONSE)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_ACTION_EMPTY_RESPONSE
+            )
 
         # Add data into action result object
-        ret_val, data_list = self._connector.util.extract_list_field(self._action_result, response, "quarantineJobs")
+        ret_val, data_list = self._connector.util.extract_list_field(
+            self._action_result, response, "quarantineJobs"
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
@@ -160,6 +184,8 @@ class ListQuarantineJobsAction(BaseAction):
             self._action_result.add_data(data)
 
         # Add summary
-        self._action_result.update_summary({"total_quarantine_jobs": self._action_result.get_data_size()})
+        self._action_result.update_summary(
+            {"total_quarantine_jobs": self._action_result.get_data_size()}
+        )
 
         return self._action_result.set_status(phantom.APP_SUCCESS)

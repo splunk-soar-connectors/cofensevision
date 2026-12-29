@@ -36,7 +36,9 @@ class TestListSearchableHeadersAction(unittest.TestCase):
         """Set up method for the tests."""
         self.connector = CofenseVisionConnector()
         self.test_json = dict(cofensevision_config.TEST_JSON)
-        self.test_json.update({"action": "list searchable headers", "identifier": "list_searchable_headers"})
+        self.test_json.update(
+            {"action": "list searchable headers", "identifier": "list_searchable_headers"}
+        )
 
         return super().setUp()
 
@@ -79,7 +81,10 @@ class TestListSearchableHeadersAction(unittest.TestCase):
 
         mock_get.return_value.status_code = 401
         mock_get.return_value.headers = cofensevision_config.DEFAULT_HEADERS
-        mock_get.return_value.json.return_value = {"error": "UNAUTHORIZED", "error_description": "reason"}
+        mock_get.return_value.json.return_value = {
+            "error": "UNAUTHORIZED",
+            "error_description": "reason",
+        }
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)

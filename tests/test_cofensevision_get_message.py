@@ -68,10 +68,20 @@ class TestGetMessageAction(unittest.TestCase):
         cofensevision_config.set_state_file(client_id=True, access_token=True)
 
         password = os.environ.get("PASSWORD")
-        self.test_json["parameters"] = [{"internet_message_id": MESSAGE_ID, "recipient_address": EMAIL_ADDRESS, "password": password}]
+        self.test_json["parameters"] = [
+            {
+                "internet_message_id": MESSAGE_ID,
+                "recipient_address": EMAIL_ADDRESS,
+                "password": password,
+            }
+        ]
 
-        self.test_json.update({"user_session_token": cofensevision_config.get_session_id(self.connector)})
-        self.test_json.update({"container_id": cofensevision_config.create_container(self.connector)})
+        self.test_json.update(
+            {"user_session_token": cofensevision_config.get_session_id(self.connector)}
+        )
+        self.test_json.update(
+            {"container_id": cofensevision_config.create_container(self.connector)}
+        )
 
         mock_post.post(
             f"{self.test_json['config']['base_url']}{consts.VISION_ENDPOINT_MESSAGE}",
@@ -80,7 +90,9 @@ class TestGetMessageAction(unittest.TestCase):
             text="dummy_message_token",
         )
 
-        with pyzipper.AESZipFile(self.tempfile, "w", compression=pyzipper.ZIP_LZMA, encryption=pyzipper.WZ_AES) as zf:
+        with pyzipper.AESZipFile(
+            self.tempfile, "w", compression=pyzipper.ZIP_LZMA, encryption=pyzipper.WZ_AES
+        ) as zf:
             zf.setpassword(password.encode())
             zf.writestr("testfile.txt", "Test data")
 
@@ -94,7 +106,9 @@ class TestGetMessageAction(unittest.TestCase):
 
             ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
             ret_val = json.loads(ret_val)
-            self.assertEqual(ret_val["result_data"][0]["data"][0]["container_id"], self.test_json["container_id"])
+            self.assertEqual(
+                ret_val["result_data"][0]["data"][0]["container_id"], self.test_json["container_id"]
+            )
             self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
             self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
             self.assertEqual(ret_val["status"], "success")
@@ -109,7 +123,9 @@ class TestGetMessageAction(unittest.TestCase):
         """
         cofensevision_config.set_state_file(client_id=True, access_token=True)
 
-        self.test_json["parameters"] = [{"internet_message_id": MESSAGE_ID, "recipient_address": EMAIL_ADDRESS}]
+        self.test_json["parameters"] = [
+            {"internet_message_id": MESSAGE_ID, "recipient_address": EMAIL_ADDRESS}
+        ]
 
         mock_post.return_value.status_code = 200
         mock_post.return_value.headers = cofensevision_config.DEFAULT_HEADERS
@@ -154,7 +170,9 @@ class TestGetMessageAction(unittest.TestCase):
         """
         cofensevision_config.set_state_file(client_id=True, access_token=True)
 
-        self.test_json["parameters"] = [{"internet_message_id": MESSAGE_ID, "recipient_address": EMAIL_ADDRESS}]
+        self.test_json["parameters"] = [
+            {"internet_message_id": MESSAGE_ID, "recipient_address": EMAIL_ADDRESS}
+        ]
 
         mock_post.return_value.status_code = 500
         mock_post.return_value.headers = cofensevision_config.DEFAULT_HEADERS

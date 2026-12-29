@@ -41,7 +41,9 @@ class TestGetMessageSearchResultsAction(unittest.TestCase):
         """Set up method for the tests."""
         self.connector = CofenseVisionConnector()
         self.test_json = dict(cofensevision_config.TEST_JSON)
-        self.test_json.update({"action": "get messagesearch results", "identifier": "get_message_search_results"})
+        self.test_json.update(
+            {"action": "get messagesearch results", "identifier": "get_message_search_results"}
+        )
         return super().setUp()
 
     @patch("cofensevision_utils.requests.get")
@@ -122,7 +124,9 @@ class TestGetMessageSearchResultsAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], "The server returned an unexpected empty response")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], "The server returned an unexpected empty response"
+        )
 
         mock_get.assert_called_with(
             f"{self.test_json['config']['base_url']}{consts.VISION_ENDPOINT_MESSAGE_SEARCH}/{VALID_PARAMETERS['id']}/results",
@@ -147,7 +151,10 @@ class TestGetMessageSearchResultsAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_INT_PARAM.format(key="id"))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_INT_PARAM.format(key="id"),
+        )
 
     def test_get_message_search_results_invalid_page_fail(self):
         """Test the get message search results action with invalid 'page' parameter.
@@ -164,7 +171,10 @@ class TestGetMessageSearchResultsAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_INT_PARAM.format(key="page"))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_INT_PARAM.format(key="page"),
+        )
 
     def test_get_message_search_results_invalid_size_fail(self):
         """Test the get message search results action with invalid 'size' parameter.
@@ -181,7 +191,10 @@ class TestGetMessageSearchResultsAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_INT_PARAM.format(key="size"))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_INT_PARAM.format(key="size"),
+        )
 
     def test_get_message_search_results_invalid_sort_format_fail(self):
         """Test the get message search results action with invalid 'sort' parameter.
@@ -198,7 +211,10 @@ class TestGetMessageSearchResultsAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("sort"))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("sort"),
+        )
 
     def test_get_message_search_results_invalid_sort_field_fail(self):
         """Test the get message search results action with invalid 'sort' parameter.
@@ -215,4 +231,7 @@ class TestGetMessageSearchResultsAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("sort"))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("sort"),
+        )

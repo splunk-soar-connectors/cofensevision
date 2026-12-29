@@ -32,19 +32,27 @@ class ListSearchableHeadersAction(BaseAction):
     def execute(self):
         """Execute the list searchable headers action."""
         # Connect to the searchable headers endpoint to get the list of searchable headers.
-        ret_val, response = self._connector.util.make_rest_call_helper(consts.VISION_ENDPOINT_SEARCHABLE_HEADER, self._action_result)
+        ret_val, response = self._connector.util.make_rest_call_helper(
+            consts.VISION_ENDPOINT_SEARCHABLE_HEADER, self._action_result
+        )
 
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         if not response:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_ACTION_EMPTY_RESPONSE)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_ACTION_EMPTY_RESPONSE
+            )
 
-        ret_val, headers = self._connector.util.extract_list_field(self._action_result, response, "headers")
+        ret_val, headers = self._connector.util.extract_list_field(
+            self._action_result, response, "headers"
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         for header in headers:
             self._action_result.add_data({"header": header})
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.VISION_SUCCESS_SEARCHABLE_HEADERS_ACTION)
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.VISION_SUCCESS_SEARCHABLE_HEADERS_ACTION
+        )

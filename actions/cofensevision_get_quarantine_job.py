@@ -39,16 +39,24 @@ class GetQuarantineJobAction(BaseAction):
 
         endpoint = consts.VISION_ENDPOINT_QUARANTINE_JOB.format(job_id=job_id)
         # Connect to the quarantine job endpoint to retrieve the given job.
-        ret_val, response = self._connector.util.make_rest_call_helper(endpoint, self._action_result)
+        ret_val, response = self._connector.util.make_rest_call_helper(
+            endpoint, self._action_result
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         if not response:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_ACTION_EMPTY_RESPONSE)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_ACTION_EMPTY_RESPONSE
+            )
 
         if not isinstance(response, dict):
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_UNEXPECTED_RESPONSE_FORMAT)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_UNEXPECTED_RESPONSE_FORMAT
+            )
 
         self._action_result.add_data(response)
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.VISION_SUCCESS_GET_JOB_ACTION)
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.VISION_SUCCESS_GET_JOB_ACTION
+        )

@@ -36,7 +36,9 @@ class TestListMessageSearchesAction(unittest.TestCase):
         """Set up method for the tests."""
         self.connector = CofenseVisionConnector()
         self.test_json = dict(cofensevision_config.TEST_JSON)
-        self.test_json.update({"action": "list message searches", "identifier": "list_message_searches"})
+        self.test_json.update(
+            {"action": "list message searches", "identifier": "list_message_searches"}
+        )
 
         return super().setUp()
 
@@ -92,7 +94,10 @@ class TestListMessageSearchesAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Please provide a valid integer value in the 'page' parameter")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            "Please provide a valid integer value in the 'page' parameter",
+        )
 
     def test_list_message_searches_invalid_size_fail(self):
         """Test the list message searches action with invalid 'size' parameter.
@@ -110,7 +115,10 @@ class TestListMessageSearchesAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Please provide a valid integer value in the 'size' parameter")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            "Please provide a valid integer value in the 'size' parameter",
+        )
 
     def test_list_message_searches_invalid_sort_fail(self):
         """Test the list message searches action with invalid 'sort' parameter."""
@@ -125,7 +133,10 @@ class TestListMessageSearchesAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("sort"))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("sort"),
+        )
 
     @patch("cofensevision_utils.requests.get")
     def test_list_message_searches_server_fail(self, mock_get):
@@ -180,7 +191,9 @@ class TestListMessageSearchesAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], "The server returned an unexpected empty response")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], "The server returned an unexpected empty response"
+        )
 
         expected_params = {
             "page": 0,

@@ -66,7 +66,9 @@ class TestGetClusterAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
         self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_SUCCESS_GET_CLUSTER_ACTION)
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], consts.VISION_SUCCESS_GET_CLUSTER_ACTION
+        )
 
         mock_get.assert_called_with(
             f"{self.test_json['config']['base_url']}{consts.VISION_ENDPOINT_AI_CLUSTER.format(cluster_id=cluster_id)}",
@@ -85,7 +87,10 @@ class TestGetClusterAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_INT_PARAM.format(key=consts.VISION_PARAM_CLUSTER_ID))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_INT_PARAM.format(key=consts.VISION_PARAM_CLUSTER_ID),
+        )
 
     @patch("cofensevision_utils.requests.get")
     def test_get_cluster_non_existing_fail(self, mock_get):
@@ -95,7 +100,11 @@ class TestGetClusterAction(unittest.TestCase):
 
         self.test_json["parameters"] = [{consts.VISION_PARAM_CLUSTER_ID: cluster_id}]
 
-        response_json = {"status": "NOT_FOUND", "message": "Object not found", "details": ["Unable to find the requested object"]}
+        response_json = {
+            "status": "NOT_FOUND",
+            "message": "Object not found",
+            "details": ["Unable to find the requested object"],
+        }
 
         mock_get.return_value.status_code = 404
         mock_get.return_value.headers = cofensevision_config.DEFAULT_HEADERS

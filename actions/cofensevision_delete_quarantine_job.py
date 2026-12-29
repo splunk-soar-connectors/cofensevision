@@ -39,10 +39,14 @@ class DeleteQuarantineJobAction(BaseAction):
 
         # Delete quarantine job
         ret_val, _ = self._connector.util.make_rest_call_helper(
-            consts.VISION_ENDPOINT_QUARANTINE_JOB.format(job_id=job_id), self._action_result, method="delete"
+            consts.VISION_ENDPOINT_QUARANTINE_JOB.format(job_id=job_id),
+            self._action_result,
+            method="delete",
         )
 
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.VISION_SUCCESS_DELETE_QUARANTINE_JOB)
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.VISION_SUCCESS_DELETE_QUARANTINE_JOB
+        )

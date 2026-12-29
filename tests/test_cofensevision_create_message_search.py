@@ -48,7 +48,9 @@ class TestCreateMessageSearchAction(unittest.TestCase):
         """Set up method for the tests."""
         self.connector = CofenseVisionConnector()
         self.test_json = dict(cofensevision_config.TEST_JSON)
-        self.test_json.update({"action": "create message search", "identifier": "create_message_search"})
+        self.test_json.update(
+            {"action": "create message search", "identifier": "create_message_search"}
+        )
 
         return super().setUp()
 
@@ -104,7 +106,12 @@ class TestCreateMessageSearchAction(unittest.TestCase):
             "url": URL,
             "receivedAfterDate": "2022-09-29T17:17:19.000000Z",
             "receivedBeforeDate": "2022-10-31T17:17:19.000000Z",
-            "headers": [{"key": "X-MS-Exchange-Organization-AuthSource", "values": ["BN8NAM12FT053.eop-nam12.prod.protection.outlook.com"]}],
+            "headers": [
+                {
+                    "key": "X-MS-Exchange-Organization-AuthSource",
+                    "values": ["BN8NAM12FT053.eop-nam12.prod.protection.outlook.com"],
+                }
+            ],
         }
 
         mocked_resp_data = {"id": 4951}
@@ -179,7 +186,12 @@ class TestCreateMessageSearchAction(unittest.TestCase):
             "url": URL,
             "receivedAfterDate": "2022-09-29T17:17:19.000000Z",
             "receivedBeforeDate": "2022-10-31T17:17:19.000000Z",
-            "headers": [{"key": "X-MS-Exchange-Organization-AuthSource", "values": ["BN8NAM12FT053.eop-nam12.prod.protection.outlook.com"]}],
+            "headers": [
+                {
+                    "key": "X-MS-Exchange-Organization-AuthSource",
+                    "values": ["BN8NAM12FT053.eop-nam12.prod.protection.outlook.com"],
+                }
+            ],
         }
 
         mock_post.return_value.status_code = 400
@@ -237,21 +249,35 @@ class TestCreateMessageSearchAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertEqual(
-            ret_val["result_data"][0]["message"], consts.VISION_ERROR_EXTRA_VALUES.format(param_name, consts.VISION_MAX_ALLOWED_VALUES)
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_EXTRA_VALUES.format(param_name, consts.VISION_MAX_ALLOWED_VALUES),
         )
         self.fail_assertions(ret_val)
 
-    @parameterized.expand([consts.VISION_HASH_TYPE_MD5, consts.VISION_HASH_TYPE_SHA256, "invalid_hash_type", "invalid_attachment_hashes"])
+    @parameterized.expand(
+        [
+            consts.VISION_HASH_TYPE_MD5,
+            consts.VISION_HASH_TYPE_SHA256,
+            "invalid_hash_type",
+            "invalid_attachment_hashes",
+        ]
+    )
     def test_invalid_hash_fail(self, test_name):
         """Tests the action failure when invalid hashType or hashValue is provided"""
         cofensevision_config.set_state_file(client_id=True, access_token=True)
         invalid_param_dict = {
-            consts.VISION_HASH_TYPE_MD5: ["md5:b719518f3a8d55ceebe7c95f8d1c", consts.VISION_ERROR_INVALID_MD5_VALUE],
+            consts.VISION_HASH_TYPE_MD5: [
+                "md5:b719518f3a8d55ceebe7c95f8d1c",
+                consts.VISION_ERROR_INVALID_MD5_VALUE,
+            ],
             consts.VISION_HASH_TYPE_SHA256: [
                 "sha256:8ad4b470b20a7d3876c403695a2f9be0d45b91301c9ea2b23cea6859796a",
                 consts.VISION_ERROR_INVALID_SHA256_VALUE,
             ],
-            "invalid_hash_type": ["xyz:b719518f3a8d55ceebe7c95f8d1c6754", consts.VISION_ERROR_INVALID_HASH_TYPE_VALUE],
+            "invalid_hash_type": [
+                "xyz:b719518f3a8d55ceebe7c95f8d1c6754",
+                consts.VISION_ERROR_INVALID_HASH_TYPE_VALUE,
+            ],
             "invalid_attachment_hashes": ["md5: ", consts.VISION_ERROR_INVALID_HASH_VALUE],
         }
 
@@ -266,7 +292,12 @@ class TestCreateMessageSearchAction(unittest.TestCase):
         self.assertEqual(ret_val["result_data"][0]["message"], invalid_param_dict[test_name][1])
         self.fail_assertions(ret_val)
 
-    @parameterized.expand([consts.VISION_PARAM_DOMAIN_MATCH_CRITERIA, consts.VISION_PARAM_ATTACHMENT_HASH_MATCH_CRITERIA])
+    @parameterized.expand(
+        [
+            consts.VISION_PARAM_DOMAIN_MATCH_CRITERIA,
+            consts.VISION_PARAM_ATTACHMENT_HASH_MATCH_CRITERIA,
+        ]
+    )
     def test_invalid_hash_or_domain_criteria_fail(self, param_name):
         """Tests the action failure when invalid hash criteria or domain criteria is provided"""
         cofensevision_config.set_state_file(client_id=True, access_token=True)
@@ -276,7 +307,10 @@ class TestCreateMessageSearchAction(unittest.TestCase):
                 "attachment_hash_match_criteria": "NONE",
                 "attachment_hashes": "md5:938c2cc0dcc05f2b68c4287040cfcf71",
             },
-            consts.VISION_PARAM_DOMAIN_MATCH_CRITERIA: {"domain_match_criteria": "NONE", "domains": DOMAIN},
+            consts.VISION_PARAM_DOMAIN_MATCH_CRITERIA: {
+                "domain_match_criteria": "NONE",
+                "domains": DOMAIN,
+            },
         }
 
         self.test_json["parameters"] = [invalid_param_dict[param_name]]
@@ -284,11 +318,16 @@ class TestCreateMessageSearchAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertEqual(
-            ret_val["result_data"][0]["message"], consts.VISION_ERROR_VALUE_LIST.format(param_name, ", ".join(consts.VISION_SUPPORTED_CRITERIA))
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_VALUE_LIST.format(
+                param_name, ", ".join(consts.VISION_SUPPORTED_CRITERIA)
+            ),
         )
         self.fail_assertions(ret_val)
 
-    @parameterized.expand([consts.VISION_PARAM_RECEIVED_BEFORE_DATE, consts.VISION_PARAM_RECEIVED_AFTER_DATE])
+    @parameterized.expand(
+        [consts.VISION_PARAM_RECEIVED_BEFORE_DATE, consts.VISION_PARAM_RECEIVED_AFTER_DATE]
+    )
     def test_invalid_received_before_after_date_fail(self, param_name):
         """Test the action failure when invalid value is provided for received before and received after date parameters"""
         cofensevision_config.set_state_file(client_id=True, access_token=True)
@@ -297,7 +336,10 @@ class TestCreateMessageSearchAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_DATE_FORMAT.format(param_name))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_DATE_FORMAT.format(param_name),
+        )
         self.fail_assertions(ret_val)
 
     def test_invalid_header_fail(self):

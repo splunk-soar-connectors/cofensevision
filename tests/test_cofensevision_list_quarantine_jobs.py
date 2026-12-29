@@ -38,7 +38,9 @@ class TestListQuarantineJobsAction(unittest.TestCase):
         """Set up method for the tests."""
         self.connector = CofenseVisionConnector()
         self.test_json = dict(cofensevision_config.TEST_JSON)
-        self.test_json.update({"action": "list quarantine jobs", "identifier": "list_quarantine_jobs"})
+        self.test_json.update(
+            {"action": "list quarantine jobs", "identifier": "list_quarantine_jobs"}
+        )
 
         return super().setUp()
 
@@ -69,7 +71,9 @@ class TestListQuarantineJobsAction(unittest.TestCase):
 
         mock_post.return_value.status_code = 200
         mock_post.return_value.headers = cofensevision_config.DEFAULT_HEADERS
-        mock_post.return_value.json.return_value = {"quarantineJobs": [{"dummy": "data"}, {"dummy": "data2"}]}
+        mock_post.return_value.json.return_value = {
+            "quarantineJobs": [{"dummy": "data"}, {"dummy": "data2"}]
+        }
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
@@ -117,10 +121,14 @@ class TestListQuarantineJobsAction(unittest.TestCase):
         """
         cofensevision_config.set_state_file(client_id=True, access_token=True)
 
-        self.test_json["parameters"] = [{"auto_quarantine": True, "exclude_quarantine_emails": True}]
+        self.test_json["parameters"] = [
+            {"auto_quarantine": True, "exclude_quarantine_emails": True}
+        ]
 
         post_response_1 = requests.Response()
-        post_response_1._content = b'{"error": "invalid_token", "error_description": "<dummy_token>"}'
+        post_response_1._content = (
+            b'{"error": "invalid_token", "error_description": "<dummy_token>"}'
+        )
         post_response_1.status_code = 401
         post_response_1.headers = cofensevision_config.DEFAULT_HEADERS
 
@@ -189,7 +197,9 @@ class TestListQuarantineJobsAction(unittest.TestCase):
         """
         cofensevision_config.set_state_file(client_id=True)
 
-        self.test_json["parameters"] = [{"auto_quarantine": True, "exclude_quarantine_emails": True}]
+        self.test_json["parameters"] = [
+            {"auto_quarantine": True, "exclude_quarantine_emails": True}
+        ]
 
         post_response_1 = requests.Response()
         post_response_1._content = b'{"access_token": "<dummy_token>"}'
@@ -258,7 +268,10 @@ class TestListQuarantineJobsAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Please provide a valid integer value in the 'page' parameter")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            "Please provide a valid integer value in the 'page' parameter",
+        )
 
     def test_list_quarantine_jobs_invalid_size_fail(self):
         """Test the list quarantine jobs action with invalid 'size' parameter.
@@ -266,7 +279,9 @@ class TestListQuarantineJobsAction(unittest.TestCase):
         Test the different client id in the state file. Code should pop the token from the state file.
         """
         # Save the state file with the different client id, token should be removed in the code.
-        cofensevision_config.set_state_file(raw='{"client_id": "<other_id>", "token": "This should be popped!"}')
+        cofensevision_config.set_state_file(
+            raw='{"client_id": "<other_id>", "token": "This should be popped!"}'
+        )
 
         self.test_json["parameters"] = [
             {
@@ -279,7 +294,10 @@ class TestListQuarantineJobsAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Please provide a valid integer value in the 'size' parameter")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            "Please provide a valid integer value in the 'size' parameter",
+        )
 
     def test_list_quarantine_jobs_invalid_sort_fail(self):
         """Test the list quarantine jobs action with invalid 'sort' parameter."""
@@ -294,7 +312,10 @@ class TestListQuarantineJobsAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("sort"))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("sort"),
+        )
 
     def test_list_quarantine_jobs_invalid_date_fail(self):
         """Test the list quarantine jobs action with invalid 'modified date after' parameter."""
@@ -309,7 +330,10 @@ class TestListQuarantineJobsAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("modified date after"))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("modified date after"),
+        )
 
     def test_list_quarantine_jobs_invalid_include_status_fail(self):
         """Test the list quarantine jobs action with invalid 'include status' parameter.
@@ -328,7 +352,10 @@ class TestListQuarantineJobsAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
         self.assertEqual(
-            ret_val["result_data"][0]["message"], consts.VISION_ERROR_VALUE_LIST.format("include status", ", ".join(consts.VISION_JOB_STATUS))
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_VALUE_LIST.format(
+                "include status", ", ".join(consts.VISION_JOB_STATUS)
+            ),
         )
 
     def test_list_quarantine_jobs_invalid_exclude_status_fail(self):
@@ -348,7 +375,10 @@ class TestListQuarantineJobsAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
         self.assertEqual(
-            ret_val["result_data"][0]["message"], consts.VISION_ERROR_VALUE_LIST.format("exclude status", ", ".join(consts.VISION_JOB_STATUS))
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_VALUE_LIST.format(
+                "exclude status", ", ".join(consts.VISION_JOB_STATUS)
+            ),
         )
 
     def test_list_quarantine_jobs_invalid_cluster_id_fail(self):
@@ -364,7 +394,10 @@ class TestListQuarantineJobsAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Please provide a valid integer value in the 'cluster_id' parameter")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            "Please provide a valid integer value in the 'cluster_id' parameter",
+        )
 
     @patch("cofensevision_utils.requests.post")
     def test_list_quarantine_jobs_server_fail(self, mock_post):
@@ -422,7 +455,9 @@ class TestListQuarantineJobsAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], "The server returned an unexpected empty response")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], "The server returned an unexpected empty response"
+        )
 
         expected_data = {"filterOptions": {}}
         expected_params = {

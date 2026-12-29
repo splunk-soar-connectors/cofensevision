@@ -34,21 +34,29 @@ class GetIocAction(BaseAction):
         md5_id = self._param[consts.VISION_PARAM_IOC_MD5_ID]
         ioc_source = self._param[consts.VISION_PARAM_IOC_SOURCE]
         if not self._connector.util.is_valid_ioc_id(md5_id):
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_INVALID_IOC_ID)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_INVALID_IOC_ID
+            )
 
         endpoint = f"{consts.VISION_ENDPOINT_IOC}/{self._connector.util.quote_path_segment(md5_id)}"
         headers = {}
         headers[consts.VISION_IOC_SOURCE_HEADER] = ioc_source
 
         # Connect to the ioc endpoint to get the specified ioc
-        ret_val, response = self._connector.util.make_rest_call_helper(endpoint, self._action_result, headers=headers)
+        ret_val, response = self._connector.util.make_rest_call_helper(
+            endpoint, self._action_result, headers=headers
+        )
 
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         if not response or not response.get("data"):
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_ACTION_EMPTY_RESPONSE)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_ACTION_EMPTY_RESPONSE
+            )
 
         self._action_result.add_data(response["data"])
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.VISION_SUCCESS_GET_IOC_ACTION)
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.VISION_SUCCESS_GET_IOC_ACTION
+        )

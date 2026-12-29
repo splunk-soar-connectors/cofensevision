@@ -34,7 +34,9 @@ class TestConnectivityAction(BaseAction):
         """Execute the test connectivity action."""
         # Connect to the health check endpoint to check the server status
         self._connector.save_progress("Connecting to the endpoint")
-        ret_val, response = self._connector.util.make_rest_call(consts.VISION_ENDPOINT_TEST_CONNECTIVITY, self._action_result, headers={})
+        ret_val, response = self._connector.util.make_rest_call(
+            consts.VISION_ENDPOINT_TEST_CONNECTIVITY, self._action_result, headers={}
+        )
         if phantom.is_fail(ret_val):
             self._connector.save_progress(consts.VISION_ERROR_SYSTEM_HEALTH)
             self._connector.save_progress(consts.VISION_ERROR_TEST_CONNECTIVITY)
@@ -43,12 +45,17 @@ class TestConnectivityAction(BaseAction):
         if not response:
             self._connector.save_progress(consts.VISION_ERROR_SYSTEM_HEALTH)
             self._connector.save_progress(consts.VISION_ERROR_ACTION_EMPTY_RESPONSE)
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_ACTION_EMPTY_RESPONSE)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_ACTION_EMPTY_RESPONSE
+            )
 
         if response.get("status", "") != "UP":
             self._connector.save_progress(consts.VISION_ERROR_TEST_CONNECTIVITY)
             return self._action_result.set_status(
-                phantom.APP_ERROR, consts.VISION_ERROR_TEST_CONNECTIVITY_INVALID_STATUS.format(response.get("status", ""))
+                phantom.APP_ERROR,
+                consts.VISION_ERROR_TEST_CONNECTIVITY_INVALID_STATUS.format(
+                    response.get("status", "")
+                ),
             )
 
         # For test connectivity action, always generate a new access token. Ignore the state file.

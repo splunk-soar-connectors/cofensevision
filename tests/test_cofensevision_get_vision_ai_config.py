@@ -36,7 +36,9 @@ class TestGetVisionAiConfigAction(unittest.TestCase):
         """Set up method for the tests."""
         self.connector = CofenseVisionConnector()
         self.test_json = dict(cofensevision_config.TEST_JSON)
-        self.test_json.update({"action": "get vision ai config", "identifier": "get_vision_ai_config"})
+        self.test_json.update(
+            {"action": "get vision ai config", "identifier": "get_vision_ai_config"}
+        )
 
         return super().setUp()
 
@@ -59,7 +61,9 @@ class TestGetVisionAiConfigAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
         self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_SUCCESS_GET_AI_CONFIG_ACTION)
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], consts.VISION_SUCCESS_GET_AI_CONFIG_ACTION
+        )
 
         mock_get.assert_called_with(
             f"{self.test_json['config']['base_url']}{consts.VISION_ENDPOINT_AI_CLUSTER_CONFIG}",
@@ -83,7 +87,9 @@ class TestGetVisionAiConfigAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_ACTION_EMPTY_RESPONSE)
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], consts.VISION_ERROR_ACTION_EMPTY_RESPONSE
+        )
 
     @patch("cofensevision_utils.requests.get")
     def test_get_vision_ai_config_server_fail(self, mock_get):
@@ -96,7 +102,10 @@ class TestGetVisionAiConfigAction(unittest.TestCase):
 
         mock_get.return_value.status_code = 401
         mock_get.return_value.headers = cofensevision_config.DEFAULT_HEADERS
-        mock_get.return_value.json.return_value = {"error": "UNAUTHORIZED", "error_description": "reason"}
+        mock_get.return_value.json.return_value = {
+            "error": "UNAUTHORIZED",
+            "error_description": "reason",
+        }
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)

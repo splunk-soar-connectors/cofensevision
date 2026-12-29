@@ -65,7 +65,9 @@ class CofenseVisionUtils:
         if connector:
             # Decrypt the state file
             connector.state = self._decrypt_state(connector.state)
-            self._access_token = connector.state.get(consts.VISION_STATE_TOKEN, {}).get(consts.VISION_STATE_ACCESS_TOKEN)
+            self._access_token = connector.state.get(consts.VISION_STATE_TOKEN, {}).get(
+                consts.VISION_STATE_ACCESS_TOKEN
+            )
 
     def _get_error_message_from_exception(self, e):
         """Get an appropriate error message from the exception.
@@ -85,7 +87,9 @@ class CofenseVisionUtils:
                 elif len(e.args) == 1:
                     error_msg = e.args[0]
         except Exception as e:
-            self._connector.error_print(f"Error occurred while fetching exception information. Details: {e!s}")
+            self._connector.error_print(
+                f"Error occurred while fetching exception information. Details: {e!s}"
+            )
 
         if not error_code:
             error_text = f"Error message: {error_msg}"
@@ -112,22 +116,35 @@ class CofenseVisionUtils:
         """
         try:
             if not float(parameter).is_integer():
-                return action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_INVALID_INT_PARAM.format(key=key)), None
+                return action_result.set_status(
+                    phantom.APP_ERROR, consts.VISION_ERROR_INVALID_INT_PARAM.format(key=key)
+                ), None
 
             parameter = int(parameter)
         except Exception:
-            return action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_INVALID_INT_PARAM.format(key=key)), None
+            return action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_INVALID_INT_PARAM.format(key=key)
+            ), None
 
         if parameter < 0:
-            return action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_NEGATIVE_INT_PARAM.format(key=key)), None
+            return action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_NEGATIVE_INT_PARAM.format(key=key)
+            ), None
         if not allow_zero and parameter == 0:
-            return action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_ZERO_INT_PARAM.format(key=key)), None
+            return action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_ZERO_INT_PARAM.format(key=key)
+            ), None
         if max_value and parameter > max_value:
-            return action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_MAX_ALLOWED_INT_PARAM.format(max=max_value, key=key)), None
+            return action_result.set_status(
+                phantom.APP_ERROR,
+                consts.VISION_ERROR_MAX_ALLOWED_INT_PARAM.format(max=max_value, key=key),
+            ), None
 
         return phantom.APP_SUCCESS, parameter
 
-    def validate_ranged_integer(self, action_result, parameter, key, min_value=None, max_value=None):
+    def validate_ranged_integer(
+        self, action_result, parameter, key, min_value=None, max_value=None
+    ):
         """Check if the provided input parameter value is a valid integer within an inclusive range.
 
         :param action_result: Action result or BaseConnector object
@@ -139,19 +156,31 @@ class CofenseVisionUtils:
         """
         try:
             if not float(parameter).is_integer():
-                return action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_INVALID_INT_PARAM.format(key=key)), None
+                return action_result.set_status(
+                    phantom.APP_ERROR, consts.VISION_ERROR_INVALID_INT_PARAM.format(key=key)
+                ), None
 
             parameter = int(parameter)
         except Exception:
-            return action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_INVALID_INT_PARAM.format(key=key)), None
-
-        if max_value is not None and (parameter < (min_value if min_value is not None else parameter) or parameter > max_value):
             return action_result.set_status(
-                phantom.APP_ERROR, consts.VISION_ERROR_INVALID_RANGE_PARAM.format(key=key, min=min_value, max=max_value)
+                phantom.APP_ERROR, consts.VISION_ERROR_INVALID_INT_PARAM.format(key=key)
+            ), None
+
+        if max_value is not None and (
+            parameter < (min_value if min_value is not None else parameter) or parameter > max_value
+        ):
+            return action_result.set_status(
+                phantom.APP_ERROR,
+                consts.VISION_ERROR_INVALID_RANGE_PARAM.format(
+                    key=key, min=min_value, max=max_value
+                ),
             ), None
 
         if max_value is None and min_value is not None and parameter < min_value:
-            return action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_INVALID_MIN_VALUE_PARAM.format(key=key, min=min_value)), None
+            return action_result.set_status(
+                phantom.APP_ERROR,
+                consts.VISION_ERROR_INVALID_MIN_VALUE_PARAM.format(key=key, min=min_value),
+            ), None
 
         return phantom.APP_SUCCESS, parameter
 
@@ -165,7 +194,10 @@ class CofenseVisionUtils:
         """
         if parameter not in consts.VISION_VALID_BOOLEAN_VALUES:
             return action_result.set_status(
-                phantom.APP_ERROR, consts.VISION_ERROR_VALUE_LIST.format(key, ", ".join(consts.VISION_VALID_BOOLEAN_VALUES))
+                phantom.APP_ERROR,
+                consts.VISION_ERROR_VALUE_LIST.format(
+                    key, ", ".join(consts.VISION_VALID_BOOLEAN_VALUES)
+                ),
             ), None
 
         return phantom.APP_SUCCESS, parameter == "True"
@@ -181,7 +213,11 @@ class CofenseVisionUtils:
         if response.status_code in [200, 204]:
             return RetVal(phantom.APP_SUCCESS, {})
 
-        return RetVal(action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_EMPTY_RESPONSE.format(response.status_code)))
+        return RetVal(
+            action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_EMPTY_RESPONSE.format(response.status_code)
+            )
+        )
 
     def _process_html_response(self, response, action_result):
         """Process the html response returned from the server.
@@ -211,7 +247,9 @@ class CofenseVisionUtils:
         # Large HTML pages may be returned by the wrong URLs.
         # Use default error message in place of large HTML page.
         if len(message) > 500:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_HTML_RESPONSE))
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_HTML_RESPONSE)
+            )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message))
 
@@ -230,14 +268,20 @@ class CofenseVisionUtils:
                 resp_json = response.json()
         except Exception as e:
             error_message = self._get_error_message_from_exception(e)
-            return RetVal(action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_JSON_RESPONSE.format(error_message)))
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, consts.VISION_ERROR_JSON_RESPONSE.format(error_message)
+                )
+            )
 
         # Please specify the status codes here
         if 200 <= response.status_code < 399:
             return RetVal(phantom.APP_SUCCESS, resp_json)
 
         # You should process the error returned in the json
-        message = consts.VISION_ERROR_GENERAL_MESSAGE.format(response.status_code, response.text.replace("{", "{{").replace("}", "}}"))
+        message = consts.VISION_ERROR_GENERAL_MESSAGE.format(
+            response.status_code, response.text.replace("{", "{{").replace("}", "}}")
+        )
         message = f"Error from server. {message}"
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message))
@@ -257,11 +301,17 @@ class CofenseVisionUtils:
         # Add file to the vault
         self._connector.debug_print("Adding file to the Vault")
         success, message, vault_id = phantom_rules.vault_add(
-            container=container_id, file_location=f"{local_dir}/{self.filename}", file_name=file_name
+            container=container_id,
+            file_location=f"{local_dir}/{self.filename}",
+            file_name=file_name,
         )
 
         if not success:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Could not add file to the Vault: {message}"))
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Could not add file to the Vault: {message}"
+                )
+            )
 
         self._connector.debug_print("Added file to the Vault")
 
@@ -269,7 +319,11 @@ class CofenseVisionUtils:
         success, message, vault_info = phantom_rules.vault_info(vault_id, container_id=container_id)
 
         if not (success or vault_info):
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Could not find the file in the Vault: {message}"))
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Could not find the file in the Vault: {message}"
+                )
+            )
 
         # Find the file with the current filename from the list of files having the same ID
         for file in vault_info:
@@ -283,12 +337,16 @@ class CofenseVisionUtils:
             if os.path.exists(local_dir):
                 os.rmdir(local_dir)
         except Exception as e:
-            self._connector.debug_print(f"Unable to delete the temporary directory: {self._get_error_message_from_exception(e)}")
+            self._connector.debug_print(
+                f"Unable to delete the temporary directory: {self._get_error_message_from_exception(e)}"
+            )
 
         if vault_file:
             return RetVal(phantom.APP_SUCCESS, vault_file)
 
-        return RetVal(action_result.set_status(phantom.APP_ERROR, "Could not find the file in the Vault"))
+        return RetVal(
+            action_result.set_status(phantom.APP_ERROR, "Could not find the file in the Vault")
+        )
 
     def _process_stream_response(self, response, action_result):
         """Process the stream response returned from the server, saves it to a file and adds it to the vault.
@@ -299,7 +357,9 @@ class CofenseVisionUtils:
         """
         long_filename = None
         if not (200 <= response.status_code < 399):
-            message = consts.VISION_ERROR_GENERAL_MESSAGE.format(response.status_code, response.text.replace("{", "{{").replace("}", "}}"))
+            message = consts.VISION_ERROR_GENERAL_MESSAGE.format(
+                response.status_code, response.text.replace("{", "{{").replace("}", "}}")
+            )
             message = f"Error from server. {message}"
 
             return RetVal(action_result.set_status(phantom.APP_ERROR, message))
@@ -319,7 +379,8 @@ class CofenseVisionUtils:
         except Exception as e:
             return RetVal(
                 action_result.set_status(
-                    phantom.APP_ERROR, f"Unable to create temporary Vault folder {self._get_error_message_from_exception(e)}"
+                    phantom.APP_ERROR,
+                    f"Unable to create temporary Vault folder {self._get_error_message_from_exception(e)}",
                 )
             )
 
@@ -338,7 +399,10 @@ class CofenseVisionUtils:
                         f.write(chunk)
         except Exception as e:
             return RetVal(
-                action_result.set_status(phantom.APP_ERROR, f"Unable to write file to disk. Error: {self._get_error_message_from_exception(e)}"),
+                action_result.set_status(
+                    phantom.APP_ERROR,
+                    f"Unable to write file to disk. Error: {self._get_error_message_from_exception(e)}",
+                ),
                 None,
             )
 
@@ -379,7 +443,9 @@ class CofenseVisionUtils:
             return self._process_empty_response(response, action_result)
 
         # everything else is actually an error at this point
-        message = consts.VISION_ERROR_GENERAL_MESSAGE.format(response.status_code, response.text.replace("{", "{{").replace("}", "}}"))
+        message = consts.VISION_ERROR_GENERAL_MESSAGE.format(
+            response.status_code, response.text.replace("{", "{{").replace("}", "}}")
+        )
         message = f"Can't process response from server. {message}"
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message))
@@ -405,14 +471,23 @@ class CofenseVisionUtils:
         for attempt in range(max_retries + 1):
             try:
                 response = request_func(
-                    url, timeout=consts.VISION_REQUEST_TIMEOUT, verify=self._connector.config.get("verify_server_cert", True), **kwargs
+                    url,
+                    timeout=consts.VISION_REQUEST_TIMEOUT,
+                    verify=self._connector.config.get("verify_server_cert", True),
+                    **kwargs,
                 )
             except Exception as e:
                 error_message = self._get_error_message_from_exception(e)
-                return RetVal(action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_REST_CALL.format(error_message)))
+                return RetVal(
+                    action_result.set_status(
+                        phantom.APP_ERROR, consts.VISION_ERROR_REST_CALL.format(error_message)
+                    )
+                )
 
             is_retryable_status = response.status_code in consts.VISION_RETRYABLE_STATUS_CODES
-            retryable = is_retryable_status and (response.status_code == 429 or method.lower() != "post")
+            retryable = is_retryable_status and (
+                response.status_code == 429 or method.lower() != "post"
+            )
             if not retryable or attempt == max_retries:
                 break
 
@@ -461,7 +536,9 @@ class CofenseVisionUtils:
             "grant_type": "client_credentials",
         }
 
-        ret_val, resp_json = self.make_rest_call(consts.VISION_ENDPOINT_TOKEN, action_result, data=data, method="post", headers=headers)
+        ret_val, resp_json = self.make_rest_call(
+            consts.VISION_ENDPOINT_TOKEN, action_result, data=data, method="post", headers=headers
+        )
         if phantom.is_fail(ret_val):
             self._connector.state.pop(consts.VISION_STATE_TOKEN, None)
             return action_result.get_status()
@@ -470,12 +547,16 @@ class CofenseVisionUtils:
         try:
             self._access_token = resp_json[consts.VISION_STATE_ACCESS_TOKEN]
         except KeyError:
-            self._connector.debug_print("Unable to find the access token from the returned response")
+            self._connector.debug_print(
+                "Unable to find the access token from the returned response"
+            )
             self._connector.state.pop(consts.VISION_STATE_TOKEN, None)
             return action_result.set_status(phantom.APP_ERROR, "Token generation failed")
 
         self._connector.state[consts.VISION_STATE_TOKEN] = resp_json
-        self._connector.state[consts.VISION_STATE_TOKEN][consts.VISION_STATE_TOKEN_GENERATED_AT] = time.time()
+        self._connector.state[consts.VISION_STATE_TOKEN][consts.VISION_STATE_TOKEN_GENERATED_AT] = (
+            time.time()
+        )
 
         self._connector.debug_print("Token generated successfully")
         return action_result.set_status(phantom.APP_SUCCESS)
@@ -500,7 +581,9 @@ class CofenseVisionUtils:
         except (TypeError, ValueError):
             return False
 
-        return time.time() >= (generated_at + expires_in - consts.VISION_TOKEN_EXPIRY_BUFFER_SECONDS)
+        return time.time() >= (
+            generated_at + expires_in - consts.VISION_TOKEN_EXPIRY_BUFFER_SECONDS
+        )
 
     @staticmethod
     def _is_token_error_message(message):
@@ -536,12 +619,16 @@ class CofenseVisionUtils:
             headers.pop("Accept", None)
 
         if self._access_token and self._is_token_expired():
-            self._connector.debug_print("Token has expired based on the state file's expiry information. Hence, generating a new token.")
+            self._connector.debug_print(
+                "Token has expired based on the state file's expiry information. Hence, generating a new token."
+            )
             self._access_token = None
 
         if self._access_token:
             headers.update({"Authorization": f"Bearer {self._access_token}"})
-            ret_val, resp_json = self.make_rest_call(endpoint, action_result, method, headers=headers, **kwargs)
+            ret_val, resp_json = self.make_rest_call(
+                endpoint, action_result, method, headers=headers, **kwargs
+            )
             if phantom.is_success(ret_val):
                 return RetVal(phantom.APP_SUCCESS, resp_json)
             if not self._is_token_error_message(action_result.get_message()):
@@ -556,7 +643,9 @@ class CofenseVisionUtils:
             return RetVal(action_result.get_status())
 
         headers.update({"Authorization": f"Bearer {self._access_token}"})
-        ret_val, resp_json = self.make_rest_call(endpoint, action_result, method, headers=headers, **kwargs)
+        ret_val, resp_json = self.make_rest_call(
+            endpoint, action_result, method, headers=headers, **kwargs
+        )
         if phantom.is_fail(ret_val):
             return RetVal(action_result.get_status())
 
@@ -570,8 +659,11 @@ class CofenseVisionUtils:
         """
         try:
             if state.get(consts.VISION_STATE_TOKEN, {}).get(consts.VISION_STATE_ACCESS_TOKEN):
-                state[consts.VISION_STATE_TOKEN][consts.VISION_STATE_ACCESS_TOKEN] = encryption_helper.encrypt(
-                    state[consts.VISION_STATE_TOKEN][consts.VISION_STATE_ACCESS_TOKEN], self._connector.get_asset_id()
+                state[consts.VISION_STATE_TOKEN][consts.VISION_STATE_ACCESS_TOKEN] = (
+                    encryption_helper.encrypt(
+                        state[consts.VISION_STATE_TOKEN][consts.VISION_STATE_ACCESS_TOKEN],
+                        self._connector.get_asset_id(),
+                    )
                 )
         except Exception as e:
             self._connector.debug_print("Error occurred while encrypting the state file.", e)
@@ -586,8 +678,11 @@ class CofenseVisionUtils:
         """
         try:
             if state.get(consts.VISION_STATE_TOKEN, {}).get(consts.VISION_STATE_ACCESS_TOKEN):
-                state[consts.VISION_STATE_TOKEN][consts.VISION_STATE_ACCESS_TOKEN] = encryption_helper.decrypt(
-                    state[consts.VISION_STATE_TOKEN][consts.VISION_STATE_ACCESS_TOKEN], self._connector.get_asset_id()
+                state[consts.VISION_STATE_TOKEN][consts.VISION_STATE_ACCESS_TOKEN] = (
+                    encryption_helper.decrypt(
+                        state[consts.VISION_STATE_TOKEN][consts.VISION_STATE_ACCESS_TOKEN],
+                        self._connector.get_asset_id(),
+                    )
                 )
         except Exception as e:
             self._connector.debug_print("Error occurred while decrypting the state file.", e)
@@ -616,7 +711,9 @@ class CofenseVisionUtils:
         """
         if not value:
             if default_value:
-                return phantom.APP_SUCCESS, datetime.now(timezone.utc).strftime(consts.VISION_DATE_FORMAT)
+                return phantom.APP_SUCCESS, datetime.now(timezone.utc).strftime(
+                    consts.VISION_DATE_FORMAT
+                )
             return phantom.APP_SUCCESS, None
         try:
             date = parse(value)
@@ -636,12 +733,16 @@ class CofenseVisionUtils:
             return phantom.APP_SUCCESS, None
 
         if not re.fullmatch(consts.VISION_ISO8601_UTC_DATE_REGEX, value):
-            return action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_INVALID_ISO8601_UTC_DATE.format(key)), None
+            return action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_INVALID_ISO8601_UTC_DATE.format(key)
+            ), None
 
         try:
             parsed_date = datetime.strptime(value, consts.VISION_ISO8601_UTC_DATE_FORMAT)
         except ValueError:
-            return action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_INVALID_ISO8601_UTC_DATE.format(key)), None
+            return action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_INVALID_ISO8601_UTC_DATE.format(key)
+            ), None
 
         return phantom.APP_SUCCESS, parsed_date
 
@@ -655,7 +756,9 @@ class CofenseVisionUtils:
         :param to_key: input parameter key for to_date, used in error messages
         :return: phantom.APP_SUCCESS/phantom.APP_ERROR and a (from_date, to_date) tuple of the original values
         """
-        ret_val, parsed_from_date = self.validate_iso8601_utc_date(action_result, from_date, from_key)
+        ret_val, parsed_from_date = self.validate_iso8601_utc_date(
+            action_result, from_date, from_key
+        )
         if phantom.is_fail(ret_val):
             return action_result.get_status(), None
 
@@ -664,7 +767,10 @@ class CofenseVisionUtils:
             return action_result.get_status(), None
 
         if parsed_from_date and parsed_to_date and parsed_from_date > parsed_to_date:
-            return action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_FROM_DATE_AFTER_TO_DATE.format(from_key, to_key)), None
+            return action_result.set_status(
+                phantom.APP_ERROR,
+                consts.VISION_ERROR_FROM_DATE_AFTER_TO_DATE.format(from_key, to_key),
+            ), None
 
         return phantom.APP_SUCCESS, (from_date or None, to_date or None)
 
@@ -677,7 +783,9 @@ class CofenseVisionUtils:
         if not values:
             return phantom.APP_SUCCESS, None
 
-        sort_fields = consts.VISION_SUPPORTED_SORT_FIELDS.get(self._connector.get_action_identifier(), [])
+        sort_fields = consts.VISION_SUPPORTED_SORT_FIELDS.get(
+            self._connector.get_action_identifier(), []
+        )
         final_list = []
         value_list = self.split_value_list(values)
         for value in value_list:
@@ -708,7 +816,9 @@ class CofenseVisionUtils:
         :return: phantom.APP_SUCCESS/phantom.APP_ERROR and the list value
         """
         if not isinstance(response, dict) or not isinstance(response.get(key), list):
-            return action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_UNEXPECTED_RESPONSE_FORMAT), None
+            return action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_UNEXPECTED_RESPONSE_FORMAT
+            ), None
 
         return phantom.APP_SUCCESS, response[key]
 

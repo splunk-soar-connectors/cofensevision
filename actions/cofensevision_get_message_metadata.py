@@ -33,7 +33,10 @@ class GetMessageMetadataAction(BaseAction):
     def execute(self):
         """Execute the get message metadata action."""
         # Construct the parameters dict
-        params = {"internetMessageId": self._param["internet_message_id"], "recipientAddress": self._param["recipient_address"]}
+        params = {
+            "internetMessageId": self._param["internet_message_id"],
+            "recipientAddress": self._param["recipient_address"],
+        }
 
         status, response = self._connector.util.make_rest_call_helper(
             consts.VISION_ENDPOINT_MESSAGE_METADATA, self._action_result, params=params
@@ -43,11 +46,17 @@ class GetMessageMetadataAction(BaseAction):
             return self._action_result.get_status()
 
         if not response:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_ACTION_EMPTY_RESPONSE)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_ACTION_EMPTY_RESPONSE
+            )
 
         if not isinstance(response, dict):
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_UNEXPECTED_RESPONSE_FORMAT)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_UNEXPECTED_RESPONSE_FORMAT
+            )
 
         self._action_result.add_data(response)
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.VISION_GET_METADATA_SUCCESS)
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.VISION_GET_METADATA_SUCCESS
+        )

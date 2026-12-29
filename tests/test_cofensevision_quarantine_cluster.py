@@ -65,7 +65,9 @@ class TestQuarantineClusterAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
         self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_SUCCESS_QUARANTINE_CLUSTER_ACTION)
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], consts.VISION_SUCCESS_QUARANTINE_CLUSTER_ACTION
+        )
 
         mock_post.assert_called_with(
             f"{self.test_json['config']['base_url']}{consts.VISION_ENDPOINT_QUARANTINE_CLUSTER.format(cluster_id=cluster_id)}",
@@ -83,7 +85,10 @@ class TestQuarantineClusterAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_INT_PARAM.format(key=consts.VISION_PARAM_CLUSTER_ID))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_INT_PARAM.format(key=consts.VISION_PARAM_CLUSTER_ID),
+        )
 
     @patch("cofensevision_utils.requests.post")
     def test_quarantine_cluster_server_fail(self, mock_post):

@@ -32,7 +32,9 @@ class GetClusterAction(BaseAction):
     def execute(self):
         """Execute the get cluster action."""
         ret_val, cluster_id = self._connector.util.validate_integer(
-            self._action_result, self._param[consts.VISION_PARAM_CLUSTER_ID], consts.VISION_PARAM_CLUSTER_ID
+            self._action_result,
+            self._param[consts.VISION_PARAM_CLUSTER_ID],
+            consts.VISION_PARAM_CLUSTER_ID,
         )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
@@ -40,13 +42,19 @@ class GetClusterAction(BaseAction):
         params = {"excludeEmails": self._param.get("exclude_emails", False)}
 
         endpoint = consts.VISION_ENDPOINT_AI_CLUSTER.format(cluster_id=cluster_id)
-        ret_val, response = self._connector.util.make_rest_call_helper(endpoint, self._action_result, params=params)
+        ret_val, response = self._connector.util.make_rest_call_helper(
+            endpoint, self._action_result, params=params
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         if not response:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_ACTION_EMPTY_RESPONSE)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_ACTION_EMPTY_RESPONSE
+            )
 
         self._action_result.add_data(response)
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.VISION_SUCCESS_GET_CLUSTER_ACTION)
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.VISION_SUCCESS_GET_CLUSTER_ACTION
+        )

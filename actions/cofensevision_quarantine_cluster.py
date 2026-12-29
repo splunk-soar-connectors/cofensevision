@@ -32,17 +32,23 @@ class QuarantineClusterAction(BaseAction):
     def execute(self):
         """Execute the quarantine cluster action."""
         ret_val, cluster_id = self._connector.util.validate_integer(
-            self._action_result, self._param[consts.VISION_PARAM_CLUSTER_ID], consts.VISION_PARAM_CLUSTER_ID
+            self._action_result,
+            self._param[consts.VISION_PARAM_CLUSTER_ID],
+            consts.VISION_PARAM_CLUSTER_ID,
         )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         endpoint = consts.VISION_ENDPOINT_QUARANTINE_CLUSTER.format(cluster_id=cluster_id)
-        ret_val, response = self._connector.util.make_rest_call_helper(endpoint, self._action_result, method="post")
+        ret_val, response = self._connector.util.make_rest_call_helper(
+            endpoint, self._action_result, method="post"
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         if response:
             self._action_result.add_data(response)
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.VISION_SUCCESS_QUARANTINE_CLUSTER_ACTION)
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.VISION_SUCCESS_QUARANTINE_CLUSTER_ACTION
+        )

@@ -42,7 +42,9 @@ class TestGetMessageAttachmentAction(unittest.TestCase):
         # Reset the global object to avoid failures
         base_conn.connector_obj = None
         self.test_json = dict(cofensevision_config.TEST_JSON)
-        self.test_json.update({"action": "get message attachment", "identifier": "get_message_attachment"})
+        self.test_json.update(
+            {"action": "get message attachment", "identifier": "get_message_attachment"}
+        )
         self.tempfile = "test_file.txt"
         return super().setUp()
 
@@ -67,7 +69,8 @@ class TestGetMessageAttachmentAction(unittest.TestCase):
         ret_val = json.loads(ret_val)
 
         self.assertEqual(
-            ret_val["result_data"][0]["message"], "Please provide a valid file name including the extension in the 'filename' parameter"
+            ret_val["result_data"][0]["message"],
+            "Please provide a valid file name including the extension in the 'filename' parameter",
         )
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
@@ -104,8 +107,12 @@ class TestGetMessageAttachmentAction(unittest.TestCase):
             }
         ]
 
-        self.test_json.update({"user_session_token": cofensevision_config.get_session_id(self.connector)})
-        self.test_json.update({"container_id": cofensevision_config.create_container(self.connector)})
+        self.test_json.update(
+            {"user_session_token": cofensevision_config.get_session_id(self.connector)}
+        )
+        self.test_json.update(
+            {"container_id": cofensevision_config.create_container(self.connector)}
+        )
 
         with open(self.tempfile, "w") as f:
             f.write("Test data")
@@ -120,7 +127,9 @@ class TestGetMessageAttachmentAction(unittest.TestCase):
 
             ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
             ret_val = json.loads(ret_val)
-            self.assertEqual(ret_val["result_data"][0]["data"][0]["container_id"], self.test_json["container_id"])
+            self.assertEqual(
+                ret_val["result_data"][0]["data"][0]["container_id"], self.test_json["container_id"]
+            )
             self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
             self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
             self.assertEqual(ret_val["status"], "success")

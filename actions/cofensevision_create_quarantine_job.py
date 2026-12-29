@@ -36,15 +36,24 @@ class CreateQuarantineJobAction(BaseAction):
         emails = list()
         email_list = self._connector.util.split_value_list(quarantine_emails)
         if not email_list:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("quarantine_emails"))
+            return self._action_result.set_status(
+                phantom.APP_ERROR,
+                consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("quarantine_emails"),
+            )
         for email in email_list:
             values = self._connector.util.split_value_list(email, ":")
             if len(values) < 2:
-                return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("quarantine_emails"))
+                return self._action_result.set_status(
+                    phantom.APP_ERROR,
+                    consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("quarantine_emails"),
+                )
             for message_id in values[1:]:
                 emails.append({"internetMessageId": message_id, "recipientAddress": values[0]})
         ret_val, response = self._connector.util.make_rest_call_helper(
-            consts.VISION_ENDPOINT_QUARANTINE_JOBS, self._action_result, method="post", json={"quarantineEmails": emails}
+            consts.VISION_ENDPOINT_QUARANTINE_JOBS,
+            self._action_result,
+            method="post",
+            json={"quarantineEmails": emails},
         )
 
         if phantom.is_fail(ret_val):
@@ -52,4 +61,6 @@ class CreateQuarantineJobAction(BaseAction):
 
         self._action_result.add_data(response)
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.VISION_SUCCESS_CREATE_QUARANTINE_JOB)
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.VISION_SUCCESS_CREATE_QUARANTINE_JOB
+        )

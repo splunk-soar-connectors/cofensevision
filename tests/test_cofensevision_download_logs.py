@@ -65,8 +65,12 @@ class TestDownloadLogsAction(unittest.TestCase):
 
         self.test_json["parameters"] = [{}]
 
-        self.test_json.update({"user_session_token": cofensevision_config.get_session_id(self.connector)})
-        self.test_json.update({"container_id": cofensevision_config.create_container(self.connector)})
+        self.test_json.update(
+            {"user_session_token": cofensevision_config.get_session_id(self.connector)}
+        )
+        self.test_json.update(
+            {"container_id": cofensevision_config.create_container(self.connector)}
+        )
 
         with open(self.file_to_zip, "w") as f:
             f.write("Test log data")
@@ -85,7 +89,9 @@ class TestDownloadLogsAction(unittest.TestCase):
             ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
             ret_val = json.loads(ret_val)
             print(ret_val)
-            self.assertEqual(ret_val["result_data"][0]["data"][0]["container_id"], self.test_json["container_id"])
+            self.assertEqual(
+                ret_val["result_data"][0]["data"][0]["container_id"], self.test_json["container_id"]
+            )
             self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
             self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
             self.assertEqual(ret_val["status"], "success")

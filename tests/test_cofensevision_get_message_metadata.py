@@ -29,7 +29,11 @@ from cofensevision_connector import CofenseVisionConnector
 from tests import cofensevision_config
 
 
-OBJECT_NOT_FOUND = {"status": "NOT_FOUND", "message": "Object not found", "details": ["Unable to find the requested object"]}
+OBJECT_NOT_FOUND = {
+    "status": "NOT_FOUND",
+    "message": "Object not found",
+    "details": ["Unable to find the requested object"],
+}
 
 EMAIL_ADDRESS = "testuser@test.com"
 MESSAGE_ID = "<CAFRPxWtuVLQ8OspO8OK6bhcA66ahvjA@mail.test.com>"
@@ -46,7 +50,9 @@ class TestGetMessageMetadataAction(unittest.TestCase):
         """Set up method for the tests."""
         self.connector = CofenseVisionConnector()
         self.test_json = dict(cofensevision_config.TEST_JSON)
-        self.test_json.update({"action": "get message metadata", "identifier": "get_message_metadata"})
+        self.test_json.update(
+            {"action": "get message metadata", "identifier": "get_message_metadata"}
+        )
         return super().setUp()
 
     @patch("cofensevision_utils.requests.get")
@@ -89,7 +95,12 @@ class TestGetMessageMetadataAction(unittest.TestCase):
         """
         cofensevision_config.set_state_file(client_id=True, access_token=True)
 
-        self.test_json["parameters"] = [{"internet_message_id": "<bhcA66ahvjA@mail.test.com>", "recipient_address": EMAIL_ADDRESS}]
+        self.test_json["parameters"] = [
+            {
+                "internet_message_id": "<bhcA66ahvjA@mail.test.com>",
+                "recipient_address": EMAIL_ADDRESS,
+            }
+        ]
 
         mock_get.return_value.status_code = 404
         mock_get.return_value.headers = cofensevision_config.DEFAULT_HEADERS
@@ -104,7 +115,10 @@ class TestGetMessageMetadataAction(unittest.TestCase):
         self.assertEqual(ret_val["status"], "failed")
         self.assertIn("Error from server. Status code: 404", ret_val["result_data"][0]["message"])
 
-        expected_params = {"internetMessageId": "<bhcA66ahvjA@mail.test.com>", "recipientAddress": EMAIL_ADDRESS}
+        expected_params = {
+            "internetMessageId": "<bhcA66ahvjA@mail.test.com>",
+            "recipientAddress": EMAIL_ADDRESS,
+        }
 
         mock_get.assert_called_with(
             f"{self.test_json['config']['base_url']}{consts.VISION_ENDPOINT_MESSAGE_METADATA}",
@@ -123,7 +137,9 @@ class TestGetMessageMetadataAction(unittest.TestCase):
         """
         cofensevision_config.set_state_file(client_id=True, access_token=True)
 
-        self.test_json["parameters"] = [{"internet_message_id": MESSAGE_ID, "recipient_address": "te@test.com"}]
+        self.test_json["parameters"] = [
+            {"internet_message_id": MESSAGE_ID, "recipient_address": "te@test.com"}
+        ]
 
         mock_get.return_value.status_code = 404
         mock_get.return_value.headers = cofensevision_config.DEFAULT_HEADERS

@@ -32,9 +32,22 @@ from tests import cofensevision_config
 EXPECTED_HEADER = dict(cofensevision_config.ACTION_HEADER)
 EXPECTED_HEADER.update({"X-Cofense-IOC-Source": "Triage-1"})
 
-VALID_PARAMETERS = {"page": 0, "size": 50, "includeExpired": True, "since": "2021-12-31", "source": "Triage-1", "sort": "updatedAt:asc"}
+VALID_PARAMETERS = {
+    "page": 0,
+    "size": 50,
+    "includeExpired": True,
+    "since": "2021-12-31",
+    "source": "Triage-1",
+    "sort": "updatedAt:asc",
+}
 
-EXPECTED_PARAMETERS = {"page": 0, "size": 50, "includeExpired": False, "since": "2021-12-31T00:00:00.000000Z", "sort": ["updatedAt,asc"]}
+EXPECTED_PARAMETERS = {
+    "page": 0,
+    "size": 50,
+    "includeExpired": False,
+    "since": "2021-12-31T00:00:00.000000Z",
+    "sort": ["updatedAt,asc"],
+}
 
 
 class TestListIocAction(unittest.TestCase):
@@ -162,7 +175,9 @@ class TestListIocAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], "The server returned an unexpected empty response")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], "The server returned an unexpected empty response"
+        )
 
         expected_params = {"page": 0, "size": 50, "includeExpired": False}
         mock_get.assert_called_with(
@@ -188,7 +203,10 @@ class TestListIocAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_INT_PARAM.format(key="page"))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_INT_PARAM.format(key="page"),
+        )
 
     def test_list_iocs_invalid_size_fail(self):
         """Test the list iocs action with invalid 'size' parameter.
@@ -205,7 +223,10 @@ class TestListIocAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_INT_PARAM.format(key="size"))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_INT_PARAM.format(key="size"),
+        )
 
     def test_list_iocs_invalid_sort_format_fail(self):
         """Test the list iocs action with invalid 'sort' parameter.
@@ -222,7 +243,10 @@ class TestListIocAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("sort"))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("sort"),
+        )
 
     def test_list_iocs_invalid_sort_field_fail(self):
         """Test the list iocs action with invalid 'sort' parameter.
@@ -239,7 +263,10 @@ class TestListIocAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("sort"))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("sort"),
+        )
 
     def test_list_iocs_invalid_since_fail(self):
         """Test the list iocs action with invalid 'since' parameter.
@@ -256,4 +283,7 @@ class TestListIocAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("since"))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("since"),
+        )

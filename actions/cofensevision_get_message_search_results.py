@@ -32,17 +32,23 @@ class GetMessageSearchResultsAction(BaseAction):
 
     def execute(self):
         """Execute the  get message search results action."""
-        ret_val, search_id = self._connector.util.validate_integer(self._action_result, self._param["id"], "id")
+        ret_val, search_id = self._connector.util.validate_integer(
+            self._action_result, self._param["id"], "id"
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         page = self._param.get("page", consts.VISION_DEFAULT_PAGE_NUMBER)
-        ret_val, page = self._connector.util.validate_integer(self._action_result, page, "page", True)
+        ret_val, page = self._connector.util.validate_integer(
+            self._action_result, page, "page", True
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         size = self._param.get("size", consts.VISION_DEFAULT_PAGE_SIZE)
-        ret_val, size = self._connector.util.validate_integer(self._action_result, size, "size", max_value=consts.VISION_MAX_PAGE_SIZE)
+        ret_val, size = self._connector.util.validate_integer(
+            self._action_result, size, "size", max_value=consts.VISION_MAX_PAGE_SIZE
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
@@ -51,22 +57,30 @@ class GetMessageSearchResultsAction(BaseAction):
 
         ret_val, sort = self._connector.util.validate_sort_param(self._param.get("sort"))
         if phantom.is_fail(ret_val):
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("sort"))
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("sort")
+            )
         if sort:
             params["sort"] = sort
 
         # Make rest call to fetch the search results
         endpoint = f"{consts.VISION_ENDPOINT_MESSAGE_SEARCH}/{search_id}/results"
-        status, response = self._connector.util.make_rest_call_helper(endpoint, self._action_result, params=params)
+        status, response = self._connector.util.make_rest_call_helper(
+            endpoint, self._action_result, params=params
+        )
 
         if phantom.is_fail(status):
             return self._action_result.get_status()
 
         if not response:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_ACTION_EMPTY_RESPONSE)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_ACTION_EMPTY_RESPONSE
+            )
 
         # Add data into action result object
-        status, data_list = self._connector.util.extract_list_field(self._action_result, response, "messages")
+        status, data_list = self._connector.util.extract_list_field(
+            self._action_result, response, "messages"
+        )
         if phantom.is_fail(status):
             return self._action_result.get_status()
 

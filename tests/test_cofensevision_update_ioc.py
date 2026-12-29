@@ -34,7 +34,12 @@ VALID_PARAMETERS = {
     "expires_at": "2080-05-15",
 }
 
-EXPECTED_BODY = {"data": {"type": "ioc", "metadata": {"quarantine": {"expires_at": "2080-05-15T00:00:00.000000Z"}}}}
+EXPECTED_BODY = {
+    "data": {
+        "type": "ioc",
+        "metadata": {"quarantine": {"expires_at": "2080-05-15T00:00:00.000000Z"}},
+    }
+}
 
 
 class TestUpdateIocAction(unittest.TestCase):
@@ -59,7 +64,9 @@ class TestUpdateIocAction(unittest.TestCase):
                 test_json["parameters"] = [{"id": ioc_id, "expires_at": "2080-05-15"}]
                 result = json.loads(connector._handle_action(json.dumps(test_json), None))
                 self.assertEqual(result["status"], "failed")
-                self.assertEqual(result["result_data"][0]["message"], consts.VISION_ERROR_INVALID_IOC_ID)
+                self.assertEqual(
+                    result["result_data"][0]["message"], consts.VISION_ERROR_INVALID_IOC_ID
+                )
         mock_put.assert_not_called()
 
     @patch("cofensevision_utils.requests.put")
@@ -158,4 +165,7 @@ class TestUpdateIocAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("expires_at"))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("expires_at"),
+        )

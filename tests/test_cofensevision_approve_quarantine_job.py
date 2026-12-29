@@ -36,7 +36,9 @@ class TestApproveQuarantineJobAction(unittest.TestCase):
         """Set up method for the tests."""
         self.connector = CofenseVisionConnector()
         self.test_json = dict(cofensevision_config.TEST_JSON)
-        self.test_json.update({"action": "approve quarantine job", "identifier": "approve_quarantine_job"})
+        self.test_json.update(
+            {"action": "approve quarantine job", "identifier": "approve_quarantine_job"}
+        )
 
         return super().setUp()
 
@@ -61,7 +63,9 @@ class TestApproveQuarantineJobAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
         self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_SUCCESS_APPROVE_JOB_ACTION)
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], consts.VISION_SUCCESS_APPROVE_JOB_ACTION
+        )
 
         mock_put.assert_called_with(
             f"{self.test_json['config']['base_url']}{consts.VISION_ENDPOINT_APPROVE_QUARANTINE_JOBS.format(job_id=job_id)}",
@@ -80,18 +84,26 @@ class TestApproveQuarantineJobAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_INT_PARAM.format(key=consts.VISION_PARAM_JOB_ID))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_INT_PARAM.format(key=consts.VISION_PARAM_JOB_ID),
+        )
 
     def test_approve_quarantine_job_invalid_message_count_fail(self):
         """Test the approve quarantine job action with invalid 'message count' parameter."""
-        self.test_json["parameters"] = [{consts.VISION_PARAM_JOB_ID: "1234", "message_count": "non_numeric"}]
+        self.test_json["parameters"] = [
+            {consts.VISION_PARAM_JOB_ID: "1234", "message_count": "non_numeric"}
+        ]
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_INT_PARAM.format(key="message count"))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_INT_PARAM.format(key="message count"),
+        )
 
     @patch("cofensevision_utils.requests.put")
     def test_approve_quarantine_job_non_pending_fail(self, mock_put):

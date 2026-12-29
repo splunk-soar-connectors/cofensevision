@@ -43,7 +43,9 @@ class OnPollAction(BaseAction):
 
         :param key: state key to drop
         """
-        self._connector.debug_print(f"Discarding the unusable '{key}' state entry: {self._connector.state.get(key)!r}")
+        self._connector.debug_print(
+            f"Discarding the unusable '{key}' state entry: {self._connector.state.get(key)!r}"
+        )
         self._connector.state.pop(key, None)
         self._connector.is_state_updated = True
 
@@ -52,8 +54,12 @@ class OnPollAction(BaseAction):
 
         :return: phantom.APP_SUCCESS/phantom.APP_ERROR, start date and end date
         """
-        lag = self._connector.config.get(consts.VISION_CONFIG_INGESTION_LAG, consts.VISION_ON_POLL_DEFAULT_INGESTION_LAG)
-        ret_val, lag = self._connector.util.validate_integer(self._action_result, lag, consts.VISION_CONFIG_INGESTION_LAG, allow_zero=True)
+        lag = self._connector.config.get(
+            consts.VISION_CONFIG_INGESTION_LAG, consts.VISION_ON_POLL_DEFAULT_INGESTION_LAG
+        )
+        ret_val, lag = self._connector.util.validate_integer(
+            self._action_result, lag, consts.VISION_CONFIG_INGESTION_LAG, allow_zero=True
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status(), None, None
 
@@ -67,12 +73,16 @@ class OnPollAction(BaseAction):
             key = consts.VISION_CONFIG_START_TIME_POLL_NOW
         else:
             last_ingested_date = self._connector.state.get(consts.VISION_STATE_LAST_INGESTED_DATE)
-            if last_ingested_date is not None and not self._connector.util.parse_utc_datetime(last_ingested_date):
+            if last_ingested_date is not None and not self._connector.util.parse_utc_datetime(
+                last_ingested_date
+            ):
                 self._discard_state_entry(consts.VISION_STATE_LAST_INGESTED_DATE)
                 last_ingested_date = None
 
             if last_ingested_date:
-                self._connector.debug_print(f"Fetching the clusters ingested after the last polled date: {last_ingested_date}")
+                self._connector.debug_print(
+                    f"Fetching the clusters ingested after the last polled date: {last_ingested_date}"
+                )
                 return phantom.APP_SUCCESS, last_ingested_date, end_time
 
             key = consts.VISION_CONFIG_START_TIME
@@ -109,8 +119,12 @@ class OnPollAction(BaseAction):
             maximum containers and maximum artifacts of a POLL NOW run
         """
         failed = (None, None, None)
-        max_artifacts = self._connector.config.get(consts.VISION_CONFIG_MAX_ARTIFACTS, consts.VISION_ON_POLL_DEFAULT_MAX_ARTIFACTS)
-        ret_val, max_artifacts = self._connector.util.validate_integer(self._action_result, max_artifacts, consts.VISION_CONFIG_MAX_ARTIFACTS)
+        max_artifacts = self._connector.config.get(
+            consts.VISION_CONFIG_MAX_ARTIFACTS, consts.VISION_ON_POLL_DEFAULT_MAX_ARTIFACTS
+        )
+        ret_val, max_artifacts = self._connector.util.validate_integer(
+            self._action_result, max_artifacts, consts.VISION_CONFIG_MAX_ARTIFACTS
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status(), *failed
 
@@ -155,12 +169,16 @@ class OnPollAction(BaseAction):
             # cannot be deduplicated, so the email is skipped here, before chunking, so that a
             # cluster made only of such emails never produces an empty container.
             if not email.get("combinedMessageId"):
-                self._connector.debug_print(f"Skipping an email without an identifier in the cluster {cluster.get('id')}")
+                self._connector.debug_print(
+                    f"Skipping an email without an identifier in the cluster {cluster.get('id')}"
+                )
                 continue
 
             processed_on = self._connector.util.parse_utc_datetime(email.get("processedOn"))
             if not processed_on:
-                self._connector.debug_print(f"Skipping an email without a valid ingestion timestamp in the cluster {cluster.get('id')}")
+                self._connector.debug_print(
+                    f"Skipping an email without a valid ingestion timestamp in the cluster {cluster.get('id')}"
+                )
                 continue
 
             if window_start <= processed_on < window_end:
@@ -230,23 +248,33 @@ class OnPollAction(BaseAction):
         # its oldest email. The identifier keeps the newest one, which the deduplication relies on.
         oldest = emails[0].get("processedOn")
         name = consts.VISION_CONTAINER_NAME.format(
-            title=cluster.get("title") or consts.VISION_CONTAINER_DEFAULT_TITLE, cluster_id=cluster_id, oldest=oldest
+            title=cluster.get("title") or consts.VISION_CONTAINER_DEFAULT_TITLE,
+            cluster_id=cluster_id,
+            oldest=oldest,
         )
         if chunks > 1:
             name = consts.VISION_CONTAINER_NAME_PART.format(name=name, part=chunk + 1, parts=chunks)
         container = {
             "name": name,
-            "source_data_identifier": consts.VISION_CONTAINER_SDI.format(cluster_id=cluster_id, newest=newest, chunk=chunk),
+            "source_data_identifier": consts.VISION_CONTAINER_SDI.format(
+                cluster_id=cluster_id, newest=newest, chunk=chunk
+            ),
             "description": " ".join(
                 filter(
                     None,
                     [
                         cluster.get("userNote"),
-                        consts.VISION_CONTAINER_DESCRIPTION.format(cluster_id=cluster_id, from_date=from_date, to_date=to_date),
+                        consts.VISION_CONTAINER_DESCRIPTION.format(
+                            cluster_id=cluster_id, from_date=from_date, to_date=to_date
+                        ),
                     ],
                 )
             ),
-            "data": {key: value for key, value in cluster.items() if key != consts.VISION_CLUSTER_EMAIL_KEY},
+            "data": {
+                key: value
+                for key, value in cluster.items()
+                if key != consts.VISION_CLUSTER_EMAIL_KEY
+            },
         }
 
         container_label = self._connector.config.get("ingest", {}).get("container_label")
@@ -317,7 +345,9 @@ class OnPollAction(BaseAction):
         # ("fromDateTime must be before toDateTime"). Nothing is due yet, so the cycle is a no-op
         # and the cursor is left untouched for the next one.
         if window_start >= window_end:
-            self._connector.debug_print(f"Nothing to poll yet, the window {from_date} - {to_date} is empty")
+            self._connector.debug_print(
+                f"Nothing to poll yet, the window {from_date} - {to_date} is empty"
+            )
             summary = consts.VISION_SUCCESS_ON_POLL.format(emails=0, clusters=0, containers=0)
             self._connector.save_progress(summary)
             return self._action_result.set_status(phantom.APP_SUCCESS, summary)
@@ -352,7 +382,9 @@ class OnPollAction(BaseAction):
                 # Every returned cluster has at least one email in the window, so an empty list
                 # means the cluster only carries emails this cycle must not ingest
                 if not emails:
-                    self._connector.debug_print(f"Skipping the cluster {cluster_id} without emails ingested in the polling window")
+                    self._connector.debug_print(
+                        f"Skipping the cluster {cluster_id} without emails ingested in the polling window"
+                    )
                     continue
 
                 # POLL NOW keeps no state to resume from, so its container_count and artifact_count
@@ -370,7 +402,12 @@ class OnPollAction(BaseAction):
                     if max_containers and total_containers >= max_containers:
                         break
                     ret_val, ingested_emails = self._save_cluster(
-                        cluster, emails[start : start + max_artifacts], from_date, to_date, chunk, len(chunk_starts)
+                        cluster,
+                        emails[start : start + max_artifacts],
+                        from_date,
+                        to_date,
+                        chunk,
+                        len(chunk_starts),
                     )
                     if phantom.is_fail(ret_val):
                         return self._action_result.get_status()
@@ -380,7 +417,9 @@ class OnPollAction(BaseAction):
 
                 total_clusters += 1
 
-                if (max_containers and total_containers >= max_containers) or (max_poll_artifacts and total_emails >= max_poll_artifacts):
+                if (max_containers and total_containers >= max_containers) or (
+                    max_poll_artifacts and total_emails >= max_poll_artifacts
+                ):
                     limit_reached = True
                     break
 
@@ -392,7 +431,9 @@ class OnPollAction(BaseAction):
         if not self._connector.is_poll_now():
             self._update_state(to_date)
 
-        summary = consts.VISION_SUCCESS_ON_POLL.format(emails=total_emails, clusters=total_clusters, containers=total_containers)
+        summary = consts.VISION_SUCCESS_ON_POLL.format(
+            emails=total_emails, clusters=total_clusters, containers=total_containers
+        )
         self._connector.save_progress(summary)
 
         return self._action_result.set_status(phantom.APP_SUCCESS, summary)

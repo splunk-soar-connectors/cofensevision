@@ -61,7 +61,9 @@ class TestGetMessageSearchAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
         self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Fetched message search successfully")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], "Fetched message search successfully"
+        )
 
         mock_get.assert_called_with(
             f"{self.test_json['config']['base_url']}{consts.VISION_ENDPOINT_MESSAGE_SEARCH}/{search_id}",
@@ -79,7 +81,10 @@ class TestGetMessageSearchAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Please provide a valid integer value in the 'id' parameter")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            "Please provide a valid integer value in the 'id' parameter",
+        )
 
     @patch("cofensevision_utils.requests.get")
     def test_get_message_search_not_found(self, mock_get):
@@ -93,7 +98,11 @@ class TestGetMessageSearchAction(unittest.TestCase):
 
         self.test_json["parameters"] = [{"id": search_id}]
 
-        response_json = {"status": "NOT_FOUND", "message": "Object not found", "details": ["Unable to find the requested object"]}
+        response_json = {
+            "status": "NOT_FOUND",
+            "message": "Object not found",
+            "details": ["Unable to find the requested object"],
+        }
 
         mock_get.return_value.status_code = 404
         mock_get.return_value.headers = cofensevision_config.DEFAULT_HEADERS

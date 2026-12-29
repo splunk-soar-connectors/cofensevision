@@ -68,17 +68,27 @@ VISION_TOKEN_ERROR_KEYWORDS = (
 VISION_IOC_SOURCE_HEADER = "X-Cofense-IOC-Source"
 
 # Status and Error messages
-VISION_ERROR_MESSAGE_UNAVAILABLE = "Error message unavailable. Please check the asset configuration and|or action parameters"
+VISION_ERROR_MESSAGE_UNAVAILABLE = (
+    "Error message unavailable. Please check the asset configuration and|or action parameters"
+)
 VISION_ERROR_INVALID_INT_PARAM = "Please provide a valid integer value in the '{key}' parameter"
-VISION_ERROR_NEGATIVE_INT_PARAM = "Please provide a valid non-negative integer value in the '{key}' parameter"
-VISION_ERROR_ZERO_INT_PARAM = "Please provide a non-zero positive integer value in the '{key}' parameter"
-VISION_ERROR_MAX_ALLOWED_INT_PARAM = "Please provide a non-zero positive integer value upto {max} in the '{key}' parameter"
+VISION_ERROR_NEGATIVE_INT_PARAM = (
+    "Please provide a valid non-negative integer value in the '{key}' parameter"
+)
+VISION_ERROR_ZERO_INT_PARAM = (
+    "Please provide a non-zero positive integer value in the '{key}' parameter"
+)
+VISION_ERROR_MAX_ALLOWED_INT_PARAM = (
+    "Please provide a non-zero positive integer value upto {max} in the '{key}' parameter"
+)
 VISION_ERROR_EMPTY_RESPONSE = "Status code: {}. Empty response and no information in the header"
 VISION_ERROR_HTML_RESPONSE = "Error parsing html response"
 VISION_ERROR_JSON_RESPONSE = "Unable to parse JSON response. Error: {0}"
 VISION_ERROR_GENERAL_MESSAGE = "Status code: {0}, Data from server: {1}"
 VISION_ERROR_REST_CALL = "Error connecting to server. Details: {0}"
-VISION_ERROR_STATE_FILE_CORRUPT = "Error occurred while loading the state file. Resetting the state file with the default format."
+VISION_ERROR_STATE_FILE_CORRUPT = (
+    "Error occurred while loading the state file. Resetting the state file with the default format."
+)
 VISION_SUCCESS_TEST_CONNECTIVITY = "Test Connectivity Passed"
 VISION_ERROR_TEST_CONNECTIVITY = "Test Connectivity Failed"
 VISION_ERROR_SYSTEM_HEALTH = "Failed to get the system health status"
@@ -86,20 +96,30 @@ VISION_SUCCESS_SYSTEM_HEALTH = "Cofense Vision is up and running"
 VISION_ERROR_ACTION_EMPTY_RESPONSE = "The server returned an unexpected empty response"
 VISION_ERROR_UNEXPECTED_RESPONSE_FORMAT = "The server returned a response in an unexpected format"
 VISION_ERROR_TEST_CONNECTIVITY_INVALID_STATUS = "Error message: Server status is {}"
-VISION_ERROR_EXTRA_VALUES = "The {0} parameter has more than {1} values. Please enter max {1} values to create a search."
-VISION_ERROR_INVALID_MD5_VALUE = "Please provide a valid value for MD5 Hash in the attachment_hashes parameter"
-VISION_ERROR_INVALID_SHA256_VALUE = "Please provide a valid value for SHA256 Hash in the attachment_hashes parameter"
+VISION_ERROR_EXTRA_VALUES = (
+    "The {0} parameter has more than {1} values. Please enter max {1} values to create a search."
+)
+VISION_ERROR_INVALID_MD5_VALUE = (
+    "Please provide a valid value for MD5 Hash in the attachment_hashes parameter"
+)
+VISION_ERROR_INVALID_SHA256_VALUE = (
+    "Please provide a valid value for SHA256 Hash in the attachment_hashes parameter"
+)
 VISION_ERROR_INVALID_HASH_TYPE_VALUE = "Please provide a valid hashType in attachment_hashes parameter. Allowed values are : SHA256, MD5 "
 VISION_ERROR_INVALID_HASH_VALUE = "Please provide a valid value for attachment_hashes parameter. "
 VISION_ERROR_INVALID_IOC_ID = "Please provide a 32-character hexadecimal IOC ID"
 VISION_ERROR_INVALID_DATE_FORMAT = "Please provide a value of {} parameter in valid date format"
 VISION_ERROR_INVALID_HEADER = "Please provide a valid value of headers parameter"
 VISION_ERROR_VALUE_LIST = "Please provide a valid value for '{}' parameter. Valid values are: {}"
-VISION_ERROR_INVALID_FILENAME = "Please provide a valid file name including the extension in the 'filename' parameter"
+VISION_ERROR_INVALID_FILENAME = (
+    "Please provide a valid file name including the extension in the 'filename' parameter"
+)
 VISION_SUCCESS_GET_MESSAGE_SEARCH_ACTION = "Fetched message search successfully"
 VISION_SUCCESS_SEARCHABLE_HEADERS_ACTION = "Fetched searchable headers successfully"
 VISION_SUCCESS_GET_IOC_ACTION = "Fetched IOC successfully"
-VISION_SUCCESS_DELETE_IOC_ACTION = "Delete IOC action ran successfully and IOC with MD5 ID {} is deleted"
+VISION_SUCCESS_DELETE_IOC_ACTION = (
+    "Delete IOC action ran successfully and IOC with MD5 ID {} is deleted"
+)
 VISION_SUCCESS_CREATE_QUARANTINE_JOB = "Created a quarantine job successfully"
 VISION_SUCCESS_DELETE_QUARANTINE_JOB = "Deleted the quarantine job successfully"
 VISION_ERROR_INVALID_PARAMETER_VALUE = "Please provide valid value in the '{}' parameter"
@@ -107,9 +127,13 @@ VISION_GET_METADATA_SUCCESS = "Retrieved message metadata successfully"
 VISION_UPDATE_IOC_SUCCESS = "Updated the IOC successfully"
 VISION_SUCCESS_GET_LAST_IOC_ACTION = "Get Last IOC Action succeeded, MD5 ID of fetched IOC : {}"
 VISION_NO_HASH_PARAMETER = "Please provide a value for at least one of the hash parameters"
-VISION_ERROR_BOTH_HASH_PARAMETERS = "Please provide only one of the 'md5' or 'sha256' parameters, not both"
+VISION_ERROR_BOTH_HASH_PARAMETERS = (
+    "Please provide only one of the 'md5' or 'sha256' parameters, not both"
+)
 VISION_ERROR_INVALID_MD5_PARAMETER = "Please provide a valid MD5 value in the 'md5' parameter"
-VISION_ERROR_INVALID_SHA256_PARAMETER = "Please provide a valid SHA256 value in the 'sha256' parameter"
+VISION_ERROR_INVALID_SHA256_PARAMETER = (
+    "Please provide a valid SHA256 value in the 'sha256' parameter"
+)
 VISION_SUCCESS_APPROVE_JOB_ACTION = "The quarantine job has been approved successfully"
 VISION_SUCCESS_RESTORE_JOB_ACTION = "Successfully initiated the restore process"
 VISION_SUCCESS_GET_JOB_ACTION = "Successfully retrieved the quarantine job information"
@@ -123,14 +147,22 @@ VISION_SUCCESS_QUARANTINE_CLUSTER_ACTION = "Successfully created a quarantine jo
 VISION_SUCCESS_GET_AI_CONFIG_ACTION = "Successfully retrieved the Vision AI configuration"
 VISION_SUCCESS_UPDATE_AI_CONFIG_ACTION = "Successfully updated the Vision AI configuration"
 VISION_ERROR_MISSING_UPDATE_PARAMETER = "Please provide at least one parameter to update"
-VISION_ERROR_MISSING_SEARCH_FILTER = "Please provide at least one filter parameter to create a search"
-VISION_ERROR_INVALID_RANGE_PARAM = "Please provide a valid integer value in the '{key}' parameter between {min} and {max}"
-VISION_ERROR_INVALID_MIN_VALUE_PARAM = "Please provide a valid integer value in the '{key}' parameter greater than or equal to {min}"
+VISION_ERROR_MISSING_SEARCH_FILTER = (
+    "Please provide at least one filter parameter to create a search"
+)
+VISION_ERROR_INVALID_RANGE_PARAM = (
+    "Please provide a valid integer value in the '{key}' parameter between {min} and {max}"
+)
+VISION_ERROR_INVALID_MIN_VALUE_PARAM = (
+    "Please provide a valid integer value in the '{key}' parameter greater than or equal to {min}"
+)
 VISION_ERROR_INVALID_ISO8601_UTC_DATE = (
     "Please provide a valid value in the '{}' parameter. The date and time must be in UTC in ISO 8601 format "
     "(YYYY-MM-DDTHH:MM:SS.sssZ), for example: 2024-05-31T00:00:00.000Z"
 )
-VISION_ERROR_FROM_DATE_AFTER_TO_DATE = "The '{}' parameter value must not be greater than the '{}' parameter value"
+VISION_ERROR_FROM_DATE_AFTER_TO_DATE = (
+    "The '{}' parameter value must not be greater than the '{}' parameter value"
+)
 
 # Consts
 VISION_REQUEST_TIMEOUT = 120
@@ -148,13 +180,46 @@ VISION_DEFAULT_HEADERS = {"Accept": "application/json", "Content-Type": "applica
 VISION_HASH_TYPE_MD5 = "MD5"
 VISION_HASH_TYPE_SHA256 = "SHA256"
 VISION_MAX_ALLOWED_VALUES = 3
-VISION_VALID_SORT_PROPERTY = ["id", "createdBy", "createdDate", "modifiedBy", "modifiedDate", "receivedAfterDate", "receivedBeforeDate"]
+VISION_VALID_SORT_PROPERTY = [
+    "id",
+    "createdBy",
+    "createdDate",
+    "modifiedBy",
+    "modifiedDate",
+    "receivedAfterDate",
+    "receivedBeforeDate",
+]
 VISION_VALID_SORT_ORDER = ["asc", "desc"]
 VISION_THREAT_TYPES = ["domain", "md5", "sender", "sha256", "subject", "url"]
 VISION_SUPPORTED_SORT_FIELDS = {
-    "list_quarantine_jobs": ["id", "createdBy", "createdDate", "modifiedBy", "modifiedDate", "stopRequested"],
-    "list_message_searches": ["id", "createdBy", "createdDate", "modifiedBy", "modifiedDate", "receivedAfterDate", "receivedBeforeDate"],
-    "get_message_search_results": ["id", "subject", "createdOn", "sentOn", "processedOn", "htmlBody", "md5", "sha1", "sha256"],
+    "list_quarantine_jobs": [
+        "id",
+        "createdBy",
+        "createdDate",
+        "modifiedBy",
+        "modifiedDate",
+        "stopRequested",
+    ],
+    "list_message_searches": [
+        "id",
+        "createdBy",
+        "createdDate",
+        "modifiedBy",
+        "modifiedDate",
+        "receivedAfterDate",
+        "receivedBeforeDate",
+    ],
+    "get_message_search_results": [
+        "id",
+        "subject",
+        "createdOn",
+        "sentOn",
+        "processedOn",
+        "htmlBody",
+        "md5",
+        "sha1",
+        "sha256",
+    ],
     "list_iocs": ["updatedAt"],
 }
 VISION_JOB_STATUS = ["NEW", "PENDING_APPROVAL", "QUEUED", "RUNNING", "COMPLETED", "FAILED"]
@@ -181,7 +246,13 @@ VISION_MAX_CLUSTER_RAPID_GROWTH_TIME = 86400000
 VISION_VALID_BOOLEAN_VALUES = ["True", "False"]
 
 # Action Parameters
-VISION_UPDATE_IOCS_REQUIRED_PARAMS = ["threat_type", "threat_value", "threat_level", "created_at", "source_id"]
+VISION_UPDATE_IOCS_REQUIRED_PARAMS = [
+    "threat_type",
+    "threat_value",
+    "threat_level",
+    "created_at",
+    "source_id",
+]
 VISION_PARAM_SENDERS = "senders"
 VISION_PARAM_SUBJECTS = "subjects"
 VISION_PARAM_ATTACHMENT_NAMES = "attachment_names"
@@ -212,8 +283,12 @@ VISION_ERROR_INVALID_START_TIME = (
     "Please provide a valid value in the '{key}' parameter. Supported formats are relative time, for example 1d, 6h, "
     "or a UTC date, for example 2024-05-31T00:00:00Z"
 )
-VISION_ERROR_SAVE_CONTAINER = "Error occurred while saving the container for the cluster ID {cluster_id}. Error: {error}"
-VISION_ERROR_SAVE_ARTIFACTS = "Error occurred while saving the artifacts for the cluster ID {cluster_id}. Error: {error}"
+VISION_ERROR_SAVE_CONTAINER = (
+    "Error occurred while saving the container for the cluster ID {cluster_id}. Error: {error}"
+)
+VISION_ERROR_SAVE_ARTIFACTS = (
+    "Error occurred while saving the artifacts for the cluster ID {cluster_id}. Error: {error}"
+)
 VISION_SUCCESS_ON_POLL = "Ingested {emails} email(s) from {clusters} cluster(s) into {containers} container(s) successfully"
 VISION_ON_POLL_PAGE_SIZE = 50
 VISION_ON_POLL_DEFAULT_START_TIME = "1d"
@@ -236,7 +311,13 @@ VISION_ON_POLL_CEF_TYPES = {
 }
 VISION_ON_POLL_DATE_FORMAT = "%Y-%m-%dT%H:%M:%S.%f"
 VISION_RELATIVE_TIME_REGEX = r"(\d+)\s*([smhdw])"
-VISION_RELATIVE_TIME_UNITS = {"s": "seconds", "m": "minutes", "h": "hours", "d": "days", "w": "weeks"}
+VISION_RELATIVE_TIME_UNITS = {
+    "s": "seconds",
+    "m": "minutes",
+    "h": "hours",
+    "d": "days",
+    "w": "weeks",
+}
 # The v6 aiClusters endpoint returns a bare JSON array of clusters; the emails of a
 # cluster are carried in its "emails" key, which may be null.
 VISION_CLUSTER_EMAIL_KEY = "emails"

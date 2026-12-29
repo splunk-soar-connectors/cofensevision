@@ -37,15 +37,22 @@ class GetLastIocAction(BaseAction):
         headers[consts.VISION_IOC_SOURCE_HEADER] = ioc_source
 
         # Connect to the ioc endpoint to get the last updated IOC from the local IOC Repository
-        ret_val, response = self._connector.util.make_rest_call_helper(consts.VISION_ENDPOINT_IOC_LAST, self._action_result, headers=headers)
+        ret_val, response = self._connector.util.make_rest_call_helper(
+            consts.VISION_ENDPOINT_IOC_LAST, self._action_result, headers=headers
+        )
 
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         if not response or not response.get("data"):
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_ACTION_EMPTY_RESPONSE)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_ACTION_EMPTY_RESPONSE
+            )
 
         self._action_result.add_data(response["data"])
         self._action_result.update_summary({"ioc_id": response["data"]["id"]})
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.VISION_SUCCESS_GET_LAST_IOC_ACTION.format(response["data"]["id"]))
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS,
+            consts.VISION_SUCCESS_GET_LAST_IOC_ACTION.format(response["data"]["id"]),
+        )

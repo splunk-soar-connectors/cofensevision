@@ -49,8 +49,12 @@ class ApproveQuarantineJobAction(BaseAction):
 
         endpoint = consts.VISION_ENDPOINT_APPROVE_QUARANTINE_JOBS.format(job_id=job_id)
         # Connect to the quarantine job endpoint to approve the given job.
-        ret_val, _ = self._connector.util.make_rest_call_helper(endpoint, self._action_result, method="put", params=params)
+        ret_val, _ = self._connector.util.make_rest_call_helper(
+            endpoint, self._action_result, method="put", params=params
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.VISION_SUCCESS_APPROVE_JOB_ACTION)
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.VISION_SUCCESS_APPROVE_JOB_ACTION
+        )

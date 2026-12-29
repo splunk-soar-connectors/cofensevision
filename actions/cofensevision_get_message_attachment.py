@@ -38,24 +38,36 @@ class GetMessageAttachmentAction(BaseAction):
         sha256 = self._param.get("sha256")
 
         if not (md5 or sha256):
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_NO_HASH_PARAMETER)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_NO_HASH_PARAMETER
+            )
 
         if md5 and sha256:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_BOTH_HASH_PARAMETERS)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_BOTH_HASH_PARAMETERS
+            )
 
         if md5 and not ph_utils.is_md5(md5):
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_INVALID_MD5_PARAMETER)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_INVALID_MD5_PARAMETER
+            )
 
         if sha256 and not ph_utils.is_sha256(sha256):
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_INVALID_SHA256_PARAMETER)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_INVALID_SHA256_PARAMETER
+            )
 
         # Check the existence of extension in the filename
         filename = self._param["filename"]
         if filename != os.path.basename(filename) or "\\" in filename or filename in {".", ".."}:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_INVALID_FILENAME)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_INVALID_FILENAME
+            )
         _, ext = os.path.splitext(filename)
         if not ext or ext == ".":
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_INVALID_FILENAME)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_INVALID_FILENAME
+            )
         self._connector.util.filename = filename
 
         # Create a params dict to pass in the request
@@ -76,7 +88,9 @@ class GetMessageAttachmentAction(BaseAction):
             return self._action_result.get_status()
 
         if not vault_info or not vault_info.get("vault_id"):
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_ACTION_EMPTY_RESPONSE)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_ACTION_EMPTY_RESPONSE
+            )
 
         self._action_result.add_data(vault_info)
         self._action_result.update_summary({"vault_id": vault_info["vault_id"]})

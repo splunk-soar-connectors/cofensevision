@@ -37,10 +37,15 @@ class CreateMessageSearchAction(BaseAction):
         :return: phantom.APP_SUCCESS/phantom.APP_ERROR
         """
         if consts.VISION_PARAM_SUBJECTS in self._param:
-            subjects = self._connector.util.split_value_list(self._param[consts.VISION_PARAM_SUBJECTS])
+            subjects = self._connector.util.split_value_list(
+                self._param[consts.VISION_PARAM_SUBJECTS]
+            )
             if len(subjects) > consts.VISION_MAX_ALLOWED_VALUES:
                 return self._action_result.set_status(
-                    phantom.APP_ERROR, consts.VISION_ERROR_EXTRA_VALUES.format(consts.VISION_PARAM_SUBJECTS, consts.VISION_MAX_ALLOWED_VALUES)
+                    phantom.APP_ERROR,
+                    consts.VISION_ERROR_EXTRA_VALUES.format(
+                        consts.VISION_PARAM_SUBJECTS, consts.VISION_MAX_ALLOWED_VALUES
+                    ),
                 )
 
             body["subjects"] = subjects
@@ -53,10 +58,15 @@ class CreateMessageSearchAction(BaseAction):
         :return: phantom.APP_SUCCESS/phantom.APP_ERROR
         """
         if consts.VISION_PARAM_SENDERS in self._param:
-            senders = self._connector.util.split_value_list(self._param[consts.VISION_PARAM_SENDERS])
+            senders = self._connector.util.split_value_list(
+                self._param[consts.VISION_PARAM_SENDERS]
+            )
             if len(senders) > consts.VISION_MAX_ALLOWED_VALUES:
                 return self._action_result.set_status(
-                    phantom.APP_ERROR, consts.VISION_ERROR_EXTRA_VALUES.format(consts.VISION_PARAM_SENDERS, consts.VISION_MAX_ALLOWED_VALUES)
+                    phantom.APP_ERROR,
+                    consts.VISION_ERROR_EXTRA_VALUES.format(
+                        consts.VISION_PARAM_SENDERS, consts.VISION_MAX_ALLOWED_VALUES
+                    ),
                 )
 
             body["senders"] = senders
@@ -69,11 +79,15 @@ class CreateMessageSearchAction(BaseAction):
         :return: phantom.APP_SUCCESS/phantom.APP_ERROR
         """
         if consts.VISION_PARAM_ATTACHMENT_NAMES in self._param:
-            attachment_names = self._connector.util.split_value_list(self._param[consts.VISION_PARAM_ATTACHMENT_NAMES])
+            attachment_names = self._connector.util.split_value_list(
+                self._param[consts.VISION_PARAM_ATTACHMENT_NAMES]
+            )
             if len(attachment_names) > consts.VISION_MAX_ALLOWED_VALUES:
                 return self._action_result.set_status(
                     phantom.APP_ERROR,
-                    consts.VISION_ERROR_EXTRA_VALUES.format(consts.VISION_PARAM_ATTACHMENT_NAMES, consts.VISION_MAX_ALLOWED_VALUES),
+                    consts.VISION_ERROR_EXTRA_VALUES.format(
+                        consts.VISION_PARAM_ATTACHMENT_NAMES, consts.VISION_MAX_ALLOWED_VALUES
+                    ),
                 )
 
             body["attachmentNames"] = attachment_names
@@ -90,14 +104,20 @@ class CreateMessageSearchAction(BaseAction):
         hash_dict["hashType"] = hash_type
         if hash_type == consts.VISION_HASH_TYPE_MD5:
             if not utils.is_md5(hash_list[1]):
-                return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_INVALID_MD5_VALUE)
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, consts.VISION_ERROR_INVALID_MD5_VALUE
+                )
             hash_dict["hashString"] = hash_list[1]
         elif hash_type == consts.VISION_HASH_TYPE_SHA256:
             if not utils.is_sha256(hash_list[1]):
-                return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_INVALID_SHA256_VALUE)
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, consts.VISION_ERROR_INVALID_SHA256_VALUE
+                )
             hash_dict["hashString"] = hash_list[1]
         else:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_INVALID_HASH_TYPE_VALUE)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_INVALID_HASH_TYPE_VALUE
+            )
 
         return phantom.APP_SUCCESS
 
@@ -108,18 +128,25 @@ class CreateMessageSearchAction(BaseAction):
         :return: phantom.APP_SUCCESS/phantom.APP_ERROR
         """
         if consts.VISION_PARAM_ATTACHMENT_HASHES in self._param:
-            match_criteria = self._param.get(consts.VISION_PARAM_ATTACHMENT_HASH_MATCH_CRITERIA, "ANY")
+            match_criteria = self._param.get(
+                consts.VISION_PARAM_ATTACHMENT_HASH_MATCH_CRITERIA, "ANY"
+            )
             if match_criteria not in consts.VISION_SUPPORTED_CRITERIA:
                 error_message = consts.VISION_ERROR_VALUE_LIST.format(
-                    consts.VISION_PARAM_ATTACHMENT_HASH_MATCH_CRITERIA, ", ".join(consts.VISION_SUPPORTED_CRITERIA)
+                    consts.VISION_PARAM_ATTACHMENT_HASH_MATCH_CRITERIA,
+                    ", ".join(consts.VISION_SUPPORTED_CRITERIA),
                 )
                 return self._action_result.set_status(phantom.APP_ERROR, error_message)
 
-            attachment_hashes = self._connector.util.split_value_list(self._param[consts.VISION_PARAM_ATTACHMENT_HASHES])
+            attachment_hashes = self._connector.util.split_value_list(
+                self._param[consts.VISION_PARAM_ATTACHMENT_HASHES]
+            )
             if len(attachment_hashes) > consts.VISION_MAX_ALLOWED_VALUES:
                 return self._action_result.set_status(
                     phantom.APP_ERROR,
-                    consts.VISION_ERROR_EXTRA_VALUES.format(consts.VISION_PARAM_ATTACHMENT_HASHES, consts.VISION_MAX_ALLOWED_VALUES),
+                    consts.VISION_ERROR_EXTRA_VALUES.format(
+                        consts.VISION_PARAM_ATTACHMENT_HASHES, consts.VISION_MAX_ALLOWED_VALUES
+                    ),
                 )
 
             list_hashes = list()
@@ -127,13 +154,18 @@ class CreateMessageSearchAction(BaseAction):
                 hash_dict = {}
                 hash_list = list(filter(None, [hashes.strip() for hashes in hash.split(":")]))
                 if len(hash_list) != 2:
-                    return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_INVALID_HASH_VALUE)
+                    return self._action_result.set_status(
+                        phantom.APP_ERROR, consts.VISION_ERROR_INVALID_HASH_VALUE
+                    )
                 ret_val = self.create_hash_dict(hash_list, hash_dict)
                 if phantom.is_fail(ret_val):
                     return self._action_result.get_status()
                 list_hashes.append(hash_dict)
 
-            body["attachmentHashCriteria"] = {"type": match_criteria, "attachmentHashes": list_hashes}
+            body["attachmentHashCriteria"] = {
+                "type": match_criteria,
+                "attachmentHashes": list_hashes,
+            }
 
         return phantom.APP_SUCCESS
 
@@ -144,11 +176,15 @@ class CreateMessageSearchAction(BaseAction):
         :return: phantom.APP_SUCCESS/phantom.APP_ERROR
         """
         if consts.VISION_PARAM_ATTACHMENT_MIME_TYPES in self._param:
-            attachment_mime_types = self._connector.util.split_value_list(self._param[consts.VISION_PARAM_ATTACHMENT_MIME_TYPES])
+            attachment_mime_types = self._connector.util.split_value_list(
+                self._param[consts.VISION_PARAM_ATTACHMENT_MIME_TYPES]
+            )
             if len(attachment_mime_types) > consts.VISION_MAX_ALLOWED_VALUES:
                 return self._action_result.set_status(
                     phantom.APP_ERROR,
-                    consts.VISION_ERROR_EXTRA_VALUES.format(consts.VISION_PARAM_ATTACHMENT_MIME_TYPES, consts.VISION_MAX_ALLOWED_VALUES),
+                    consts.VISION_ERROR_EXTRA_VALUES.format(
+                        consts.VISION_PARAM_ATTACHMENT_MIME_TYPES, consts.VISION_MAX_ALLOWED_VALUES
+                    ),
                 )
 
             body["attachmentMimeTypes"] = attachment_mime_types
@@ -161,11 +197,16 @@ class CreateMessageSearchAction(BaseAction):
         :return: phantom.APP_SUCCESS/phantom.APP_ERROR
         """
         if consts.VISION_PARAM_ATTACHMENT_EXCLUDE_MIME_TYPES in self._param:
-            attachment_exclude_mime_types = self._connector.util.split_value_list(self._param[consts.VISION_PARAM_ATTACHMENT_EXCLUDE_MIME_TYPES])
+            attachment_exclude_mime_types = self._connector.util.split_value_list(
+                self._param[consts.VISION_PARAM_ATTACHMENT_EXCLUDE_MIME_TYPES]
+            )
             if len(attachment_exclude_mime_types) > consts.VISION_MAX_ALLOWED_VALUES:
                 return self._action_result.set_status(
                     phantom.APP_ERROR,
-                    consts.VISION_ERROR_EXTRA_VALUES.format(consts.VISION_PARAM_ATTACHMENT_EXCLUDE_MIME_TYPES, consts.VISION_MAX_ALLOWED_VALUES),
+                    consts.VISION_ERROR_EXTRA_VALUES.format(
+                        consts.VISION_PARAM_ATTACHMENT_EXCLUDE_MIME_TYPES,
+                        consts.VISION_MAX_ALLOWED_VALUES,
+                    ),
                 )
 
             body["attachmentExcludeMimeTypes"] = attachment_exclude_mime_types
@@ -183,7 +224,8 @@ class CreateMessageSearchAction(BaseAction):
                 return self._action_result.set_status(
                     phantom.APP_ERROR,
                     consts.VISION_ERROR_VALUE_LIST.format(
-                        consts.VISION_PARAM_DOMAIN_MATCH_CRITERIA, ", ".join(consts.VISION_SUPPORTED_CRITERIA)
+                        consts.VISION_PARAM_DOMAIN_MATCH_CRITERIA,
+                        ", ".join(consts.VISION_SUPPORTED_CRITERIA),
                     ),
                 )
             body["domainCriteria"] = {
@@ -192,10 +234,15 @@ class CreateMessageSearchAction(BaseAction):
             }
 
             if consts.VISION_PARAM_DOMAINS in self._param:
-                domains = self._connector.util.split_value_list(self._param[consts.VISION_PARAM_DOMAINS])
+                domains = self._connector.util.split_value_list(
+                    self._param[consts.VISION_PARAM_DOMAINS]
+                )
                 if len(domains) > consts.VISION_MAX_ALLOWED_VALUES:
                     return self._action_result.set_status(
-                        phantom.APP_ERROR, consts.VISION_ERROR_EXTRA_VALUES.format(consts.VISION_PARAM_DOMAINS, consts.VISION_MAX_ALLOWED_VALUES)
+                        phantom.APP_ERROR,
+                        consts.VISION_ERROR_EXTRA_VALUES.format(
+                            consts.VISION_PARAM_DOMAINS, consts.VISION_MAX_ALLOWED_VALUES
+                        ),
                     )
 
                 body["domainCriteria"]["domains"] = domains
@@ -241,10 +288,15 @@ class CreateMessageSearchAction(BaseAction):
         :return: phantom.APP_SUCCESS/phantom.APP_ERROR
         """
         if consts.VISION_PARAM_RECEIVED_AFTER_DATE in self._param:
-            status, formatted_date = self._connector.util.parse_date_string(self._param.get(consts.VISION_PARAM_RECEIVED_AFTER_DATE))
+            status, formatted_date = self._connector.util.parse_date_string(
+                self._param.get(consts.VISION_PARAM_RECEIVED_AFTER_DATE)
+            )
             if phantom.is_fail(status):
                 return self._action_result.set_status(
-                    phantom.APP_ERROR, consts.VISION_ERROR_INVALID_DATE_FORMAT.format(consts.VISION_PARAM_RECEIVED_AFTER_DATE)
+                    phantom.APP_ERROR,
+                    consts.VISION_ERROR_INVALID_DATE_FORMAT.format(
+                        consts.VISION_PARAM_RECEIVED_AFTER_DATE
+                    ),
                 )
             body["receivedAfterDate"] = formatted_date
         return phantom.APP_SUCCESS
@@ -256,10 +308,15 @@ class CreateMessageSearchAction(BaseAction):
         :return: phantom.APP_SUCCESS/phantom.APP_ERROR
         """
         if consts.VISION_PARAM_RECEIVED_BEFORE_DATE in self._param:
-            status, formatted_date = self._connector.util.parse_date_string(self._param.get(consts.VISION_PARAM_RECEIVED_BEFORE_DATE))
+            status, formatted_date = self._connector.util.parse_date_string(
+                self._param.get(consts.VISION_PARAM_RECEIVED_BEFORE_DATE)
+            )
             if phantom.is_fail(status):
                 return self._action_result.set_status(
-                    phantom.APP_ERROR, consts.VISION_ERROR_INVALID_DATE_FORMAT.format(consts.VISION_PARAM_RECEIVED_BEFORE_DATE)
+                    phantom.APP_ERROR,
+                    consts.VISION_ERROR_INVALID_DATE_FORMAT.format(
+                        consts.VISION_PARAM_RECEIVED_BEFORE_DATE
+                    ),
                 )
             body["receivedBeforeDate"] = formatted_date
         return phantom.APP_SUCCESS
@@ -272,16 +329,27 @@ class CreateMessageSearchAction(BaseAction):
         """
         if consts.VISION_PARAM_HEADERS in self._param:
             headers = list()
-            header_list = self._connector.util.split_value_list(self._param[consts.VISION_PARAM_HEADERS])
+            header_list = self._connector.util.split_value_list(
+                self._param[consts.VISION_PARAM_HEADERS]
+            )
             if len(header_list) > consts.VISION_MAX_ALLOWED_VALUES:
                 return self._action_result.set_status(
-                    phantom.APP_ERROR, consts.VISION_ERROR_EXTRA_VALUES.format(consts.VISION_PARAM_HEADERS, consts.VISION_MAX_ALLOWED_VALUES)
+                    phantom.APP_ERROR,
+                    consts.VISION_ERROR_EXTRA_VALUES.format(
+                        consts.VISION_PARAM_HEADERS, consts.VISION_MAX_ALLOWED_VALUES
+                    ),
                 )
 
             for header in header_list:
-                header_key_values = list(filter(None, [header_key_value.strip() for header_key_value in header.split(":")]))
+                header_key_values = list(
+                    filter(
+                        None, [header_key_value.strip() for header_key_value in header.split(":")]
+                    )
+                )
                 if len(header_key_values) < 2:
-                    return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_INVALID_HEADER)
+                    return self._action_result.set_status(
+                        phantom.APP_ERROR, consts.VISION_ERROR_INVALID_HEADER
+                    )
                 header_dict = {
                     "key": header_key_values[0],
                     "values": header_key_values[1:],
@@ -332,7 +400,11 @@ class CreateMessageSearchAction(BaseAction):
 
         # Call Search API to create a search with the provided parameters
         ret_val, response = self._connector.util.make_rest_call_helper(
-            consts.VISION_ENDPOINT_MESSAGE_SEARCH, self._action_result, method="post", headers={}, json=body
+            consts.VISION_ENDPOINT_MESSAGE_SEARCH,
+            self._action_result,
+            method="post",
+            headers={},
+            json=body,
         )
 
         if phantom.is_fail(ret_val):

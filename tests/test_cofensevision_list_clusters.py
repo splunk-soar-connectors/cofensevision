@@ -97,7 +97,10 @@ class TestListClustersAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Please provide a valid integer value in the 'page' parameter")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            "Please provide a valid integer value in the 'page' parameter",
+        )
 
     def test_list_clusters_invalid_sort_field_fail(self):
         """Test the list clusters action with an invalid 'sort_field' parameter."""
@@ -110,7 +113,9 @@ class TestListClustersAction(unittest.TestCase):
         self.assertEqual(ret_val["status"], "failed")
         self.assertEqual(
             ret_val["result_data"][0]["message"],
-            consts.VISION_ERROR_VALUE_LIST.format("sort_field", ", ".join(consts.VISION_CLUSTER_SORT_FIELDS)),
+            consts.VISION_ERROR_VALUE_LIST.format(
+                "sort_field", ", ".join(consts.VISION_CLUSTER_SORT_FIELDS)
+            ),
         )
 
     def test_list_clusters_invalid_order_fail(self):
@@ -124,7 +129,9 @@ class TestListClustersAction(unittest.TestCase):
         self.assertEqual(ret_val["status"], "failed")
         self.assertEqual(
             ret_val["result_data"][0]["message"],
-            consts.VISION_ERROR_VALUE_LIST.format("order", ", ".join(consts.VISION_VALID_SORT_ORDER)),
+            consts.VISION_ERROR_VALUE_LIST.format(
+                "order", ", ".join(consts.VISION_VALID_SORT_ORDER)
+            ),
         )
 
     def test_list_clusters_invalid_from_date_fail(self):
@@ -136,7 +143,10 @@ class TestListClustersAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_ISO8601_UTC_DATE.format("from_date"))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_ISO8601_UTC_DATE.format("from_date"),
+        )
 
     def test_list_clusters_invalid_to_date_fail(self):
         """Test the list clusters action with an invalid 'to_date' parameter."""
@@ -147,18 +157,26 @@ class TestListClustersAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_ISO8601_UTC_DATE.format("to_date"))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_ISO8601_UTC_DATE.format("to_date"),
+        )
 
     def test_list_clusters_from_date_after_to_date_fail(self):
         """Test the list clusters action when 'from_date' is later than 'to_date'."""
-        self.test_json["parameters"] = [{"from_date": "2024-06-07T00:00:00.000Z", "to_date": "2024-05-31T00:00:00.000Z"}]
+        self.test_json["parameters"] = [
+            {"from_date": "2024-06-07T00:00:00.000Z", "to_date": "2024-05-31T00:00:00.000Z"}
+        ]
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_FROM_DATE_AFTER_TO_DATE.format("from_date", "to_date"))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_FROM_DATE_AFTER_TO_DATE.format("from_date", "to_date"),
+        )
 
     @patch("cofensevision_utils.requests.get")
     def test_list_clusters_no_clusters_pass(self, mock_get):
@@ -175,7 +193,10 @@ class TestListClustersAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
         self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_SUCCESS_LIST_CLUSTERS_ACTION.format(0))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_SUCCESS_LIST_CLUSTERS_ACTION.format(0),
+        )
 
     @patch("cofensevision_utils.requests.get")
     def test_list_clusters_empty_response_fail(self, mock_get):
@@ -192,7 +213,9 @@ class TestListClustersAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_ACTION_EMPTY_RESPONSE)
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], consts.VISION_ERROR_ACTION_EMPTY_RESPONSE
+        )
 
     @patch("cofensevision_utils.requests.get")
     def test_list_clusters_server_fail(self, mock_get):

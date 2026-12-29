@@ -217,7 +217,9 @@ class TestUpdateIocsAction(unittest.TestCase):
         mock_post.return_value = post_response
 
         put_response_1 = requests.Response()
-        put_response_1._content = b'{"error": "invalid_token", "error_description": "<dummy_token>"}'
+        put_response_1._content = (
+            b'{"error": "invalid_token", "error_description": "<dummy_token>"}'
+        )
         put_response_1.status_code = 401
         put_response_1.headers = cofensevision_config.DEFAULT_HEADERS
 
@@ -375,25 +377,33 @@ class TestUpdateIocsAction(unittest.TestCase):
 
     def test_update_iocs_invalid_json_fail(self):
         """Test the update iocs action with invalid 'iocs_json' parameter."""
-        self.test_json["parameters"] = [{"source": "Vision-UI", "iocs_json": '[{"Invalid": "json", format}]'}]
+        self.test_json["parameters"] = [
+            {"source": "Vision-UI", "iocs_json": '[{"Invalid": "json", format}]'}
+        ]
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Error occurred while parsing the provided JSON")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], "Error occurred while parsing the provided JSON"
+        )
 
     def test_update_iocs_missing_params_fail(self):
         """Test the update iocs action with missing parameters."""
-        self.test_json["parameters"] = [{"source": "Vision-UI", "iocs_json": '[{"Valid": "json", "Insufficient": "Keys"}]'}]
+        self.test_json["parameters"] = [
+            {"source": "Vision-UI", "iocs_json": '[{"Valid": "json", "Insufficient": "Keys"}]'}
+        ]
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertIn("Please provide all the required parameters:", ret_val["result_data"][0]["message"])
+        self.assertIn(
+            "Please provide all the required parameters:", ret_val["result_data"][0]["message"]
+        )
 
     def test_update_iocs_invalid_created_at_fail(self):
         """Test the update iocs action with invalid 'created at' parameter."""
@@ -415,7 +425,10 @@ class TestUpdateIocsAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("created at"))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("created at"),
+        )
 
     def test_update_iocs_invalid_updated_at_fail(self):
         """Test the update iocs action with invalid 'updated at' parameter."""
@@ -437,7 +450,10 @@ class TestUpdateIocsAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("updated at"))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("updated at"),
+        )
 
     def test_update_iocs_invalid_requested_expiration_fail(self):
         """Test the update iocs action with invalid 'requested expiration' parameter."""
@@ -459,7 +475,10 @@ class TestUpdateIocsAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("requested expiration"))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("requested expiration"),
+        )
 
     @patch("cofensevision_utils.requests.put")
     def test_update_iocs_server_fail(self, mock_put):
@@ -509,7 +528,9 @@ class TestUpdateIocsAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], "The server returned an unexpected empty response")
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], "The server returned an unexpected empty response"
+        )
 
         mock_put.assert_called_with(
             f"{self.test_json['config']['base_url']}{consts.VISION_ENDPOINT_IOC}",
@@ -530,4 +551,7 @@ class TestUpdateIocsAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("threat type"))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("threat type"),
+        )

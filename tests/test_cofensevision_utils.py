@@ -67,7 +67,9 @@ class TestValidateIntegerMethod(unittest.TestCase):
     )
     def test_validate_integer_pass(self, _, input_value, expected_value, expected_message):
         """Test the valid cases for the validate integer method."""
-        ret_val, output = self.util.validate_integer(self.action_result, input_value, "page", True, max_value=2000)
+        ret_val, output = self.util.validate_integer(
+            self.action_result, input_value, "page", True, max_value=2000
+        )
 
         self.assertTrue(ret_val)
         self.assertEqual(output, expected_value)
@@ -76,15 +78,33 @@ class TestValidateIntegerMethod(unittest.TestCase):
     @parameterized.expand(
         [
             ["float", "10.5", "Please provide a valid integer value in the 'page' parameter"],
-            ["negative", "-10", "Please provide a valid non-negative integer value in the 'page' parameter"],
-            ["zero_not_allowed", "0", "Please provide a non-zero positive integer value in the 'page' parameter"],
-            ["alphanumeric", "abc12", "Please provide a valid integer value in the 'page' parameter"],
-            ["max_value", "2001", "Please provide a non-zero positive integer value upto 2000 in the 'page' parameter"],
+            [
+                "negative",
+                "-10",
+                "Please provide a valid non-negative integer value in the 'page' parameter",
+            ],
+            [
+                "zero_not_allowed",
+                "0",
+                "Please provide a non-zero positive integer value in the 'page' parameter",
+            ],
+            [
+                "alphanumeric",
+                "abc12",
+                "Please provide a valid integer value in the 'page' parameter",
+            ],
+            [
+                "max_value",
+                "2001",
+                "Please provide a non-zero positive integer value upto 2000 in the 'page' parameter",
+            ],
         ]
     )
     def test_validate_integer_fail(self, _, input_value, expected_message):
         """Test the failed cases for the validate integer method."""
-        ret_val, output = self.util.validate_integer(self.action_result, input_value, "page", False, max_value=2000)
+        ret_val, output = self.util.validate_integer(
+            self.action_result, input_value, "page", False, max_value=2000
+        )
 
         self.assertFalse(ret_val)
         self.assertIsNone(output)
@@ -105,8 +125,16 @@ class TestEncryptionMethod(unittest.TestCase):
 
     @parameterized.expand(
         [
-            ["token1", {"token": {"access_token": cofensevision_config.TOKEN_DUMMY_TEXT_1}}, cofensevision_config.TOKEN_DUMMY_TEXT_1],
-            ["token2", {"token": {"access_token": cofensevision_config.TOKEN_DUMMY_TEXT_2}}, cofensevision_config.TOKEN_DUMMY_TEXT_2],
+            [
+                "token1",
+                {"token": {"access_token": cofensevision_config.TOKEN_DUMMY_TEXT_1}},
+                cofensevision_config.TOKEN_DUMMY_TEXT_1,
+            ],
+            [
+                "token2",
+                {"token": {"access_token": cofensevision_config.TOKEN_DUMMY_TEXT_2}},
+                cofensevision_config.TOKEN_DUMMY_TEXT_2,
+            ],
             ["no_token", {"app_version": "1.0.0"}, ""],
         ]
     )
@@ -120,12 +148,23 @@ class TestEncryptionMethod(unittest.TestCase):
         if not expected_value:
             self.assertEqual(encrypted_token, "")
         else:
-            self.assertEqual(encryption_helper.decrypt(encrypted_token, self.util._connector.get_asset_id()), expected_value)
+            self.assertEqual(
+                encryption_helper.decrypt(encrypted_token, self.util._connector.get_asset_id()),
+                expected_value,
+            )
 
     @parameterized.expand(
         [
-            ["token1", {"token": {"access_token": cofensevision_config.TOKEN_DUMMY_CIPHER_1}}, cofensevision_config.TOKEN_DUMMY_TEXT_1],
-            ["token2", {"token": {"access_token": cofensevision_config.TOKEN_DUMMY_CIPHER_2}}, cofensevision_config.TOKEN_DUMMY_TEXT_2],
+            [
+                "token1",
+                {"token": {"access_token": cofensevision_config.TOKEN_DUMMY_CIPHER_1}},
+                cofensevision_config.TOKEN_DUMMY_TEXT_1,
+            ],
+            [
+                "token2",
+                {"token": {"access_token": cofensevision_config.TOKEN_DUMMY_CIPHER_2}},
+                cofensevision_config.TOKEN_DUMMY_TEXT_2,
+            ],
             ["no_token", {"app_version": "1.0.0"}, ""],
         ]
     )
@@ -142,7 +181,12 @@ class TestEncryptionMethod(unittest.TestCase):
         """
         mock_encrypt.side_effect = Exception("Couldn't encrypt")
 
-        output = self.util.encrypt_state({"token": {"access_token": cofensevision_config.TOKEN_DUMMY_CIPHER_1}, "other_key": "kept"})
+        output = self.util.encrypt_state(
+            {
+                "token": {"access_token": cofensevision_config.TOKEN_DUMMY_CIPHER_1},
+                "other_key": "kept",
+            }
+        )
         self.assertEqual(output, {"other_key": "kept"})
 
     @patch("cofensevision_utils.encryption_helper.decrypt")
@@ -153,7 +197,12 @@ class TestEncryptionMethod(unittest.TestCase):
         """
         mock_decrypt.side_effect = Exception("Couldn't decrypt")
 
-        output = self.util._decrypt_state({"token": {"access_token": cofensevision_config.TOKEN_DUMMY_CIPHER_1}, "other_key": "kept"})
+        output = self.util._decrypt_state(
+            {
+                "token": {"access_token": cofensevision_config.TOKEN_DUMMY_CIPHER_1},
+                "other_key": "kept",
+            }
+        )
         self.assertEqual(output, {"other_key": "kept"})
 
 
@@ -234,12 +283,16 @@ class TestValidateIso8601UtcDateMethod(unittest.TestCase):
     )
     def test_validate_iso8601_utc_date_pass(self, _, input_val):
         """Test the pass cases for the validate_iso8601_utc_date method."""
-        ret_val, output = self.util.validate_iso8601_utc_date(self.action_result, input_val, "from_date")
+        ret_val, output = self.util.validate_iso8601_utc_date(
+            self.action_result, input_val, "from_date"
+        )
         self.assertTrue(ret_val)
         if not input_val:
             self.assertIsNone(output)
         else:
-            self.assertEqual(output.strftime(consts.VISION_ISO8601_UTC_DATE_FORMAT)[:19], input_val[:19])
+            self.assertEqual(
+                output.strftime(consts.VISION_ISO8601_UTC_DATE_FORMAT)[:19], input_val[:19]
+            )
 
     @parameterized.expand(
         [
@@ -253,10 +306,15 @@ class TestValidateIso8601UtcDateMethod(unittest.TestCase):
     )
     def test_validate_iso8601_utc_date_fail(self, _, input_val):
         """Test the fail cases for the validate_iso8601_utc_date method."""
-        ret_val, output = self.util.validate_iso8601_utc_date(self.action_result, input_val, "from_date")
+        ret_val, output = self.util.validate_iso8601_utc_date(
+            self.action_result, input_val, "from_date"
+        )
         self.assertFalse(ret_val)
         self.assertIsNone(output)
-        self.assertEqual(self.action_result.get_message(), consts.VISION_ERROR_INVALID_ISO8601_UTC_DATE.format("from_date"))
+        self.assertEqual(
+            self.action_result.get_message(),
+            consts.VISION_ERROR_INVALID_ISO8601_UTC_DATE.format("from_date"),
+        )
 
 
 class TestValidateDateRangeMethod(unittest.TestCase):
@@ -271,44 +329,71 @@ class TestValidateDateRangeMethod(unittest.TestCase):
     def test_validate_date_range_pass(self):
         """Test the valid case for the validate_date_range method."""
         ret_val, output = self.util.validate_date_range(
-            self.action_result, "2024-05-31T00:00:00.000Z", "from_date", "2024-06-07T00:00:00.000Z", "to_date"
+            self.action_result,
+            "2024-05-31T00:00:00.000Z",
+            "from_date",
+            "2024-06-07T00:00:00.000Z",
+            "to_date",
         )
         self.assertTrue(ret_val)
         self.assertEqual(output, ("2024-05-31T00:00:00.000Z", "2024-06-07T00:00:00.000Z"))
 
     def test_validate_date_range_both_empty_pass(self):
         """Test the validate_date_range method when both dates are empty."""
-        ret_val, output = self.util.validate_date_range(self.action_result, "", "from_date", "", "to_date")
+        ret_val, output = self.util.validate_date_range(
+            self.action_result, "", "from_date", "", "to_date"
+        )
         self.assertTrue(ret_val)
         self.assertEqual(output, (None, None))
 
     def test_validate_date_range_invalid_from_date_fail(self):
         """Test the validate_date_range method with an invalid 'from_date'."""
-        ret_val, output = self.util.validate_date_range(self.action_result, "invalid_date", "from_date", "", "to_date")
+        ret_val, output = self.util.validate_date_range(
+            self.action_result, "invalid_date", "from_date", "", "to_date"
+        )
         self.assertFalse(ret_val)
         self.assertIsNone(output)
-        self.assertEqual(self.action_result.get_message(), consts.VISION_ERROR_INVALID_ISO8601_UTC_DATE.format("from_date"))
+        self.assertEqual(
+            self.action_result.get_message(),
+            consts.VISION_ERROR_INVALID_ISO8601_UTC_DATE.format("from_date"),
+        )
 
     def test_validate_date_range_invalid_to_date_fail(self):
         """Test the validate_date_range method with an invalid 'to_date'."""
-        ret_val, output = self.util.validate_date_range(self.action_result, "", "from_date", "invalid_date", "to_date")
+        ret_val, output = self.util.validate_date_range(
+            self.action_result, "", "from_date", "invalid_date", "to_date"
+        )
         self.assertFalse(ret_val)
         self.assertIsNone(output)
-        self.assertEqual(self.action_result.get_message(), consts.VISION_ERROR_INVALID_ISO8601_UTC_DATE.format("to_date"))
+        self.assertEqual(
+            self.action_result.get_message(),
+            consts.VISION_ERROR_INVALID_ISO8601_UTC_DATE.format("to_date"),
+        )
 
     def test_validate_date_range_from_date_after_to_date_fail(self):
         """Test the validate_date_range method when 'from_date' is later than 'to_date'."""
         ret_val, output = self.util.validate_date_range(
-            self.action_result, "2024-06-07T00:00:00.000Z", "from_date", "2024-05-31T00:00:00.000Z", "to_date"
+            self.action_result,
+            "2024-06-07T00:00:00.000Z",
+            "from_date",
+            "2024-05-31T00:00:00.000Z",
+            "to_date",
         )
         self.assertFalse(ret_val)
         self.assertIsNone(output)
-        self.assertEqual(self.action_result.get_message(), consts.VISION_ERROR_FROM_DATE_AFTER_TO_DATE.format("from_date", "to_date"))
+        self.assertEqual(
+            self.action_result.get_message(),
+            consts.VISION_ERROR_FROM_DATE_AFTER_TO_DATE.format("from_date", "to_date"),
+        )
 
     def test_validate_date_range_equal_dates_pass(self):
         """Test the validate_date_range method when 'from_date' equals 'to_date'."""
         ret_val, output = self.util.validate_date_range(
-            self.action_result, "2024-05-31T00:00:00.000Z", "from_date", "2024-05-31T00:00:00.000Z", "to_date"
+            self.action_result,
+            "2024-05-31T00:00:00.000Z",
+            "from_date",
+            "2024-05-31T00:00:00.000Z",
+            "to_date",
         )
         self.assertTrue(ret_val)
         self.assertEqual(output, ("2024-05-31T00:00:00.000Z", "2024-05-31T00:00:00.000Z"))
@@ -327,15 +412,32 @@ class TestValidateSortParam(unittest.TestCase):
         [
             ["no_fields", "", True, None],
             ["single_field", "id:desc", True, ["id,desc"]],
-            ["multiple_fields_valid_format", "id:desc,modifiedDate:asc", True, ["id,desc", "modifiedDate,asc"]],
-            ["multiple_fields_valid_without_order", "id:desc,modifiedDate", True, ["id,desc", "modifiedDate"]],
+            [
+                "multiple_fields_valid_format",
+                "id:desc,modifiedDate:asc",
+                True,
+                ["id,desc", "modifiedDate,asc"],
+            ],
+            [
+                "multiple_fields_valid_without_order",
+                "id:desc,modifiedDate",
+                True,
+                ["id,desc", "modifiedDate"],
+            ],
             ["multiple_fields_invalid_field", "receivedAfterDate:desc,modifiedDate", False, None],
-            ["multiple_fields_invalid_field_without_order", "id:desc,receivedAfterDate", False, None],
+            [
+                "multiple_fields_invalid_field_without_order",
+                "id:desc,receivedAfterDate",
+                False,
+                None,
+            ],
             ["multiple_fields_invalid_order", "id:invalid,modifiedDate", False, None],
             ["more_than_2_properties_invalid", "id:asc:3rd,modifiedDate", False, None],
         ]
     )
-    def test_validate_sort_param_for_list_quarantine_jobs(self, _, input_value, expected_status, expected_values):
+    def test_validate_sort_param_for_list_quarantine_jobs(
+        self, _, input_value, expected_status, expected_values
+    ):
         """Test the pass and fail cases to validate sort param for 'list_quarantine_jobs' action."""
         self.util._connector.get_action_identifier.return_value = "list_quarantine_jobs"
         ret_val, values = self.util.validate_sort_param(input_value)
@@ -346,15 +448,27 @@ class TestValidateSortParam(unittest.TestCase):
         [
             ["no_fields", "", True, None],
             ["single_field", "id:desc", True, ["id,desc"]],
-            ["multiple_fields_valid_format", "id:desc,modifiedDate:asc", True, ["id,desc", "modifiedDate,asc"]],
-            ["multiple_fields_valid_without_order", "id:desc,modifiedDate", True, ["id,desc", "modifiedDate"]],
+            [
+                "multiple_fields_valid_format",
+                "id:desc,modifiedDate:asc",
+                True,
+                ["id,desc", "modifiedDate,asc"],
+            ],
+            [
+                "multiple_fields_valid_without_order",
+                "id:desc,modifiedDate",
+                True,
+                ["id,desc", "modifiedDate"],
+            ],
             ["multiple_fields_invalid_field", "stopRequested:desc,modifiedDate", False, None],
             ["multiple_fields_invalid_field_without_order", "id:desc,updatedAt", False, None],
             ["multiple_fields_invalid_order", "id:invalid,modifiedDate", False, None],
             ["more_than_2_properties_invalid", "id:asc:3rd,modifiedDate", False, None],
         ]
     )
-    def test_validate_sort_param_for_list_message_searches(self, _, input_value, expected_status, expected_values):
+    def test_validate_sort_param_for_list_message_searches(
+        self, _, input_value, expected_status, expected_values
+    ):
         """Test the pass and fail cases to validate sort param for 'list_message_searches' action."""
         self.util._connector.get_action_identifier.return_value = "list_message_searches"
         ret_val, values = self.util.validate_sort_param(input_value)
@@ -372,7 +486,9 @@ class TestValidateSortParam(unittest.TestCase):
             ["more_than_2_properties_invalid", "updatedAt:asc:3rd", False, None],
         ]
     )
-    def test_validate_sort_param_for_list_iocs(self, _, input_value, expected_status, expected_values):
+    def test_validate_sort_param_for_list_iocs(
+        self, _, input_value, expected_status, expected_values
+    ):
         """Test the pass and fail cases of validate sort param method."""
         self.util._connector.get_action_identifier.return_value = "list_iocs"
         ret_val, values = self.util.validate_sort_param(input_value)
@@ -383,15 +499,27 @@ class TestValidateSortParam(unittest.TestCase):
         [
             ["no_fields", "", True, None],
             ["single_field", "id:desc", True, ["id,desc"]],
-            ["multiple_fields_valid_format", "id:desc,processedOn:asc", True, ["id,desc", "processedOn,asc"]],
-            ["multiple_fields_valid_without_order", "id:desc,processedOn", True, ["id,desc", "processedOn"]],
+            [
+                "multiple_fields_valid_format",
+                "id:desc,processedOn:asc",
+                True,
+                ["id,desc", "processedOn,asc"],
+            ],
+            [
+                "multiple_fields_valid_without_order",
+                "id:desc,processedOn",
+                True,
+                ["id,desc", "processedOn"],
+            ],
             ["multiple_fields_invalid_field", "stopRequested:desc,processedOn", False, None],
             ["multiple_fields_invalid_field_without_order", "id:desc,updatedAt", False, None],
             ["multiple_fields_invalid_order", "id:invalid,processedOn", False, None],
             ["more_than_2_properties_invalid", "id:asc:3rd,processedOn", False, None],
         ]
     )
-    def test_validate_sort_param_for_get_message_search_results(self, _, input_value, expected_status, expected_values):
+    def test_validate_sort_param_for_get_message_search_results(
+        self, _, input_value, expected_status, expected_values
+    ):
         """Test the pass and fail cases to validate sort param for 'get_message_search_results' action."""
         self.util._connector.get_action_identifier.return_value = "get_message_search_results"
         ret_val, values = self.util.validate_sort_param(input_value)
@@ -418,7 +546,11 @@ class TestGetErrorMessageFromException(unittest.TestCase):
                 "Error message: Error message unavailable. Please check the asset configuration and|or action parameters",
             ],
             ["exception_with_single_arg", Exception("test message"), "Error message: test message"],
-            ["exception_with_multiple_args", Exception("test code", "test message"), "Error code: test code. Error message: test message"],
+            [
+                "exception_with_multiple_args",
+                Exception("test code", "test message"),
+                "Error code: test code. Error message: test message",
+            ],
         ]
     )
     def test_get_error_message_from_exception(self, _, input_value, expected_message):
@@ -458,9 +590,24 @@ class TestProcessHtmlResponse(unittest.TestCase):
 
     @parameterized.expand(
         [
-            ["no_response_text", "", False, "Status code: 402, Data from server: Cannot parse error details"],
-            ["normal_response", "Oops!<script>document.getElementById('demo')</script>", False, "Status code: 402, Data from server: Oops!"],
-            ["large_response", "".join([str(i) for i in range(502)]), False, "Error parsing html response"],
+            [
+                "no_response_text",
+                "",
+                False,
+                "Status code: 402, Data from server: Cannot parse error details",
+            ],
+            [
+                "normal_response",
+                "Oops!<script>document.getElementById('demo')</script>",
+                False,
+                "Status code: 402, Data from server: Oops!",
+            ],
+            [
+                "large_response",
+                "".join([str(i) for i in range(502)]),
+                False,
+                "Error parsing html response",
+            ],
         ]
     )
     def test_process_html_response(self, _, response_value, expected_value, expected_message):
@@ -476,7 +623,9 @@ class TestProcessHtmlResponse(unittest.TestCase):
     def test_process_response_html_fail(self):
         """Test the _process_response for html response."""
         response_obj = requests.Response()
-        response_obj._content = b"<html><title>Login Page</title><body>Please login to the system.</body></html>"
+        response_obj._content = (
+            b"<html><title>Login Page</title><body>Please login to the system.</body></html>"
+        )
         response_obj.status_code = 200
         response_obj.headers = {"Content-Type": "text/html; charset=utf-8"}
 
@@ -505,7 +654,9 @@ class TestProcessJsonResponse(unittest.TestCase):
             ["invalid_json_response", 404, False, KeyError("Invalid Json"), None],
         ]
     )
-    def test_process_json_response(self, name, mock_code, expected_status, mock_response, expected_value):
+    def test_process_json_response(
+        self, name, mock_code, expected_status, mock_response, expected_value
+    ):
         """Test the pass and fail cases of process json response method."""
         self.response.status_code = mock_code
         if "token_response" in name:
@@ -537,7 +688,9 @@ class TestGeneralCases(unittest.TestCase):
 
     def test_make_rest_call_invalid_method(self):
         """Test the _make_rest_call with invalid method."""
-        ret_val, response = self.util.make_rest_call("/endpoint", self.action_result, method="invalid_method")
+        ret_val, response = self.util.make_rest_call(
+            "/endpoint", self.action_result, method="invalid_method"
+        )
         self.assertFalse(ret_val)
         self.assertIsNone(response)
         self.assertEqual(self.action_result.get_message(), "Invalid method: invalid_method")
@@ -555,7 +708,8 @@ class TestGeneralCases(unittest.TestCase):
         self.assertFalse(ret_val)
         self.assertIsNone(response)
         self.assertEqual(
-            self.action_result.get_message(), "Error connecting to server. Details: Error code: error code. Error message: error message"
+            self.action_result.get_message(),
+            "Error connecting to server. Details: Error code: error code. Error message: error message",
         )
 
     def test_process_response_unknown_fail(self):
@@ -568,4 +722,6 @@ class TestGeneralCases(unittest.TestCase):
         ret_val, response = self.util._process_response(response_obj, self.action_result)
         self.assertFalse(ret_val)
         self.assertIsNone(response)
-        self.assertIn("Can't process response from server. Status code: 500", self.action_result.get_message())
+        self.assertIn(
+            "Can't process response from server. Status code: 500", self.action_result.get_message()
+        )

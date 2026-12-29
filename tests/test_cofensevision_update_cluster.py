@@ -60,14 +60,20 @@ class TestUpdateClusterAction(unittest.TestCase):
 
         mock_patch.return_value.status_code = 200
         mock_patch.return_value.headers = cofensevision_config.DEFAULT_HEADERS
-        mock_patch.return_value.json.return_value = {"id": cluster_id, "title": "Splunk SOAR Test", "note": "Updating for testing"}
+        mock_patch.return_value.json.return_value = {
+            "id": cluster_id,
+            "title": "Splunk SOAR Test",
+            "note": "Updating for testing",
+        }
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
         self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_SUCCESS_UPDATE_CLUSTER_ACTION)
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], consts.VISION_SUCCESS_UPDATE_CLUSTER_ACTION
+        )
 
         expected_body = {"title": "Splunk SOAR Test", "userNote": "Updating for testing"}
         mock_patch.assert_called_with(
@@ -80,14 +86,19 @@ class TestUpdateClusterAction(unittest.TestCase):
 
     def test_update_cluster_invalid_id_fail(self):
         """Test the update cluster action with invalid 'id' parameter."""
-        self.test_json["parameters"] = [{consts.VISION_PARAM_CLUSTER_ID: "non_numeric", "title": "test"}]
+        self.test_json["parameters"] = [
+            {consts.VISION_PARAM_CLUSTER_ID: "non_numeric", "title": "test"}
+        ]
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_INT_PARAM.format(key=consts.VISION_PARAM_CLUSTER_ID))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_INT_PARAM.format(key=consts.VISION_PARAM_CLUSTER_ID),
+        )
 
     def test_update_cluster_no_update_parameters_fail(self):
         """Test the update cluster action with no title or note supplied."""
@@ -98,7 +109,9 @@ class TestUpdateClusterAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_MISSING_UPDATE_PARAMETER)
+        self.assertEqual(
+            ret_val["result_data"][0]["message"], consts.VISION_ERROR_MISSING_UPDATE_PARAMETER
+        )
 
     @patch("cofensevision_utils.requests.patch")
     def test_update_cluster_server_fail(self, mock_patch):

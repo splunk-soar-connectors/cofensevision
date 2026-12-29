@@ -33,19 +33,25 @@ class UpdateIocAction(BaseAction):
     def execute(self):
         """Execute the update ioc action."""
         if not self._connector.util.is_valid_ioc_id(self._param["id"]):
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_INVALID_IOC_ID)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_INVALID_IOC_ID
+            )
 
         # Validate the date
         expires_at = self._param["expires_at"]
         status, expires_at = self._connector.util.parse_date_string(expires_at)
         if phantom.is_fail(status):
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("expires_at"))
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("expires_at")
+            )
 
         # Construct the body
         data = {"data": {"type": "ioc", "metadata": {"quarantine": {"expires_at": expires_at}}}}
 
         endpoint = f"{consts.VISION_ENDPOINT_IOC}/{self._connector.util.quote_path_segment(self._param['id'])}"
-        status, response = self._connector.util.make_rest_call_helper(endpoint, self._action_result, method="put", json=data)
+        status, response = self._connector.util.make_rest_call_helper(
+            endpoint, self._action_result, method="put", json=data
+        )
         if phantom.is_fail(status):
             return self._action_result.get_status()
 

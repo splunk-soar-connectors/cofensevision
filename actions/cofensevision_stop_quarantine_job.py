@@ -39,10 +39,14 @@ class StopQuarantineJobAction(BaseAction):
 
         endpoint = consts.VISION_ENDPOINT_STOP_QUARANTINE_JOBS.format(job_id=job_id)
         # Connect to the quarantine job endpoint to stop the given job.
-        ret_val, response = self._connector.util.make_rest_call_helper(endpoint, self._action_result, method="put")
+        ret_val, response = self._connector.util.make_rest_call_helper(
+            endpoint, self._action_result, method="put"
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         self._action_result.add_data(response)
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.VISION_SUCCESS_STOP_JOB_ACTION)
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.VISION_SUCCESS_STOP_JOB_ACTION
+        )

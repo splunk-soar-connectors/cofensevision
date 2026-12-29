@@ -83,7 +83,10 @@ class TestGetQuarantineJobAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_INT_PARAM.format(key=consts.VISION_PARAM_JOB_ID))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_INT_PARAM.format(key=consts.VISION_PARAM_JOB_ID),
+        )
 
     @patch("cofensevision_utils.requests.get")
     def test_get_quarantine_job_non_existing_fail(self, mock_get):
@@ -101,7 +104,11 @@ class TestGetQuarantineJobAction(unittest.TestCase):
             }
         ]
 
-        response_json = {"status": "NOT_FOUND", "message": "Object not found", "details": ["Unable to find the requested object"]}
+        response_json = {
+            "status": "NOT_FOUND",
+            "message": "Object not found",
+            "details": ["Unable to find the requested object"],
+        }
 
         mock_get.return_value.status_code = 404
         mock_get.return_value.headers = cofensevision_config.DEFAULT_HEADERS

@@ -38,10 +38,18 @@ DEFAULT_ASSET_ID = "20000"
 DEFAULT_HEADERS = {"Content-Type": CONTENT_TYPE}
 STATE_FILE_PATH = f"/opt/phantom/local_data/app_states/9a810074-0261-4c91-99d4-7ed782ee12a8/{DEFAULT_ASSET_ID}_state.json"
 CLIENT_ID = "<client_id>"
-ACTION_HEADER = {"Accept": CONTENT_TYPE, "Content-Type": CONTENT_TYPE, "Authorization": "Bearer <dummy_token>"}
+ACTION_HEADER = {
+    "Accept": CONTENT_TYPE,
+    "Content-Type": CONTENT_TYPE,
+    "Authorization": "Bearer <dummy_token>",
+}
 STREAM_ACTION_HEADER = {"Content-Type": CONTENT_TYPE, "Authorization": "Bearer <dummy_token>"}
 TOKEN_HEADER = {"Content-Type": "application/x-www-form-urlencoded"}
-TOKEN_DATA = {"client_id": CLIENT_ID, "client_secret": "<dummy_client_secret>", "grant_type": "client_credentials"}
+TOKEN_DATA = {
+    "client_id": CLIENT_ID,
+    "client_secret": "<dummy_client_secret>",
+    "grant_type": "client_credentials",
+}
 
 cipher_text = encryption_helper.encrypt("<dummy_client_secret>", DEFAULT_ASSET_ID)
 
@@ -85,7 +93,9 @@ def set_state_file(client_id=False, access_token=False, raw=None):
         if client_id:
             state_file["client_id"] = CLIENT_ID
         if access_token:
-            state_file["token"] = {"access_token": encryption_helper.encrypt("<dummy_token>", DEFAULT_ASSET_ID)}
+            state_file["token"] = {
+                "access_token": encryption_helper.encrypt("<dummy_token>", DEFAULT_ASSET_ID)
+            }
         state_file = json.dumps(state_file)
 
     with open(STATE_FILE_PATH, "w+") as fp:
@@ -105,7 +115,11 @@ def get_session_id(connector, verify=False):
     r = requests.get(login_url, verify=verify)
     csrftoken = r.cookies["csrftoken"]
 
-    data = {"username": os.environ.get("USERNAME"), "password": os.environ.get("PASSWORD"), "csrfmiddlewaretoken": csrftoken}
+    data = {
+        "username": os.environ.get("USERNAME"),
+        "password": os.environ.get("PASSWORD"),
+        "csrfmiddlewaretoken": csrftoken,
+    }
 
     headers = {"Cookie": f"csrftoken={csrftoken}", "Referer": login_url}
 
@@ -123,7 +137,11 @@ def create_container(connector, verify=False):
     :return: Container id
     """
     sdi = uuid.uuid4()
-    container = {"name": f"Added by unittest {sdi}", "label": "events", "source_data_identifier": f"{sdi}"}
+    container = {
+        "name": f"Added by unittest {sdi}",
+        "label": "events",
+        "source_data_identifier": f"{sdi}",
+    }
 
     response = requests.post(
         f"{connector._get_phantom_base_url()}rest/container",

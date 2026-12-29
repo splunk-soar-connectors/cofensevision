@@ -36,7 +36,9 @@ class TestDeleteQuarantineJobAction(unittest.TestCase):
         """Set up method for the tests."""
         self.connector = CofenseVisionConnector()
         self.test_json = dict(cofensevision_config.TEST_JSON)
-        self.test_json.update({"action": "delete quarantine job", "identifier": "delete_quarantine_job"})
+        self.test_json.update(
+            {"action": "delete quarantine job", "identifier": "delete_quarantine_job"}
+        )
 
         return super().setUp()
 
@@ -91,9 +93,7 @@ class TestDeleteQuarantineJobAction(unittest.TestCase):
 
         mock_delete.return_value.status_code = 404
         mock_delete.return_value.headers = cofensevision_config.DEFAULT_HEADERS
-        mock_delete.return_value.text = (
-            '{"status": "NOT_FOUND", "message": "Object not found", "details": ["Unable to find the requested object"]}'
-        )
+        mock_delete.return_value.text = '{"status": "NOT_FOUND", "message": "Object not found", "details": ["Unable to find the requested object"]}'
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
@@ -129,4 +129,7 @@ class TestDeleteQuarantineJobAction(unittest.TestCase):
         self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
         self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
         self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_INT_PARAM.format(key="id"))
+        self.assertEqual(
+            ret_val["result_data"][0]["message"],
+            consts.VISION_ERROR_INVALID_INT_PARAM.format(key="id"),
+        )

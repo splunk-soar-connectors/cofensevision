@@ -37,37 +37,55 @@ class ListClustersAction(BaseAction):
         :return: phantom.APP_ERROR/phantom.APP_SUCCESS and query parameter dictionary
         """
         page = self._param.get("page", consts.VISION_DEFAULT_PAGE_NUMBER)
-        ret_val, page = self._connector.util.validate_integer(self._action_result, page, "page", True)
+        ret_val, page = self._connector.util.validate_integer(
+            self._action_result, page, "page", True
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status(), None
 
         size = self._param.get("size", consts.VISION_DEFAULT_PAGE_SIZE)
-        ret_val, size = self._connector.util.validate_integer(self._action_result, size, "size", max_value=consts.VISION_MAX_PAGE_SIZE)
+        ret_val, size = self._connector.util.validate_integer(
+            self._action_result, size, "size", max_value=consts.VISION_MAX_PAGE_SIZE
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status(), None
 
-        params = {"page": page, "size": size, "excludeEmails": self._param.get("exclude_emails", False)}
+        params = {
+            "page": page,
+            "size": size,
+            "excludeEmails": self._param.get("exclude_emails", False),
+        }
 
         sort_field = self._param.get("sort_field")
         order = self._param.get("order")
         if sort_field and sort_field not in consts.VISION_CLUSTER_SORT_FIELDS:
             return self._action_result.set_status(
-                phantom.APP_ERROR, consts.VISION_ERROR_VALUE_LIST.format("sort_field", ", ".join(consts.VISION_CLUSTER_SORT_FIELDS))
+                phantom.APP_ERROR,
+                consts.VISION_ERROR_VALUE_LIST.format(
+                    "sort_field", ", ".join(consts.VISION_CLUSTER_SORT_FIELDS)
+                ),
             ), None
         if order and order not in consts.VISION_VALID_SORT_ORDER:
             return self._action_result.set_status(
-                phantom.APP_ERROR, consts.VISION_ERROR_VALUE_LIST.format("order", ", ".join(consts.VISION_VALID_SORT_ORDER))
+                phantom.APP_ERROR,
+                consts.VISION_ERROR_VALUE_LIST.format(
+                    "order", ", ".join(consts.VISION_VALID_SORT_ORDER)
+                ),
             ), None
         if sort_field:
             params["sort"] = f"{sort_field},{order}" if order else sort_field
         elif order:
             # The 'order' parameter has no effect unless 'sort_field' is also supplied. Note this instead of failing.
-            self._connector.save_progress("The 'order' parameter was ignored because 'sort_field' was not provided")
+            self._connector.save_progress(
+                "The 'order' parameter was ignored because 'sort_field' was not provided"
+            )
 
         from_date = self._param.get("from_date", "")
         if not from_date:
             # The vendor API requires 'fromDateTime' to be present, so default it to the last 24 hours when not supplied.
-            from_date = (datetime.now(timezone.utc) - timedelta(hours=24)).strftime(consts.VISION_ISO8601_UTC_DATE_FORMAT)
+            from_date = (datetime.now(timezone.utc) - timedelta(hours=24)).strftime(
+                consts.VISION_ISO8601_UTC_DATE_FORMAT
+            )
 
         ret_val, date_range = self._connector.util.validate_date_range(
             self._action_result, from_date, "from_date", self._param.get("to_date", ""), "to_date"
@@ -89,15 +107,21 @@ class ListClustersAction(BaseAction):
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
-        ret_val, response = self._connector.util.make_rest_call_helper(consts.VISION_ENDPOINT_AI_CLUSTERS, self._action_result, params=params)
+        ret_val, response = self._connector.util.make_rest_call_helper(
+            consts.VISION_ENDPOINT_AI_CLUSTERS, self._action_result, params=params
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         if response is None or (isinstance(response, dict) and not response):
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_ACTION_EMPTY_RESPONSE)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_ACTION_EMPTY_RESPONSE
+            )
 
         if not isinstance(response, (list, dict)):
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_UNEXPECTED_RESPONSE_FORMAT)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_UNEXPECTED_RESPONSE_FORMAT
+            )
 
         clusters = response if isinstance(response, list) else response.get("clusters", [])
         for data in clusters:
@@ -106,4 +130,6 @@ class ListClustersAction(BaseAction):
         total_clusters = self._action_result.get_data_size()
         self._action_result.update_summary({"total_clusters": total_clusters})
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.VISION_SUCCESS_LIST_CLUSTERS_ACTION.format(total_clusters))
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.VISION_SUCCESS_LIST_CLUSTERS_ACTION.format(total_clusters)
+        )

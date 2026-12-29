@@ -33,9 +33,13 @@ class DownloadLogsAction(BaseAction):
 
     def execute(self):
         """Execute the download logs action."""
-        self._connector.util.filename = f"logfile_{datetime.now(timezone.utc).strftime('%Y-%m-%d_%H-%M-%S.%f')}.zip"
+        self._connector.util.filename = (
+            f"logfile_{datetime.now(timezone.utc).strftime('%Y-%m-%d_%H-%M-%S.%f')}.zip"
+        )
         # Make rest call to fetch the file
-        status, vault_info = self._connector.util.make_rest_call_helper(consts.VISION_ENDPOINT_DOWNLOAD_LOGS, self._action_result, stream=True)
+        status, vault_info = self._connector.util.make_rest_call_helper(
+            consts.VISION_ENDPOINT_DOWNLOAD_LOGS, self._action_result, stream=True
+        )
 
         if phantom.is_fail(status):
             return self._action_result.get_status()

@@ -39,25 +39,33 @@ class UpdateVisionAiConfigAction(BaseAction):
         body = {}
 
         if "enable" in self._param:
-            ret_val, value = self._connector.util.validate_boolean(self._action_result, self._param["enable"], "enable")
+            ret_val, value = self._connector.util.validate_boolean(
+                self._action_result, self._param["enable"], "enable"
+            )
             if phantom.is_fail(ret_val):
                 return self._action_result.get_status(), None
             body["enabled"] = value
 
         if "auto_quarantine" in self._param:
-            ret_val, value = self._connector.util.validate_boolean(self._action_result, self._param["auto_quarantine"], "auto_quarantine")
+            ret_val, value = self._connector.util.validate_boolean(
+                self._action_result, self._param["auto_quarantine"], "auto_quarantine"
+            )
             if phantom.is_fail(ret_val):
                 return self._action_result.get_status(), None
             body["autoQuarantine"] = value
 
         if "operator_approval" in self._param:
-            ret_val, value = self._connector.util.validate_boolean(self._action_result, self._param["operator_approval"], "operator_approval")
+            ret_val, value = self._connector.util.validate_boolean(
+                self._action_result, self._param["operator_approval"], "operator_approval"
+            )
             if phantom.is_fail(ret_val):
                 return self._action_result.get_status(), None
             body["operatorApproval"] = value
 
         if "tos_accepted" in self._param:
-            ret_val, value = self._connector.util.validate_boolean(self._action_result, self._param["tos_accepted"], "tos_accepted")
+            ret_val, value = self._connector.util.validate_boolean(
+                self._action_result, self._param["tos_accepted"], "tos_accepted"
+            )
             if phantom.is_fail(ret_val):
                 return self._action_result.get_status(), None
             body["tosAccepted"] = value
@@ -76,7 +84,10 @@ class UpdateVisionAiConfigAction(BaseAction):
 
         if "min_cluster_size" in self._param:
             ret_val, value = self._connector.util.validate_ranged_integer(
-                self._action_result, self._param["min_cluster_size"], "min_cluster_size", min_value=consts.VISION_MIN_CLUSTER_SIZE
+                self._action_result,
+                self._param["min_cluster_size"],
+                "min_cluster_size",
+                min_value=consts.VISION_MIN_CLUSTER_SIZE,
             )
             if phantom.is_fail(ret_val):
                 return self._action_result.get_status(), None
@@ -107,7 +118,9 @@ class UpdateVisionAiConfigAction(BaseAction):
             body["similarityLevel"] = value
 
         if not body:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VISION_ERROR_MISSING_UPDATE_PARAMETER), None
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VISION_ERROR_MISSING_UPDATE_PARAMETER
+            ), None
 
         return phantom.APP_SUCCESS, body
 
@@ -118,7 +131,10 @@ class UpdateVisionAiConfigAction(BaseAction):
             return self._action_result.get_status()
 
         ret_val, response = self._connector.util.make_rest_call_helper(
-            consts.VISION_ENDPOINT_AI_CLUSTER_CONFIG, self._action_result, method="patch", data=json.dumps(body)
+            consts.VISION_ENDPOINT_AI_CLUSTER_CONFIG,
+            self._action_result,
+            method="patch",
+            data=json.dumps(body),
         )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
@@ -126,4 +142,6 @@ class UpdateVisionAiConfigAction(BaseAction):
         if response:
             self._action_result.add_data(response)
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.VISION_SUCCESS_UPDATE_AI_CONFIG_ACTION)
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.VISION_SUCCESS_UPDATE_AI_CONFIG_ACTION
+        )
