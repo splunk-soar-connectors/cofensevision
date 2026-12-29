@@ -136,9 +136,9 @@ class ListQuarantineJobsAction(BaseAction):
         cluster_ids = self._connector.util.split_value_list(str(self._param.get("cluster_id", "")))
         if cluster_ids:
             validated_cluster_ids = []
-            for cluster_id in cluster_ids:
+            for raw_cluster_id in cluster_ids:
                 ret_val, cluster_id = self._connector.util.validate_integer(
-                    self._action_result, cluster_id, "cluster_id", True
+                    self._action_result, raw_cluster_id, "cluster_id", True
                 )
                 if phantom.is_fail(ret_val):
                     return self._action_result.get_status(), None
