@@ -43,7 +43,7 @@ class TestRetValClass(unittest.TestCase):
             ["two_value", [True, {"key": "value"}], (True, {"key": "value"})],
         ]
     )
-    def test_ret_val_pass(self, _, input_val, expected):
+    def test_ret_val_pass(self, case_name, input_val, expected):
         """Tests the valid cases for the ret_val class."""
         output = RetVal(*input_val)
         self.assertEqual(output, expected)
@@ -65,7 +65,7 @@ class TestValidateIntegerMethod(unittest.TestCase):
             ["max_value", "2000", 2000, ""],
         ]
     )
-    def test_validate_integer_pass(self, _, input_value, expected_value, expected_message):
+    def test_validate_integer_pass(self, case_name, input_value, expected_value, expected_message):
         """Test the valid cases for the validate integer method."""
         ret_val, output = self.util.validate_integer(
             self.action_result, input_value, "page", True, max_value=2000
@@ -100,7 +100,7 @@ class TestValidateIntegerMethod(unittest.TestCase):
             ],
         ]
     )
-    def test_validate_integer_fail(self, _, input_value, expected_message):
+    def test_validate_integer_fail(self, case_name, input_value, expected_message):
         """Test the failed cases for the validate integer method."""
         ret_val, output = self.util.validate_integer(
             self.action_result, input_value, "page", False, max_value=2000
@@ -138,7 +138,7 @@ class TestEncryptionMethod(unittest.TestCase):
             ["no_token", {"app_version": "1.0.0"}, ""],
         ]
     )
-    def test_encrypt_state_pass(self, _, input_value, expected_value):
+    def test_encrypt_state_pass(self, case_name, input_value, expected_value):
         """Test the pass cases for the encrypt state method.
 
         Since encryption uses a random IV, assert an encrypt -> decrypt round trip instead of pinning ciphertext.
@@ -168,7 +168,7 @@ class TestEncryptionMethod(unittest.TestCase):
             ["no_token", {"app_version": "1.0.0"}, ""],
         ]
     )
-    def test_decrypt_state_pass(self, _, input_value, expected_value):
+    def test_decrypt_state_pass(self, case_name, input_value, expected_value):
         """Test the pass cases for the decrypt state method."""
         output = self.util._decrypt_state(input_value)
         self.assertEqual(output.get("token", {}).get("access_token", ""), expected_value)
@@ -236,7 +236,7 @@ class TestParseDateMethod(unittest.TestCase):
             ["empty_value", "", None],
         ]
     )
-    def test_parse_date_string_pass(self, _, input_val, expected):
+    def test_parse_date_string_pass(self, case_name, input_val, expected):
         """Test the pass cases for the parse date method."""
         ret_val, output = self.util.parse_date_string(input_val)
         self.assertTrue(ret_val)
@@ -250,7 +250,7 @@ class TestParseDateMethod(unittest.TestCase):
             ["large_epoch", "912345678987654321"],
         ]
     )
-    def test_parse_date_string_fail(self, _, input_val):
+    def test_parse_date_string_fail(self, case_name, input_val):
         """Test the fail cases for the parse date method."""
         ret_val, output = self.util.parse_date_string(input_val)
         self.assertFalse(ret_val)
@@ -281,7 +281,7 @@ class TestValidateIso8601UtcDateMethod(unittest.TestCase):
             ["single_digit_fraction", "2024-05-31T00:00:00.1Z"],
         ]
     )
-    def test_validate_iso8601_utc_date_pass(self, _, input_val):
+    def test_validate_iso8601_utc_date_pass(self, case_name, input_val):
         """Test the pass cases for the validate_iso8601_utc_date method."""
         ret_val, output = self.util.validate_iso8601_utc_date(
             self.action_result, input_val, "from_date"
@@ -304,7 +304,7 @@ class TestValidateIso8601UtcDateMethod(unittest.TestCase):
             ["not_a_date", "invalid_date"],
         ]
     )
-    def test_validate_iso8601_utc_date_fail(self, _, input_val):
+    def test_validate_iso8601_utc_date_fail(self, case_name, input_val):
         """Test the fail cases for the validate_iso8601_utc_date method."""
         ret_val, output = self.util.validate_iso8601_utc_date(
             self.action_result, input_val, "from_date"
@@ -436,7 +436,7 @@ class TestValidateSortParam(unittest.TestCase):
         ]
     )
     def test_validate_sort_param_for_list_quarantine_jobs(
-        self, _, input_value, expected_status, expected_values
+        self, case_name, input_value, expected_status, expected_values
     ):
         """Test the pass and fail cases to validate sort param for 'list_quarantine_jobs' action."""
         self.util._connector.get_action_identifier.return_value = "list_quarantine_jobs"
@@ -467,7 +467,7 @@ class TestValidateSortParam(unittest.TestCase):
         ]
     )
     def test_validate_sort_param_for_list_message_searches(
-        self, _, input_value, expected_status, expected_values
+        self, case_name, input_value, expected_status, expected_values
     ):
         """Test the pass and fail cases to validate sort param for 'list_message_searches' action."""
         self.util._connector.get_action_identifier.return_value = "list_message_searches"
@@ -487,7 +487,7 @@ class TestValidateSortParam(unittest.TestCase):
         ]
     )
     def test_validate_sort_param_for_list_iocs(
-        self, _, input_value, expected_status, expected_values
+        self, case_name, input_value, expected_status, expected_values
     ):
         """Test the pass and fail cases of validate sort param method."""
         self.util._connector.get_action_identifier.return_value = "list_iocs"
@@ -518,7 +518,7 @@ class TestValidateSortParam(unittest.TestCase):
         ]
     )
     def test_validate_sort_param_for_get_message_search_results(
-        self, _, input_value, expected_status, expected_values
+        self, case_name, input_value, expected_status, expected_values
     ):
         """Test the pass and fail cases to validate sort param for 'get_message_search_results' action."""
         self.util._connector.get_action_identifier.return_value = "get_message_search_results"
@@ -553,7 +553,7 @@ class TestGetErrorMessageFromException(unittest.TestCase):
             ],
         ]
     )
-    def test_get_error_message_from_exception(self, _, input_value, expected_message):
+    def test_get_error_message_from_exception(self, case_name, input_value, expected_message):
         """Test the pass and fail cases of get error message from exception method."""
         error_text = self.util._get_error_message_from_exception(input_value)
         self.assertEqual(error_text, expected_message)
@@ -570,7 +570,7 @@ class TestProcessEmptyResponse(unittest.TestCase):
         return super().setUp()
 
     @parameterized.expand([["success_code", 200, True, {}], ["error_code", 404, False, None]])
-    def test_process_empty_response(self, _, mock_code, expected_status, expected_value):
+    def test_process_empty_response(self, case_name, mock_code, expected_status, expected_value):
         """Test the pass and fail cases of process empty response method."""
         self.response.status_code = mock_code
         status, value = self.util._process_empty_response(self.response, self.action_result)
@@ -610,7 +610,9 @@ class TestProcessHtmlResponse(unittest.TestCase):
             ],
         ]
     )
-    def test_process_html_response(self, _, response_value, expected_value, expected_message):
+    def test_process_html_response(
+        self, case_name, response_value, expected_value, expected_message
+    ):
         """Test the pass and fail cases of process html response method."""
         if response_value:
             self.response.text = response_value
