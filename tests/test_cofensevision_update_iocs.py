@@ -400,8 +400,8 @@ class TestUpdateIocsAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
         assert (ret_val["status"]) == ("failed")
-        self.assertIn(
-            "Please provide all the required parameters:", ret_val["result_data"][0]["message"]
+        assert ("Please provide all the required parameters:") in (
+            ret_val["result_data"][0]["message"]
         )
 
     def test_update_iocs_invalid_created_at_fail(self):
@@ -498,7 +498,7 @@ class TestUpdateIocsAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
         assert (ret_val["status"]) == ("failed")
-        self.assertIn("Error from server. Status code: 500", ret_val["result_data"][0]["message"])
+        assert ("Error from server. Status code: 500") in (ret_val["result_data"][0]["message"])
 
         mock_put.assert_called_with(
             f"{self.test_json['config']['base_url']}{consts.VISION_ENDPOINT_IOC}",

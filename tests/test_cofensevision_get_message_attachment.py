@@ -156,7 +156,7 @@ class TestGetMessageAttachmentAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertIn("Error from server. Status code: 404", ret_val["result_data"][0]["message"])
+        assert ("Error from server. Status code: 404") in (ret_val["result_data"][0]["message"])
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
         assert (ret_val["status"]) == ("failed")
@@ -197,7 +197,7 @@ class TestGetMessageAttachmentAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertIn("Error from server. Status code: 500", ret_val["result_data"][0]["message"])
+        assert ("Error from server. Status code: 500") in (ret_val["result_data"][0]["message"])
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
         assert (ret_val["status"]) == ("failed")

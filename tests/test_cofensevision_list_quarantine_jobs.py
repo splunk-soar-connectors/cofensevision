@@ -416,7 +416,7 @@ class TestListQuarantineJobsAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
         assert (ret_val["status"]) == ("failed")
-        self.assertIn("Error from server. Status code: 500", ret_val["result_data"][0]["message"])
+        assert ("Error from server. Status code: 500") in (ret_val["result_data"][0]["message"])
 
         expected_data = {"filterOptions": {}}
         expected_params = {

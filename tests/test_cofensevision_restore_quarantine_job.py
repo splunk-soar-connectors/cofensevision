@@ -115,7 +115,7 @@ class TestRestoreQuarantineJobAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
         assert (ret_val["status"]) == ("failed")
-        self.assertIn("Status code: 401", ret_val["result_data"][0]["message"])
+        assert ("Status code: 401") in (ret_val["result_data"][0]["message"])
 
         mock_put.assert_called_with(
             f"{self.test_json['config']['base_url']}{consts.VISION_ENDPOINT_RESTORE_QUARANTINE_JOBS.format(job_id=job_id)}",

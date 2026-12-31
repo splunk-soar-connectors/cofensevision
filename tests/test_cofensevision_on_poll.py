@@ -381,8 +381,8 @@ class TestOnPollAction(unittest.TestCase):
             [artifact["source_data_identifier"] for artifact in artifacts],
             ["cofense-vision-email-abc30-net30"],
         )
-        self.assertIn(
-            "1 email(s) from 1 cluster(s) into 1 container(s)", ret_val["result_data"][0]["message"]
+        assert ("1 email(s) from 1 cluster(s) into 1 container(s)") in (
+            ret_val["result_data"][0]["message"]
         )
 
     @freeze_time(FROZEN_TIME)
@@ -419,8 +419,8 @@ class TestOnPollAction(unittest.TestCase):
             [artifact["source_data_identifier"] for artifact in artifacts],
             ["cofense-vision-email-abc11-net11"],
         )
-        self.assertIn(
-            "1 email(s) from 1 cluster(s) into 1 container(s)", ret_val["result_data"][0]["message"]
+        assert ("1 email(s) from 1 cluster(s) into 1 container(s)") in (
+            ret_val["result_data"][0]["message"]
         )
 
     @freeze_time(FROZEN_TIME)
@@ -456,9 +456,8 @@ class TestOnPollAction(unittest.TestCase):
         sdis = [artifact["source_data_identifier"] for artifact in artifacts]
         assert (len(set(sdis))) == 200
         self.assertEqual(sdis, sorted(sdis, key=lambda sdi: sdi.split("-")[3]))
-        self.assertIn(
-            "200 email(s) from 1 cluster(s) into 2 container(s)",
-            ret_val["result_data"][0]["message"],
+        assert ("200 email(s) from 1 cluster(s) into 2 container(s)") in (
+            ret_val["result_data"][0]["message"]
         )
 
     @freeze_time(FROZEN_TIME)
@@ -580,11 +579,11 @@ class TestOnPollAction(unittest.TestCase):
         ret_val = self.run_action(mock_get, [[]])
 
         assert (ret_val["status"]) == ("success")
-        self.assertIn(
-            "0 email(s) from 0 cluster(s) into 0 container(s)", ret_val["result_data"][0]["message"]
+        assert ("0 email(s) from 0 cluster(s) into 0 container(s)") in (
+            ret_val["result_data"][0]["message"]
         )
         mock_get.assert_not_called()
-        self.assertNotIn(consts.VISION_STATE_LAST_INGESTED_DATE, self.get_state_file())
+        assert (consts.VISION_STATE_LAST_INGESTED_DATE) not in (self.get_state_file())
 
     def saved_artifacts(self):
         """Return every artifact the action saved, in order."""
