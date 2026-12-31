@@ -377,9 +377,8 @@ class TestOnPollAction(unittest.TestCase):
             for call in self.mock_save_artifacts.call_args_list
             for artifact in call.args[0]
         ]
-        self.assertEqual(
-            [artifact["source_data_identifier"] for artifact in artifacts],
-            ["cofense-vision-email-abc30-net30"],
+        assert ([artifact["source_data_identifier"] for artifact in artifacts]) == (
+            ["cofense-vision-email-abc30-net30"]
         )
         assert ("1 email(s) from 1 cluster(s) into 1 container(s)") in (
             ret_val["result_data"][0]["message"]
@@ -415,9 +414,8 @@ class TestOnPollAction(unittest.TestCase):
             for call in self.mock_save_artifacts.call_args_list
             for artifact in call.args[0]
         ]
-        self.assertEqual(
-            [artifact["source_data_identifier"] for artifact in artifacts],
-            ["cofense-vision-email-abc11-net11"],
+        assert ([artifact["source_data_identifier"] for artifact in artifacts]) == (
+            ["cofense-vision-email-abc11-net11"]
         )
         assert ("1 email(s) from 1 cluster(s) into 1 container(s)") in (
             ret_val["result_data"][0]["message"]
@@ -436,15 +434,14 @@ class TestOnPollAction(unittest.TestCase):
 
         assert (ret_val["status"]) == ("success")
         containers = [call.args[0] for call in self.mock_save_container.call_args_list]
-        self.assertEqual(
-            [container["source_data_identifier"] for container in containers],
+        assert ([container["source_data_identifier"] for container in containers]) == (
             [
                 "cofense-vision-cluster-1-2024-05-31T10:00:00Z-0",
                 "cofense-vision-cluster-1-2024-05-31T10:00:00Z-1",
-            ],
+            ]
         )
-        self.assertEqual(
-            [len(call.args[0]) for call in self.mock_save_artifacts.call_args_list], [100, 100]
+        assert ([len(call.args[0]) for call in self.mock_save_artifacts.call_args_list]) == (
+            [100, 100]
         )
 
         # Every email is ingested exactly once and lands in a chunk decided by its sort order
@@ -551,19 +548,17 @@ class TestOnPollAction(unittest.TestCase):
 
         assert (ret_val["status"]) == ("success")
         containers = [call.args[0] for call in self.mock_save_container.call_args_list]
-        self.assertEqual(
-            [container["name"] for container in containers],
+        assert ([container["name"] for container in containers]) == (
             [
                 "7 : Cluster 7 - 2024-05-31T09:00:00Z - Part 1 of 2",
                 "7 : Cluster 7 - 2024-05-31T11:00:00Z - Part 2 of 2",
-            ],
+            ]
         )
-        self.assertEqual(
-            [container["source_data_identifier"] for container in containers],
+        assert ([container["source_data_identifier"] for container in containers]) == (
             [
                 "cofense-vision-cluster-7-2024-05-31T10:00:00Z-0",
                 "cofense-vision-cluster-7-2024-05-31T11:00:00Z-1",
-            ],
+            ]
         )
 
     @freeze_time(FROZEN_TIME)

@@ -187,7 +187,7 @@ class TestEncryptionMethod(unittest.TestCase):
                 "other_key": "kept",
             }
         )
-        self.assertEqual(output, {"other_key": "kept"})
+        assert (output) == ({"other_key": "kept"})
 
     @patch("cofensevision_utils.encryption_helper.decrypt")
     def test_decrypt_state_fail(self, mock_decrypt):
@@ -203,7 +203,7 @@ class TestEncryptionMethod(unittest.TestCase):
                 "other_key": "kept",
             }
         )
-        self.assertEqual(output, {"other_key": "kept"})
+        assert (output) == ({"other_key": "kept"})
 
 
 class TestSplitSeparatedValuesMethod(unittest.TestCase):
@@ -217,7 +217,7 @@ class TestSplitSeparatedValuesMethod(unittest.TestCase):
     def test_split_value_list_pass(self):
         """Test the pass cases for the split values method."""
         output = self.util.split_value_list("abc,pqr", ",")
-        self.assertEqual(output, ["abc", "pqr"])
+        assert (output) == (["abc", "pqr"])
 
 
 class TestParseDateMethod(unittest.TestCase):
@@ -336,7 +336,7 @@ class TestValidateDateRangeMethod(unittest.TestCase):
             "to_date",
         )
         self.assertTrue(ret_val)
-        self.assertEqual(output, ("2024-05-31T00:00:00.000Z", "2024-06-07T00:00:00.000Z"))
+        assert (output) == (("2024-05-31T00:00:00.000Z", "2024-06-07T00:00:00.000Z"))
 
     def test_validate_date_range_both_empty_pass(self):
         """Test the validate_date_range method when both dates are empty."""
@@ -344,7 +344,7 @@ class TestValidateDateRangeMethod(unittest.TestCase):
             self.action_result, "", "from_date", "", "to_date"
         )
         self.assertTrue(ret_val)
-        self.assertEqual(output, (None, None))
+        assert (output) == ((None, None))
 
     def test_validate_date_range_invalid_from_date_fail(self):
         """Test the validate_date_range method with an invalid 'from_date'."""
@@ -396,7 +396,7 @@ class TestValidateDateRangeMethod(unittest.TestCase):
             "to_date",
         )
         self.assertTrue(ret_val)
-        self.assertEqual(output, ("2024-05-31T00:00:00.000Z", "2024-05-31T00:00:00.000Z"))
+        assert (output) == (("2024-05-31T00:00:00.000Z", "2024-05-31T00:00:00.000Z"))
 
 
 class TestValidateSortParam(unittest.TestCase):
