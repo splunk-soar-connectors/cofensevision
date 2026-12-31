@@ -107,7 +107,7 @@ class TestValidateIntegerMethod(unittest.TestCase):
         )
 
         self.assertFalse(ret_val)
-        self.assertIsNone(output)
+        assert (output) is None
         self.assertEqual(self.action_result.get_message(), expected_message)
 
 
@@ -254,14 +254,14 @@ class TestParseDateMethod(unittest.TestCase):
         """Test the fail cases for the parse date method."""
         ret_val, output = self.util.parse_date_string(input_val)
         self.assertFalse(ret_val)
-        self.assertIsNone(output)
+        assert (output) is None
 
     @freeze_time("2012-01-01")
     def test_default_value(self):
         """Test the valid case for the parse date method."""
         ret_val, output = self.util.parse_date_string("", default_value=True)
         self.assertTrue(ret_val)
-        self.assertEqual(output, "2012-01-01T00:00:00.000000Z")
+        assert (output) == ("2012-01-01T00:00:00.000000Z")
 
 
 class TestValidateIso8601UtcDateMethod(unittest.TestCase):
@@ -310,7 +310,7 @@ class TestValidateIso8601UtcDateMethod(unittest.TestCase):
             self.action_result, input_val, "from_date"
         )
         self.assertFalse(ret_val)
-        self.assertIsNone(output)
+        assert (output) is None
         self.assertEqual(
             self.action_result.get_message(),
             consts.VISION_ERROR_INVALID_ISO8601_UTC_DATE.format("from_date"),
@@ -352,7 +352,7 @@ class TestValidateDateRangeMethod(unittest.TestCase):
             self.action_result, "invalid_date", "from_date", "", "to_date"
         )
         self.assertFalse(ret_val)
-        self.assertIsNone(output)
+        assert (output) is None
         self.assertEqual(
             self.action_result.get_message(),
             consts.VISION_ERROR_INVALID_ISO8601_UTC_DATE.format("from_date"),
@@ -364,7 +364,7 @@ class TestValidateDateRangeMethod(unittest.TestCase):
             self.action_result, "", "from_date", "invalid_date", "to_date"
         )
         self.assertFalse(ret_val)
-        self.assertIsNone(output)
+        assert (output) is None
         self.assertEqual(
             self.action_result.get_message(),
             consts.VISION_ERROR_INVALID_ISO8601_UTC_DATE.format("to_date"),
@@ -380,7 +380,7 @@ class TestValidateDateRangeMethod(unittest.TestCase):
             "to_date",
         )
         self.assertFalse(ret_val)
-        self.assertIsNone(output)
+        assert (output) is None
         self.assertEqual(
             self.action_result.get_message(),
             consts.VISION_ERROR_FROM_DATE_AFTER_TO_DATE.format("from_date", "to_date"),
@@ -620,7 +620,7 @@ class TestProcessHtmlResponse(unittest.TestCase):
         status, value = self.util._process_html_response(self.response, self.action_result)
         self.assertEqual(status, expected_value)
         self.assertEqual(self.action_result.get_message(), expected_message)
-        self.assertIsNone(value)
+        assert (value) is None
 
     def test_process_response_html_fail(self):
         """Test the _process_response for html response."""
@@ -633,7 +633,7 @@ class TestProcessHtmlResponse(unittest.TestCase):
 
         ret_val, response = self.util._process_response(response_obj, self.action_result)
         self.assertFalse(ret_val)
-        self.assertIsNone(response)
+        assert (response) is None
 
 
 class TestProcessJsonResponse(unittest.TestCase):
@@ -694,12 +694,12 @@ class TestGeneralCases(unittest.TestCase):
             "/endpoint", self.action_result, method="invalid_method"
         )
         self.assertFalse(ret_val)
-        self.assertIsNone(response)
-        self.assertEqual(self.action_result.get_message(), "Invalid method: invalid_method")
+        assert (response) is None
+        assert (self.action_result.get_message()) == ("Invalid method: invalid_method")
 
     def test_quote_path_segment(self):
         """Encode slashes and traversal characters inside an API identifier."""
-        self.assertEqual(self.util.quote_path_segment("../quarantineJobs"), "..%2FquarantineJobs")
+        assert (self.util.quote_path_segment("../quarantineJobs")) == ("..%2FquarantineJobs")
 
     @patch("cofensevision_utils.requests.get")
     def test_make_rest_call_throw_exception(self, mock_get):
@@ -708,10 +708,9 @@ class TestGeneralCases(unittest.TestCase):
 
         ret_val, response = self.util.make_rest_call("/endpoint", self.action_result)
         self.assertFalse(ret_val)
-        self.assertIsNone(response)
-        self.assertEqual(
-            self.action_result.get_message(),
-            "Error connecting to server. Details: Error code: error code. Error message: error message",
+        assert (response) is None
+        assert (self.action_result.get_message()) == (
+            "Error connecting to server. Details: Error code: error code. Error message: error message"
         )
 
     def test_process_response_unknown_fail(self):
@@ -723,7 +722,7 @@ class TestGeneralCases(unittest.TestCase):
 
         ret_val, response = self.util._process_response(response_obj, self.action_result)
         self.assertFalse(ret_val)
-        self.assertIsNone(response)
+        assert (response) is None
         self.assertIn(
             "Can't process response from server. Status code: 500", self.action_result.get_message()
         )

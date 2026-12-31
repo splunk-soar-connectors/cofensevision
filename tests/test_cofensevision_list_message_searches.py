@@ -91,12 +91,11 @@ class TestListMessageSearchesAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            "Please provide a valid integer value in the 'page' parameter",
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
+        assert (ret_val["result_data"][0]["message"]) == (
+            "Please provide a valid integer value in the 'page' parameter"
         )
 
     def test_list_message_searches_invalid_size_fail(self):
@@ -112,12 +111,11 @@ class TestListMessageSearchesAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            "Please provide a valid integer value in the 'size' parameter",
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
+        assert (ret_val["result_data"][0]["message"]) == (
+            "Please provide a valid integer value in the 'size' parameter"
         )
 
     def test_list_message_searches_invalid_sort_fail(self):
@@ -130,9 +128,9 @@ class TestListMessageSearchesAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
         self.assertEqual(
             ret_val["result_data"][0]["message"],
             consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("sort"),
@@ -154,9 +152,9 @@ class TestListMessageSearchesAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
         self.assertIn("Error from server. Status code: 500", ret_val["result_data"][0]["message"])
 
         expected_params = {
@@ -188,11 +186,11 @@ class TestListMessageSearchesAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"], "The server returned an unexpected empty response"
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
+        assert (ret_val["result_data"][0]["message"]) == (
+            "The server returned an unexpected empty response"
         )
 
         expected_params = {

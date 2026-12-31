@@ -67,10 +67,10 @@ class TestListClustersAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
-        self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Total clusters: 2")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 1
+        assert (ret_val["status"]) == ("success")
+        assert (ret_val["result_data"][0]["message"]) == ("Total clusters: 2")
 
         expected_params = {
             "page": 1,
@@ -94,12 +94,11 @@ class TestListClustersAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            "Please provide a valid integer value in the 'page' parameter",
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
+        assert (ret_val["result_data"][0]["message"]) == (
+            "Please provide a valid integer value in the 'page' parameter"
         )
 
     def test_list_clusters_invalid_sort_field_fail(self):
@@ -108,9 +107,9 @@ class TestListClustersAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
         self.assertEqual(
             ret_val["result_data"][0]["message"],
             consts.VISION_ERROR_VALUE_LIST.format(
@@ -124,9 +123,9 @@ class TestListClustersAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
         self.assertEqual(
             ret_val["result_data"][0]["message"],
             consts.VISION_ERROR_VALUE_LIST.format(
@@ -140,9 +139,9 @@ class TestListClustersAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
         self.assertEqual(
             ret_val["result_data"][0]["message"],
             consts.VISION_ERROR_INVALID_ISO8601_UTC_DATE.format("from_date"),
@@ -154,9 +153,9 @@ class TestListClustersAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
         self.assertEqual(
             ret_val["result_data"][0]["message"],
             consts.VISION_ERROR_INVALID_ISO8601_UTC_DATE.format("to_date"),
@@ -170,9 +169,9 @@ class TestListClustersAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
         self.assertEqual(
             ret_val["result_data"][0]["message"],
             consts.VISION_ERROR_FROM_DATE_AFTER_TO_DATE.format("from_date", "to_date"),
@@ -190,9 +189,9 @@ class TestListClustersAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
-        self.assertEqual(ret_val["status"], "success")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 1
+        assert (ret_val["status"]) == ("success")
         self.assertEqual(
             ret_val["result_data"][0]["message"],
             consts.VISION_SUCCESS_LIST_CLUSTERS_ACTION.format(0),
@@ -210,9 +209,9 @@ class TestListClustersAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
         self.assertEqual(
             ret_val["result_data"][0]["message"], consts.VISION_ERROR_ACTION_EMPTY_RESPONSE
         )
@@ -229,7 +228,7 @@ class TestListClustersAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
         self.assertIn("Error from server. Status code: 500", ret_val["result_data"][0]["message"])

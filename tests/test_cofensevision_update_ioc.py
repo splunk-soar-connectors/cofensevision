@@ -85,9 +85,9 @@ class TestUpdateIocAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
-        self.assertEqual(ret_val["status"], "success")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 1
+        assert (ret_val["status"]) == ("success")
         self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_UPDATE_IOC_SUCCESS)
 
         mock_put.assert_called_with(
@@ -108,9 +108,9 @@ class TestUpdateIocAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
 
         self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_IOC_ID)
         mock_put.assert_not_called()
@@ -131,9 +131,9 @@ class TestUpdateIocAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
         self.assertIn("Error from server. Status code: 500", ret_val["result_data"][0]["message"])
 
         mock_put.assert_called_with(
@@ -161,9 +161,9 @@ class TestUpdateIocAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
         self.assertEqual(
             ret_val["result_data"][0]["message"],
             consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("expires_at"),

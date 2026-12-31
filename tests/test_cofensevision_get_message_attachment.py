@@ -68,13 +68,12 @@ class TestGetMessageAttachmentAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            "Please provide a valid file name including the extension in the 'filename' parameter",
+        assert (ret_val["result_data"][0]["message"]) == (
+            "Please provide a valid file name including the extension in the 'filename' parameter"
         )
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
 
     def test_get_message_attachment_rejects_path_filename(self):
         """Reject filenames that can escape the connector's temporary vault directory."""
@@ -88,7 +87,7 @@ class TestGetMessageAttachmentAction(unittest.TestCase):
 
         ret_val = json.loads(self.connector._handle_action(json.dumps(self.test_json), None))
 
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["status"]) == ("failed")
         self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_FILENAME)
 
     @requests_mock.Mocker(real_http=True)
@@ -158,9 +157,9 @@ class TestGetMessageAttachmentAction(unittest.TestCase):
         ret_val = json.loads(ret_val)
 
         self.assertIn("Error from server. Status code: 404", ret_val["result_data"][0]["message"])
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
 
         expected_params = {
             "md5": "098f6bcd4621d373cade4e832627b4f6",  # pragma: allowlist secret
@@ -199,9 +198,9 @@ class TestGetMessageAttachmentAction(unittest.TestCase):
         ret_val = json.loads(ret_val)
 
         self.assertIn("Error from server. Status code: 500", ret_val["result_data"][0]["message"])
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
 
         expected_params = {
             "md5": "098f6bcd4621d373cade4e832627b4f6",  # pragma: allowlist secret
@@ -228,7 +227,7 @@ class TestGetMessageAttachmentAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
         self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_NO_HASH_PARAMETER)

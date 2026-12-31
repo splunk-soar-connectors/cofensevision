@@ -137,9 +137,9 @@ class TestGetMessageAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertIn("Error from server. Status code: 404", ret_val["result_data"][0]["message"])
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
 
         expected_body = {"internetMessageId": MESSAGE_ID, "recipientAddress": EMAIL_ADDRESS}
 
@@ -182,9 +182,9 @@ class TestGetMessageAction(unittest.TestCase):
         ret_val = json.loads(ret_val)
 
         self.assertIn("Error from server. Status code: 500", ret_val["result_data"][0]["message"])
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
 
         expected_params = {"internetMessageId": MESSAGE_ID, "recipientAddress": EMAIL_ADDRESS}
 

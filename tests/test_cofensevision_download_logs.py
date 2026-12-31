@@ -116,9 +116,9 @@ class TestDownloadLogsAction(unittest.TestCase):
         ret_val = json.loads(ret_val)
 
         self.assertIn("Error from server. Status code: 500", ret_val["result_data"][0]["message"])
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
 
         mock_get.assert_called_with(
             f"{self.test_json['config']['base_url']}{consts.VISION_ENDPOINT_DOWNLOAD_LOGS}",
@@ -147,9 +147,9 @@ class TestDownloadLogsAction(unittest.TestCase):
         ret_val = json.loads(ret_val)
 
         self.assertIn("Status code: 404", ret_val["result_data"][0]["message"])
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
 
         mock_get.assert_called_with(
             f"{self.test_json['config']['base_url']}{consts.VISION_ENDPOINT_DOWNLOAD_LOGS}",
