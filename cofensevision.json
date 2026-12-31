@@ -7,7 +7,7 @@
     "logo": "logo_cofensevision.svg",
     "logo_dark": "logo_cofensevision_dark.svg",
     "product_name": "Cofense Vision",
-    "python_version": "3.9, 3.13",
+    "python_version": "3.13",
     "product_version_regex": ".*",
     "publisher": "Cofense",
     "contributors": [
@@ -20,7 +20,7 @@
     "utctime_updated": "2026-11-25T09:32:23.781992Z",
     "package_name": "phantom_cofensevision",
     "main_module": "cofensevision_connector.py",
-    "min_phantom_version": "5.5.0",
+    "min_phantom_version": "7.0.0",
     "fips_compliant": true,
     "latest_tested_versions": [
         "Cofense Vision v2.2.2, API v4"
@@ -7713,9 +7713,6 @@
             "versions": "EQ(*)"
         }
     ],
-    "pip39_dependencies": {
-        "wheel": []
-    },
     "pip313_dependencies": {
         "wheel": []
     }
