@@ -1,7 +1,7 @@
 # Cofense Vision
 
 Publisher: Cofense <br>
-Connector Version: 3.0.0 <br>
+Connector Version: 3.0.1 <br>
 Product Vendor: Cofense <br>
 Product Name: Cofense Vision <br>
 Minimum Product Version: 7.0.0

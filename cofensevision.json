@@ -16,8 +16,8 @@
         }
     ],
     "license": "Copyright (c) 2023-2026 Cofense",
-    "app_version": "3.0.0",
-    "utctime_updated": "2026-11-25T09:32:23.781992Z",
+    "app_version": "3.0.1",
+    "utctime_updated": "2026-12-31T04:32:31.471034Z",
     "package_name": "phantom_cofensevision",
     "main_module": "cofensevision_connector.py",
     "min_phantom_version": "7.0.0",
