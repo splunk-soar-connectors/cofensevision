@@ -1,4 +1,4 @@
-# File: cofensevision_list_searchable_headers.py
+# This source file is cofensevision_list_searchable_headers.py.
 #
 # Copyright (c) 2023-2026 Cofense
 #

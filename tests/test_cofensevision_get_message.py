@@ -1,4 +1,4 @@
-# File: test_cofensevision_get_message.py
+# This source file is test_cofensevision_get_message.py.
 #
 # Copyright (c) 2023-2026 Cofense
 #

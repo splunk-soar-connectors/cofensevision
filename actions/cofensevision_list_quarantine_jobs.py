@@ -1,4 +1,4 @@
-# File: cofensevision_list_quarantine_jobs.py
+# This source file is cofensevision_list_quarantine_jobs.py.
 #
 # Copyright (c) 2023-2026 Cofense
 #

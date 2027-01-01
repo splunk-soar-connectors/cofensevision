@@ -1,4 +1,4 @@
-# File: cofensevision_restore_quarantine_job.py
+# This source file is cofensevision_restore_quarantine_job.py.
 #
 # Copyright (c) 2023-2026 Cofense
 #

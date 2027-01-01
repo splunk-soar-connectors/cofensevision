@@ -1,4 +1,4 @@
-# File: cofensevision_update_cluster.py
+# This source file is cofensevision_update_cluster.py.
 #
 # Copyright (c) 2023-2026 Cofense
 #

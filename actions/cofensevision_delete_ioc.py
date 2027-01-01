@@ -1,4 +1,4 @@
-# File: cofensevision_delete_ioc.py
+# This source file is cofensevision_delete_ioc.py.
 #
 # Copyright (c) 2023-2026 Cofense
 #

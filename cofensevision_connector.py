@@ -1,4 +1,4 @@
-# File: cofensevision_connector.py
+# This source file is cofensevision_connector.py.
 #
 # Copyright (c) 2023-2026 Cofense
 #

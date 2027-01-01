@@ -1,4 +1,4 @@
-# File: cofensevision_get_vision_ai_config.py
+# This source file is cofensevision_get_vision_ai_config.py.
 #
 # Copyright (c) 2023-2026 Cofense
 #

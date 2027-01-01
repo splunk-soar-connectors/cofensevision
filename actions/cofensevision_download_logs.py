@@ -1,4 +1,4 @@
-# File: cofensevision_download_logs.py
+# This source file is cofensevision_download_logs.py.
 #
 # Copyright (c) 2023-2026 Cofense
 #

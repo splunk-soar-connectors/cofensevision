@@ -1,4 +1,4 @@
-# File: conftest.py
+# This source file is conftest.py.
 #
 # Copyright (c) 2023-2026 Cofense
 #

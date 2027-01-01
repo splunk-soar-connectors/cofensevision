@@ -1,4 +1,4 @@
-# File: cofensevision_list_iocs.py
+# This source file is cofensevision_list_iocs.py.
 #
 # Copyright (c) 2023-2026 Cofense
 #

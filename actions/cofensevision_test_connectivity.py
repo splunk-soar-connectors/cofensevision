@@ -1,4 +1,4 @@
-# File: cofensevision_test_connectivity.py
+# This source file is cofensevision_test_connectivity.py.
 #
 # Copyright (c) 2023-2026 Cofense
 #

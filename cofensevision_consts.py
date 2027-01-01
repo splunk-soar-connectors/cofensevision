@@ -1,4 +1,4 @@
-# File: cofensevision_consts.py
+# This source file is cofensevision_consts.py.
 #
 # Copyright (c) 2023-2026 Cofense
 #

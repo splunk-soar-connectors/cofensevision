@@ -1,4 +1,4 @@
-# File: config.py
+# This source file is config.py.
 #
 # Copyright (c) 2023-2026 Cofense
 #

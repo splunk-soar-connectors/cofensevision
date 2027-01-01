@@ -1,4 +1,4 @@
-# File: cofensevision_create_message_search.py
+# This source file is cofensevision_create_message_search.py.
 #
 # Copyright (c) 2023-2026 Cofense
 #

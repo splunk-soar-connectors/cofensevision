@@ -1,4 +1,4 @@
-# File: test_cofensevision_list_message_searches.py
+# This source file is test_cofensevision_list_message_searches.py.
 #
 # Copyright (c) 2023-2026 Cofense
 #

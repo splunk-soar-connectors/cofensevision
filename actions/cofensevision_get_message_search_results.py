@@ -1,4 +1,4 @@
-# File: cofensevision_get_message_search_results.py
+# This source file is cofensevision_get_message_search_results.py.
 #
 # Copyright (c) 2023-2026 Cofense
 #

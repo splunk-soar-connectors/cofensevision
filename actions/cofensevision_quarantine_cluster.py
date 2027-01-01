@@ -1,4 +1,4 @@
-# File: cofensevision_quarantine_cluster.py
+# This source file is cofensevision_quarantine_cluster.py.
 #
 # Copyright (c) 2023-2026 Cofense
 #

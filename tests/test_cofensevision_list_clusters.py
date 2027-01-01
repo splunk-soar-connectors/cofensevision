@@ -1,4 +1,4 @@
-# File: test_cofensevision_list_clusters.py
+# This source file is test_cofensevision_list_clusters.py.
 #
 # Copyright (c) 2023-2026 Cofense
 #

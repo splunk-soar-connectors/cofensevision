@@ -1,4 +1,4 @@
-# File: cofensevision_view.py
+# This source file is cofensevision_view.py.
 #
 # Copyright (c) 2023-2026 Cofense
 #

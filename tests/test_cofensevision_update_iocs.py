@@ -1,4 +1,4 @@
-# File: test_cofensevision_update_iocs.py
+# This source file is test_cofensevision_update_iocs.py.
 #
 # Copyright (c) 2023-2026 Cofense
 #
