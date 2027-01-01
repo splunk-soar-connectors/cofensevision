@@ -122,10 +122,10 @@ class TestUpdateIocsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
-        self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Total iocs updated: 2")
+        assert ret_val["result_summary"]["total_objects"] == 1
+        assert ret_val["result_summary"]["total_objects_successful"] == 1
+        assert ret_val["status"] == "success"
+        assert ret_val["result_data"][0]["message"] == "Total iocs updated: 2"
 
         expected_data = {
             "data": [
@@ -183,10 +183,10 @@ class TestUpdateIocsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
-        self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], SUCCESS_MSG)
+        assert ret_val["result_summary"]["total_objects"] == 1
+        assert ret_val["result_summary"]["total_objects_successful"] == 1
+        assert ret_val["status"] == "success"
+        assert ret_val["result_data"][0]["message"] == SUCCESS_MSG
 
         mock_put.assert_called_with(
             f"{self.test_json['config']['base_url']}{consts.VISION_ENDPOINT_IOC}",
@@ -231,10 +231,10 @@ class TestUpdateIocsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
-        self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], SUCCESS_MSG)
+        assert ret_val["result_summary"]["total_objects"] == 1
+        assert ret_val["result_summary"]["total_objects_successful"] == 1
+        assert ret_val["status"] == "success"
+        assert ret_val["result_data"][0]["message"] == SUCCESS_MSG
 
         expected_put_calls = [
             call(
@@ -289,10 +289,10 @@ class TestUpdateIocsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
-        self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], SUCCESS_MSG)
+        assert ret_val["result_summary"]["total_objects"] == 1
+        assert ret_val["result_summary"]["total_objects_successful"] == 1
+        assert ret_val["status"] == "success"
+        assert ret_val["result_data"][0]["message"] == SUCCESS_MSG
 
         mock_put.assert_called_with(
             f"{self.test_json['config']['base_url']}{consts.VISION_ENDPOINT_IOC}",
@@ -343,10 +343,10 @@ class TestUpdateIocsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
-        self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Total iocs updated: 2")
+        assert ret_val["result_summary"]["total_objects"] == 1
+        assert ret_val["result_summary"]["total_objects_successful"] == 1
+        assert ret_val["status"] == "success"
+        assert ret_val["result_data"][0]["message"] == "Total iocs updated: 2"
 
         expected_data = {
             "data": [
@@ -424,10 +424,9 @@ class TestUpdateIocsAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
         assert (ret_val["status"]) == ("failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("created at"),
-        )
+        assert ret_val["result_data"][0][
+            "message"
+        ] == consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("created at")
 
     def test_update_iocs_invalid_updated_at_fail(self):
         """Test the update iocs action with invalid 'updated at' parameter."""
@@ -449,10 +448,9 @@ class TestUpdateIocsAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
         assert (ret_val["status"]) == ("failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("updated at"),
-        )
+        assert ret_val["result_data"][0][
+            "message"
+        ] == consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("updated at")
 
     def test_update_iocs_invalid_requested_expiration_fail(self):
         """Test the update iocs action with invalid 'requested expiration' parameter."""
@@ -474,10 +472,9 @@ class TestUpdateIocsAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
         assert (ret_val["status"]) == ("failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("requested expiration"),
-        )
+        assert ret_val["result_data"][0][
+            "message"
+        ] == consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("requested expiration")
 
     @patch("cofensevision_utils.requests.put")
     def test_update_iocs_server_fail(self, mock_put):
@@ -550,7 +547,6 @@ class TestUpdateIocsAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
         assert (ret_val["status"]) == ("failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("threat type"),
-        )
+        assert ret_val["result_data"][0][
+            "message"
+        ] == consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("threat type")

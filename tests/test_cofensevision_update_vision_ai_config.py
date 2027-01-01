@@ -83,7 +83,8 @@ class TestUpdateVisionAiConfigAction(unittest.TestCase):
         )
         assert call_kwargs["headers"] == cofensevision_config.ACTION_HEADER
         assert call_kwargs["timeout"] == consts.VISION_REQUEST_TIMEOUT
-        self.assertEqual(call_kwargs["verify"], False)
+        expected_result = False
+        assert call_kwargs["verify"] == expected_result
         assert json.loads(call_kwargs["data"]) == expected_body
 
     def test_update_vision_ai_config_no_parameters_fail(self):

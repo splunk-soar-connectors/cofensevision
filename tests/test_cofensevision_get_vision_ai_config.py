@@ -61,9 +61,7 @@ class TestGetVisionAiConfigAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 1
         assert (ret_val["status"]) == ("success")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"], consts.VISION_SUCCESS_GET_AI_CONFIG_ACTION
-        )
+        assert ret_val["result_data"][0]["message"] == consts.VISION_SUCCESS_GET_AI_CONFIG_ACTION
 
         mock_get.assert_called_with(
             f"{self.test_json['config']['base_url']}{consts.VISION_ENDPOINT_AI_CLUSTER_CONFIG}",
@@ -87,9 +85,7 @@ class TestGetVisionAiConfigAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
         assert (ret_val["status"]) == ("failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"], consts.VISION_ERROR_ACTION_EMPTY_RESPONSE
-        )
+        assert ret_val["result_data"][0]["message"] == consts.VISION_ERROR_ACTION_EMPTY_RESPONSE
 
     @patch("cofensevision_utils.requests.get")
     def test_get_vision_ai_config_server_fail(self, mock_get):

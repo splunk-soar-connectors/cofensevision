@@ -105,12 +105,13 @@ class TestGetMessageAction(unittest.TestCase):
 
             ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
             ret_val = json.loads(ret_val)
-            self.assertEqual(
-                ret_val["result_data"][0]["data"][0]["container_id"], self.test_json["container_id"]
+            assert (
+                ret_val["result_data"][0]["data"][0]["container_id"]
+                == self.test_json["container_id"]
             )
-            self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-            self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
-            self.assertEqual(ret_val["status"], "success")
+            assert ret_val["result_summary"]["total_objects"] == 1
+            assert ret_val["result_summary"]["total_objects_successful"] == 1
+            assert ret_val["status"] == "success"
 
     @patch("cofensevision_utils.requests.post")
     @patch("cofensevision_utils.requests.get")

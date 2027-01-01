@@ -247,9 +247,8 @@ class TestCreateMessageSearchAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            consts.VISION_ERROR_EXTRA_VALUES.format(param_name, consts.VISION_MAX_ALLOWED_VALUES),
+        assert ret_val["result_data"][0]["message"] == consts.VISION_ERROR_EXTRA_VALUES.format(
+            param_name, consts.VISION_MAX_ALLOWED_VALUES
         )
         self.fail_assertions(ret_val)
 
@@ -288,7 +287,7 @@ class TestCreateMessageSearchAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_data"][0]["message"], invalid_param_dict[test_name][1])
+        assert ret_val["result_data"][0]["message"] == invalid_param_dict[test_name][1]
         self.fail_assertions(ret_val)
 
     @parameterized.expand(
@@ -316,11 +315,8 @@ class TestCreateMessageSearchAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            consts.VISION_ERROR_VALUE_LIST.format(
-                param_name, ", ".join(consts.VISION_SUPPORTED_CRITERIA)
-            ),
+        assert ret_val["result_data"][0]["message"] == consts.VISION_ERROR_VALUE_LIST.format(
+            param_name, ", ".join(consts.VISION_SUPPORTED_CRITERIA)
         )
         self.fail_assertions(ret_val)
 
@@ -335,10 +331,9 @@ class TestCreateMessageSearchAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            consts.VISION_ERROR_INVALID_DATE_FORMAT.format(param_name),
-        )
+        assert ret_val["result_data"][0][
+            "message"
+        ] == consts.VISION_ERROR_INVALID_DATE_FORMAT.format(param_name)
         self.fail_assertions(ret_val)
 
     def test_invalid_header_fail(self):
@@ -347,7 +342,7 @@ class TestCreateMessageSearchAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_HEADER)
+        assert ret_val["result_data"][0]["message"] == consts.VISION_ERROR_INVALID_HEADER
         self.fail_assertions(ret_val)
 
     def fail_assertions(self, ret_val):

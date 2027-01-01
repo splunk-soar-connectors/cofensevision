@@ -62,10 +62,8 @@ class TestUpdateIocAction(unittest.TestCase):
                 test_json = dict(self.test_json)
                 test_json["parameters"] = [{"id": ioc_id, "expires_at": "2080-05-15"}]
                 result = json.loads(connector._handle_action(json.dumps(test_json), None))
-                self.assertEqual(result["status"], "failed")
-                self.assertEqual(
-                    result["result_data"][0]["message"], consts.VISION_ERROR_INVALID_IOC_ID
-                )
+                assert result["status"] == "failed"
+                assert result["result_data"][0]["message"] == consts.VISION_ERROR_INVALID_IOC_ID
         mock_put.assert_not_called()
 
     @patch("cofensevision_utils.requests.put")
@@ -88,7 +86,7 @@ class TestUpdateIocAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 1
         assert (ret_val["status"]) == ("success")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_UPDATE_IOC_SUCCESS)
+        assert ret_val["result_data"][0]["message"] == consts.VISION_UPDATE_IOC_SUCCESS
 
         mock_put.assert_called_with(
             f"{self.test_json['config']['base_url']}{consts.VISION_ENDPOINT_IOC}/{VALID_PARAMETERS['id']}",
@@ -112,7 +110,7 @@ class TestUpdateIocAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
         assert (ret_val["status"]) == ("failed")
 
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_IOC_ID)
+        assert ret_val["result_data"][0]["message"] == consts.VISION_ERROR_INVALID_IOC_ID
         mock_put.assert_not_called()
 
     @patch("cofensevision_utils.requests.put")
@@ -164,7 +162,6 @@ class TestUpdateIocAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
         assert (ret_val["status"]) == ("failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("expires_at"),
-        )
+        assert ret_val["result_data"][0][
+            "message"
+        ] == consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("expires_at")

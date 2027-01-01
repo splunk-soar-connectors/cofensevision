@@ -88,7 +88,7 @@ class TestGetMessageAttachmentAction(unittest.TestCase):
         ret_val = json.loads(self.connector._handle_action(json.dumps(self.test_json), None))
 
         assert (ret_val["status"]) == ("failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_ERROR_INVALID_FILENAME)
+        assert ret_val["result_data"][0]["message"] == consts.VISION_ERROR_INVALID_FILENAME
 
     @requests_mock.Mocker(real_http=True)
     def test_get_message_attachment_pass(self, mock_get):
@@ -126,12 +126,13 @@ class TestGetMessageAttachmentAction(unittest.TestCase):
 
             ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
             ret_val = json.loads(ret_val)
-            self.assertEqual(
-                ret_val["result_data"][0]["data"][0]["container_id"], self.test_json["container_id"]
+            assert (
+                ret_val["result_data"][0]["data"][0]["container_id"]
+                == self.test_json["container_id"]
             )
-            self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-            self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
-            self.assertEqual(ret_val["status"], "success")
+            assert ret_val["result_summary"]["total_objects"] == 1
+            assert ret_val["result_summary"]["total_objects_successful"] == 1
+            assert ret_val["status"] == "success"
 
     @patch("cofensevision_utils.requests.get")
     def test_get_message_attachment_invalid_hash_fail(self, mock_get):
@@ -230,4 +231,4 @@ class TestGetMessageAttachmentAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
         assert (ret_val["status"]) == ("failed")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_NO_HASH_PARAMETER)
+        assert ret_val["result_data"][0]["message"] == consts.VISION_NO_HASH_PARAMETER

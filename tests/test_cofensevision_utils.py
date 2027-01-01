@@ -46,7 +46,7 @@ class TestRetValClass(unittest.TestCase):
     def test_ret_val_pass(self, case_name, input_val, expected):
         """Tests the valid cases for the ret_val class."""
         output = RetVal(*input_val)
-        self.assertEqual(output, expected)
+        assert output == expected
 
 
 class TestValidateIntegerMethod(unittest.TestCase):
@@ -71,9 +71,9 @@ class TestValidateIntegerMethod(unittest.TestCase):
             self.action_result, input_value, "page", True, max_value=2000
         )
 
-        self.assertTrue(ret_val)
-        self.assertEqual(output, expected_value)
-        self.assertEqual(self.action_result.get_message(), expected_message)
+        assert ret_val
+        assert output == expected_value
+        assert self.action_result.get_message() == expected_message
 
     @parameterized.expand(
         [
@@ -106,9 +106,9 @@ class TestValidateIntegerMethod(unittest.TestCase):
             self.action_result, input_value, "page", False, max_value=2000
         )
 
-        self.assertFalse(ret_val)
+        assert not ret_val
         assert (output) is None
-        self.assertEqual(self.action_result.get_message(), expected_message)
+        assert self.action_result.get_message() == expected_message
 
 
 class TestEncryptionMethod(unittest.TestCase):
@@ -146,11 +146,11 @@ class TestEncryptionMethod(unittest.TestCase):
         output = self.util.encrypt_state(input_value)
         encrypted_token = output.get("token", {}).get("access_token", "")
         if not expected_value:
-            self.assertEqual(encrypted_token, "")
+            assert encrypted_token == ""
         else:
-            self.assertEqual(
-                encryption_helper.decrypt(encrypted_token, self.util._connector.get_asset_id()),
-                expected_value,
+            assert (
+                encryption_helper.decrypt(encrypted_token, self.util._connector.get_asset_id())
+                == expected_value
             )
 
     @parameterized.expand(
@@ -171,7 +171,7 @@ class TestEncryptionMethod(unittest.TestCase):
     def test_decrypt_state_pass(self, case_name, input_value, expected_value):
         """Test the pass cases for the decrypt state method."""
         output = self.util._decrypt_state(input_value)
-        self.assertEqual(output.get("token", {}).get("access_token", ""), expected_value)
+        assert output.get("token", {}).get("access_token", "") == expected_value
 
     @patch("cofensevision_utils.encryption_helper.encrypt")
     def test_encrypt_state_fail(self, mock_encrypt):
@@ -239,8 +239,8 @@ class TestParseDateMethod(unittest.TestCase):
     def test_parse_date_string_pass(self, case_name, input_val, expected):
         """Test the pass cases for the parse date method."""
         ret_val, output = self.util.parse_date_string(input_val)
-        self.assertTrue(ret_val)
-        self.assertEqual(output, expected)
+        assert ret_val
+        assert output == expected
 
     @parameterized.expand(
         [
@@ -253,14 +253,14 @@ class TestParseDateMethod(unittest.TestCase):
     def test_parse_date_string_fail(self, case_name, input_val):
         """Test the fail cases for the parse date method."""
         ret_val, output = self.util.parse_date_string(input_val)
-        self.assertFalse(ret_val)
+        assert not ret_val
         assert (output) is None
 
     @freeze_time("2012-01-01")
     def test_default_value(self):
         """Test the valid case for the parse date method."""
         ret_val, output = self.util.parse_date_string("", default_value=True)
-        self.assertTrue(ret_val)
+        assert ret_val
         assert (output) == ("2012-01-01T00:00:00.000000Z")
 
 
@@ -286,13 +286,11 @@ class TestValidateIso8601UtcDateMethod(unittest.TestCase):
         ret_val, output = self.util.validate_iso8601_utc_date(
             self.action_result, input_val, "from_date"
         )
-        self.assertTrue(ret_val)
+        assert ret_val
         if not input_val:
-            self.assertIsNone(output)
+            assert output is None
         else:
-            self.assertEqual(
-                output.strftime(consts.VISION_ISO8601_UTC_DATE_FORMAT)[:19], input_val[:19]
-            )
+            assert output.strftime(consts.VISION_ISO8601_UTC_DATE_FORMAT)[:19] == input_val[:19]
 
     @parameterized.expand(
         [
@@ -309,11 +307,11 @@ class TestValidateIso8601UtcDateMethod(unittest.TestCase):
         ret_val, output = self.util.validate_iso8601_utc_date(
             self.action_result, input_val, "from_date"
         )
-        self.assertFalse(ret_val)
+        assert not ret_val
         assert (output) is None
-        self.assertEqual(
-            self.action_result.get_message(),
-            consts.VISION_ERROR_INVALID_ISO8601_UTC_DATE.format("from_date"),
+        assert (
+            self.action_result.get_message()
+            == consts.VISION_ERROR_INVALID_ISO8601_UTC_DATE.format("from_date")
         )
 
 
@@ -335,7 +333,7 @@ class TestValidateDateRangeMethod(unittest.TestCase):
             "2024-06-07T00:00:00.000Z",
             "to_date",
         )
-        self.assertTrue(ret_val)
+        assert ret_val
         assert (output) == (("2024-05-31T00:00:00.000Z", "2024-06-07T00:00:00.000Z"))
 
     def test_validate_date_range_both_empty_pass(self):
@@ -343,7 +341,7 @@ class TestValidateDateRangeMethod(unittest.TestCase):
         ret_val, output = self.util.validate_date_range(
             self.action_result, "", "from_date", "", "to_date"
         )
-        self.assertTrue(ret_val)
+        assert ret_val
         assert (output) == ((None, None))
 
     def test_validate_date_range_invalid_from_date_fail(self):
@@ -351,11 +349,11 @@ class TestValidateDateRangeMethod(unittest.TestCase):
         ret_val, output = self.util.validate_date_range(
             self.action_result, "invalid_date", "from_date", "", "to_date"
         )
-        self.assertFalse(ret_val)
+        assert not ret_val
         assert (output) is None
-        self.assertEqual(
-            self.action_result.get_message(),
-            consts.VISION_ERROR_INVALID_ISO8601_UTC_DATE.format("from_date"),
+        assert (
+            self.action_result.get_message()
+            == consts.VISION_ERROR_INVALID_ISO8601_UTC_DATE.format("from_date")
         )
 
     def test_validate_date_range_invalid_to_date_fail(self):
@@ -363,11 +361,11 @@ class TestValidateDateRangeMethod(unittest.TestCase):
         ret_val, output = self.util.validate_date_range(
             self.action_result, "", "from_date", "invalid_date", "to_date"
         )
-        self.assertFalse(ret_val)
+        assert not ret_val
         assert (output) is None
-        self.assertEqual(
-            self.action_result.get_message(),
-            consts.VISION_ERROR_INVALID_ISO8601_UTC_DATE.format("to_date"),
+        assert (
+            self.action_result.get_message()
+            == consts.VISION_ERROR_INVALID_ISO8601_UTC_DATE.format("to_date")
         )
 
     def test_validate_date_range_from_date_after_to_date_fail(self):
@@ -379,11 +377,11 @@ class TestValidateDateRangeMethod(unittest.TestCase):
             "2024-05-31T00:00:00.000Z",
             "to_date",
         )
-        self.assertFalse(ret_val)
+        assert not ret_val
         assert (output) is None
-        self.assertEqual(
-            self.action_result.get_message(),
-            consts.VISION_ERROR_FROM_DATE_AFTER_TO_DATE.format("from_date", "to_date"),
+        assert (
+            self.action_result.get_message()
+            == consts.VISION_ERROR_FROM_DATE_AFTER_TO_DATE.format("from_date", "to_date")
         )
 
     def test_validate_date_range_equal_dates_pass(self):
@@ -395,7 +393,7 @@ class TestValidateDateRangeMethod(unittest.TestCase):
             "2024-05-31T00:00:00.000Z",
             "to_date",
         )
-        self.assertTrue(ret_val)
+        assert ret_val
         assert (output) == (("2024-05-31T00:00:00.000Z", "2024-05-31T00:00:00.000Z"))
 
 
@@ -441,8 +439,8 @@ class TestValidateSortParam(unittest.TestCase):
         """Test the pass and fail cases to validate sort param for 'list_quarantine_jobs' action."""
         self.util._connector.get_action_identifier.return_value = "list_quarantine_jobs"
         ret_val, values = self.util.validate_sort_param(input_value)
-        self.assertEqual(ret_val, expected_status)
-        self.assertEqual(values, expected_values)
+        assert ret_val == expected_status
+        assert values == expected_values
 
     @parameterized.expand(
         [
@@ -472,8 +470,8 @@ class TestValidateSortParam(unittest.TestCase):
         """Test the pass and fail cases to validate sort param for 'list_message_searches' action."""
         self.util._connector.get_action_identifier.return_value = "list_message_searches"
         ret_val, values = self.util.validate_sort_param(input_value)
-        self.assertEqual(ret_val, expected_status)
-        self.assertEqual(values, expected_values)
+        assert ret_val == expected_status
+        assert values == expected_values
 
     @parameterized.expand(
         [
@@ -492,8 +490,8 @@ class TestValidateSortParam(unittest.TestCase):
         """Test the pass and fail cases of validate sort param method."""
         self.util._connector.get_action_identifier.return_value = "list_iocs"
         ret_val, values = self.util.validate_sort_param(input_value)
-        self.assertEqual(ret_val, expected_status)
-        self.assertEqual(values, expected_values)
+        assert ret_val == expected_status
+        assert values == expected_values
 
     @parameterized.expand(
         [
@@ -523,8 +521,8 @@ class TestValidateSortParam(unittest.TestCase):
         """Test the pass and fail cases to validate sort param for 'get_message_search_results' action."""
         self.util._connector.get_action_identifier.return_value = "get_message_search_results"
         ret_val, values = self.util.validate_sort_param(input_value)
-        self.assertEqual(ret_val, expected_status)
-        self.assertEqual(values, expected_values)
+        assert ret_val == expected_status
+        assert values == expected_values
 
 
 class TestGetErrorMessageFromException(unittest.TestCase):
@@ -556,7 +554,7 @@ class TestGetErrorMessageFromException(unittest.TestCase):
     def test_get_error_message_from_exception(self, case_name, input_value, expected_message):
         """Test the pass and fail cases of get error message from exception method."""
         error_text = self.util._get_error_message_from_exception(input_value)
-        self.assertEqual(error_text, expected_message)
+        assert error_text == expected_message
 
 
 class TestProcessEmptyResponse(unittest.TestCase):
@@ -574,8 +572,8 @@ class TestProcessEmptyResponse(unittest.TestCase):
         """Test the pass and fail cases of process empty response method."""
         self.response.status_code = mock_code
         status, value = self.util._process_empty_response(self.response, self.action_result)
-        self.assertEqual(status, expected_status)
-        self.assertEqual(value, expected_value)
+        assert status == expected_status
+        assert value == expected_value
 
 
 class TestProcessHtmlResponse(unittest.TestCase):
@@ -618,8 +616,8 @@ class TestProcessHtmlResponse(unittest.TestCase):
             self.response.text = response_value
         self.response.status_code = 402
         status, value = self.util._process_html_response(self.response, self.action_result)
-        self.assertEqual(status, expected_value)
-        self.assertEqual(self.action_result.get_message(), expected_message)
+        assert status == expected_value
+        assert self.action_result.get_message() == expected_message
         assert (value) is None
 
     def test_process_response_html_fail(self):
@@ -632,7 +630,7 @@ class TestProcessHtmlResponse(unittest.TestCase):
         response_obj.headers = {"Content-Type": "text/html; charset=utf-8"}
 
         ret_val, response = self.util._process_response(response_obj, self.action_result)
-        self.assertFalse(ret_val)
+        assert not ret_val
         assert (response) is None
 
 
@@ -672,8 +670,8 @@ class TestProcessJsonResponse(unittest.TestCase):
             self.util._get_token = False
             self.response.json.return_value = mock_response
         status, value = self.util._process_json_response(self.response, self.action_result)
-        self.assertEqual(status, expected_status)
-        self.assertEqual(value, expected_value)
+        assert status == expected_status
+        assert value == expected_value
 
 
 class TestGeneralCases(unittest.TestCase):
@@ -693,7 +691,7 @@ class TestGeneralCases(unittest.TestCase):
         ret_val, response = self.util.make_rest_call(
             "/endpoint", self.action_result, method="invalid_method"
         )
-        self.assertFalse(ret_val)
+        assert not ret_val
         assert (response) is None
         assert (self.action_result.get_message()) == ("Invalid method: invalid_method")
 
@@ -707,7 +705,7 @@ class TestGeneralCases(unittest.TestCase):
         mock_get.side_effect = Exception("error code", "error message")
 
         ret_val, response = self.util.make_rest_call("/endpoint", self.action_result)
-        self.assertFalse(ret_val)
+        assert not ret_val
         assert (response) is None
         assert (self.action_result.get_message()) == (
             "Error connecting to server. Details: Error code: error code. Error message: error message"
@@ -721,7 +719,7 @@ class TestGeneralCases(unittest.TestCase):
         response_obj.headers = {}
 
         ret_val, response = self.util._process_response(response_obj, self.action_result)
-        self.assertFalse(ret_val)
+        assert not ret_val
         assert (response) is None
         assert ("Can't process response from server. Status code: 500") in (
             self.action_result.get_message()

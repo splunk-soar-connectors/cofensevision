@@ -65,7 +65,7 @@ class TestGetMessageSearchResultsAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 1
         assert (ret_val["status"]) == ("success")
-        self.assertGreater(ret_val["result_data"][0]["summary"]["total_results"], 0)
+        assert ret_val["result_data"][0]["summary"]["total_results"] > 0
 
         mock_get.assert_called_with(
             f"{self.test_json['config']['base_url']}{consts.VISION_ENDPOINT_MESSAGE_SEARCH}/{VALID_PARAMETERS['id']}/results",
@@ -150,9 +150,8 @@ class TestGetMessageSearchResultsAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
         assert (ret_val["status"]) == ("failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            consts.VISION_ERROR_INVALID_INT_PARAM.format(key="id"),
+        assert ret_val["result_data"][0]["message"] == consts.VISION_ERROR_INVALID_INT_PARAM.format(
+            key="id"
         )
 
     def test_get_message_search_results_invalid_page_fail(self):
@@ -170,9 +169,8 @@ class TestGetMessageSearchResultsAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
         assert (ret_val["status"]) == ("failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            consts.VISION_ERROR_INVALID_INT_PARAM.format(key="page"),
+        assert ret_val["result_data"][0]["message"] == consts.VISION_ERROR_INVALID_INT_PARAM.format(
+            key="page"
         )
 
     def test_get_message_search_results_invalid_size_fail(self):
@@ -190,9 +188,8 @@ class TestGetMessageSearchResultsAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
         assert (ret_val["status"]) == ("failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            consts.VISION_ERROR_INVALID_INT_PARAM.format(key="size"),
+        assert ret_val["result_data"][0]["message"] == consts.VISION_ERROR_INVALID_INT_PARAM.format(
+            key="size"
         )
 
     def test_get_message_search_results_invalid_sort_format_fail(self):
@@ -210,10 +207,9 @@ class TestGetMessageSearchResultsAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
         assert (ret_val["status"]) == ("failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("sort"),
-        )
+        assert ret_val["result_data"][0][
+            "message"
+        ] == consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("sort")
 
     def test_get_message_search_results_invalid_sort_field_fail(self):
         """Test the get message search results action with invalid 'sort' parameter.
@@ -230,7 +226,6 @@ class TestGetMessageSearchResultsAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
         assert (ret_val["status"]) == ("failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("sort"),
-        )
+        assert ret_val["result_data"][0][
+            "message"
+        ] == consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("sort")

@@ -71,9 +71,7 @@ class TestUpdateClusterAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 1
         assert (ret_val["status"]) == ("success")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"], consts.VISION_SUCCESS_UPDATE_CLUSTER_ACTION
-        )
+        assert ret_val["result_data"][0]["message"] == consts.VISION_SUCCESS_UPDATE_CLUSTER_ACTION
 
         expected_body = {"title": "Splunk SOAR Test", "userNote": "Updating for testing"}
         mock_patch.assert_called_with(
@@ -95,9 +93,8 @@ class TestUpdateClusterAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
         assert (ret_val["status"]) == ("failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            consts.VISION_ERROR_INVALID_INT_PARAM.format(key=consts.VISION_PARAM_CLUSTER_ID),
+        assert ret_val["result_data"][0]["message"] == consts.VISION_ERROR_INVALID_INT_PARAM.format(
+            key=consts.VISION_PARAM_CLUSTER_ID
         )
 
     def test_update_cluster_no_update_parameters_fail(self):
@@ -109,9 +106,7 @@ class TestUpdateClusterAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
         assert (ret_val["status"]) == ("failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"], consts.VISION_ERROR_MISSING_UPDATE_PARAMETER
-        )
+        assert ret_val["result_data"][0]["message"] == consts.VISION_ERROR_MISSING_UPDATE_PARAMETER
 
     @patch("cofensevision_utils.requests.patch")
     def test_update_cluster_server_fail(self, mock_patch):

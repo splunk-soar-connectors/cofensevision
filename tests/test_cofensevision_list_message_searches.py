@@ -59,10 +59,10 @@ class TestListMessageSearchesAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
-        self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Total message searches: 1")
+        assert ret_val["result_summary"]["total_objects"] == 1
+        assert ret_val["result_summary"]["total_objects_successful"] == 1
+        assert ret_val["status"] == "success"
+        assert ret_val["result_data"][0]["message"] == "Total message searches: 1"
 
         expected_params = {
             "page": 0,
@@ -131,10 +131,9 @@ class TestListMessageSearchesAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
         assert (ret_val["status"]) == ("failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("sort"),
-        )
+        assert ret_val["result_data"][0][
+            "message"
+        ] == consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("sort")
 
     @patch("cofensevision_utils.requests.get")
     def test_list_message_searches_server_fail(self, mock_get):

@@ -50,10 +50,8 @@ class TestDeleteIOCAction(unittest.TestCase):
                 test_json = dict(self.test_json)
                 test_json["parameters"] = [{"id": ioc_id, "source": "Triage-1"}]
                 result = json.loads(connector._handle_action(json.dumps(test_json), None))
-                self.assertEqual(result["status"], "failed")
-                self.assertEqual(
-                    result["result_data"][0]["message"], consts.VISION_ERROR_INVALID_IOC_ID
-                )
+                assert result["status"] == "failed"
+                assert result["result_data"][0]["message"] == consts.VISION_ERROR_INVALID_IOC_ID
         mock_delete.assert_not_called()
 
     @patch("cofensevision_utils.requests.delete")

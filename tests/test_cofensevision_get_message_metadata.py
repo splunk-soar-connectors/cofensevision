@@ -75,7 +75,7 @@ class TestGetMessageMetadataAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 1
         assert (ret_val["status"]) == ("success")
-        self.assertEqual(ret_val["result_data"][0]["message"], consts.VISION_GET_METADATA_SUCCESS)
+        assert ret_val["result_data"][0]["message"] == consts.VISION_GET_METADATA_SUCCESS
 
         mock_get.assert_called_with(
             f"{self.test_json['config']['base_url']}{consts.VISION_ENDPOINT_MESSAGE_METADATA}",

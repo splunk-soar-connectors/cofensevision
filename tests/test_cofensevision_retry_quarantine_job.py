@@ -67,9 +67,7 @@ class TestRetryQuarantineJobAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 1
         assert (ret_val["status"]) == ("success")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"], consts.VISION_SUCCESS_RETRY_JOB_ACTION
-        )
+        assert ret_val["result_data"][0]["message"] == consts.VISION_SUCCESS_RETRY_JOB_ACTION
 
         mock_put.assert_called_with(
             f"{self.test_json['config']['base_url']}{consts.VISION_ENDPOINT_RETRY_QUARANTINE_JOBS.format(job_id=job_id)}",
@@ -87,9 +85,8 @@ class TestRetryQuarantineJobAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
         assert (ret_val["status"]) == ("failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            consts.VISION_ERROR_INVALID_INT_PARAM.format(key=consts.VISION_PARAM_JOB_ID),
+        assert ret_val["result_data"][0]["message"] == consts.VISION_ERROR_INVALID_INT_PARAM.format(
+            key=consts.VISION_PARAM_JOB_ID
         )
 
     @patch("cofensevision_utils.requests.put")

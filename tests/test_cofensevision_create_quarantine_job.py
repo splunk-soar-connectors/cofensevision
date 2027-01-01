@@ -187,8 +187,7 @@ class TestCreateQuarantineJobAction(unittest.TestCase):
         ret_val = json.loads(ret_val)
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
-        (self.assertEqual(ret_val["status"], "failed"),)
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("quarantine_emails"),
-        )
+        assert ret_val["status"] == "failed"
+        assert ret_val["result_data"][0][
+            "message"
+        ] == consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("quarantine_emails")

@@ -77,10 +77,10 @@ class TestListQuarantineJobsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
-        self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Total quarantine jobs: 2")
+        assert ret_val["result_summary"]["total_objects"] == 1
+        assert ret_val["result_summary"]["total_objects_successful"] == 1
+        assert ret_val["status"] == "success"
+        assert ret_val["result_data"][0]["message"] == "Total quarantine jobs: 2"
 
         expected_data = {
             "filterOptions": {
@@ -146,10 +146,10 @@ class TestListQuarantineJobsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
-        self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Total quarantine jobs: 1")
+        assert ret_val["result_summary"]["total_objects"] == 1
+        assert ret_val["result_summary"]["total_objects_successful"] == 1
+        assert ret_val["status"] == "success"
+        assert ret_val["result_data"][0]["message"] == "Total quarantine jobs: 1"
 
         expected_data = {
             "filterOptions": {
@@ -215,10 +215,10 @@ class TestListQuarantineJobsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
-        self.assertEqual(ret_val["status"], "success")
-        self.assertEqual(ret_val["result_data"][0]["message"], "Total quarantine jobs: 1")
+        assert ret_val["result_summary"]["total_objects"] == 1
+        assert ret_val["result_summary"]["total_objects_successful"] == 1
+        assert ret_val["status"] == "success"
+        assert ret_val["result_data"][0]["message"] == "Total quarantine jobs: 1"
 
         expected_data = {
             "filterOptions": {
@@ -265,12 +265,12 @@ class TestListQuarantineJobsAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            "Please provide a valid integer value in the 'page' parameter",
+        assert ret_val["result_summary"]["total_objects"] == 1
+        assert ret_val["result_summary"]["total_objects_successful"] == 0
+        assert ret_val["status"] == "failed"
+        assert (
+            ret_val["result_data"][0]["message"]
+            == "Please provide a valid integer value in the 'page' parameter"
         )
 
     def test_list_quarantine_jobs_invalid_size_fail(self):
@@ -311,10 +311,9 @@ class TestListQuarantineJobsAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
         assert (ret_val["status"]) == ("failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("sort"),
-        )
+        assert ret_val["result_data"][0][
+            "message"
+        ] == consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("sort")
 
     def test_list_quarantine_jobs_invalid_date_fail(self):
         """Test the list quarantine jobs action with invalid 'modified date after' parameter."""
@@ -329,10 +328,9 @@ class TestListQuarantineJobsAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
         assert (ret_val["status"]) == ("failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("modified date after"),
-        )
+        assert ret_val["result_data"][0][
+            "message"
+        ] == consts.VISION_ERROR_INVALID_PARAMETER_VALUE.format("modified date after")
 
     def test_list_quarantine_jobs_invalid_include_status_fail(self):
         """Test the list quarantine jobs action with invalid 'include status' parameter.
@@ -350,11 +348,8 @@ class TestListQuarantineJobsAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
         assert (ret_val["status"]) == ("failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            consts.VISION_ERROR_VALUE_LIST.format(
-                "include status", ", ".join(consts.VISION_JOB_STATUS)
-            ),
+        assert ret_val["result_data"][0]["message"] == consts.VISION_ERROR_VALUE_LIST.format(
+            "include status", ", ".join(consts.VISION_JOB_STATUS)
         )
 
     def test_list_quarantine_jobs_invalid_exclude_status_fail(self):
@@ -373,11 +368,8 @@ class TestListQuarantineJobsAction(unittest.TestCase):
         assert (ret_val["result_summary"]["total_objects"]) == 1
         assert (ret_val["result_summary"]["total_objects_successful"]) == 0
         assert (ret_val["status"]) == ("failed")
-        self.assertEqual(
-            ret_val["result_data"][0]["message"],
-            consts.VISION_ERROR_VALUE_LIST.format(
-                "exclude status", ", ".join(consts.VISION_JOB_STATUS)
-            ),
+        assert ret_val["result_data"][0]["message"] == consts.VISION_ERROR_VALUE_LIST.format(
+            "exclude status", ", ".join(consts.VISION_JOB_STATUS)
         )
 
     def test_list_quarantine_jobs_invalid_cluster_id_fail(self):
